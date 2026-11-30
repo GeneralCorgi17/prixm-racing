@@ -21,6 +21,7 @@ Rules shared with the UI:
   * Cross analysis for Prixm races is display-only; it only affects the score for Emerald races.
   * All history lookups use runs strictly BEFORE the race date (no look-ahead in the backfill).
 """
+import datetime
 import json
 import os
 import re
@@ -260,6 +261,9 @@ class HistoryIndex:
                 'lbs': r.get('lbs'), 'venue': venue, 'hcap': bool(race.get('handicap')),
                 'rtype': race.get('race_type') or '', 'cls': race.get('race_class'),
                 'btn_raw': r.get('distance_beaten'),
+                # 🧩 Race Story (2026-11-30): lengths behind the winner, connections, age (name-clash guard)
+                'btn': 0.0 if won else b, 'jockey': r.get('jockey') or r.get('jockey_result'),
+                'trainer': r.get('trainer'), 'age': r.get('age'),
             })
             if r.get('trainer'):
                 self.trainer[_nm(r['trainer'])].append((date, won))
@@ -767,6 +771,14 @@ def process_card(output, hist=None, date=None):
                 annotate_race(race, runners, hist, date, course)
                 race['engine'] = 'prixm'
             annotate_weight_change(race['runners'], race, hist, date)
+    try:  # 🧩 Race Story context signals on UK runners (display + Ledger stake; never changes the score)
+        try:
+            from race_story import annotate_card
+        except ImportError:
+            from engine.race_story import annotate_card
+        annotate_card(output, hist, date)
+    except Exception as e:
+        print(f'  [race story] skipped: {e}')
     return output
 
 
@@ -776,6 +788,7 @@ if __name__ == '__main__':
     with open(path, encoding='utf-8') as f:
         card = json.load(f)
     process_card(card)
+    card['processed_at'] = datetime.datetime.now().isoformat(timespec='seconds')  # lets the app replace its cached copy
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(card, f, indent=2, default=str)
     if os.path.basename(path) == 'daily_race_data.json':

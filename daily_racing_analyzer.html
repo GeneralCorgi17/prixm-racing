@@ -1197,6 +1197,23 @@ html body .lg-fab.lg-fab:hover .lgf-x,html body .lg-fab.lg-fab:focus-visible .lg
 .lg-tbl{width:100%;border-collapse:collapse;font-size:12.5px}.lg-tbl th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}.lg-tbl td{padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
 .lg-mini{font-size:10.5px!important;padding:2px 7px!important}
 .lg-ac div.act{background:#111827;color:#fff}.lg-ac div.act .lg-sm{color:#d1d5db}
+/* 🧩 Race Story stake panel (Picks tab, uses the .pkt theme vars) + Ledger sub-tabs/tracker */
+.pkt .rsy-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.pkt .rsy-dc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.pkt .rsy-dc span{font-size:11px;padding:2px 8px;border:1px solid var(--p-line);border-radius:3px;color:var(--p-win)}.pkt .rsy-dc span.w{color:var(--p-gold)}
+.pkt .rsy-s{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px dashed var(--p-line);align-items:center;font-size:12.5px}.pkt .rsy-s.dim{opacity:.55}.pkt .rsy-s .rm{text-align:right;font-size:11px}
+.pkt .rsy-p{font-size:10px;padding:1px 6px;border-radius:3px;margin-left:6px;white-space:nowrap;border:1px solid var(--p-line)}.pkt .rsy-p.pos{color:var(--p-win)}.pkt .rsy-p.neg{color:var(--p-lose)}.pkt .rsy-p.un{color:var(--p-muted)}
+.pkt .rsy-m{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:8px 0 4px}.pkt .rsy-m div{text-align:center;padding:6px 0;border:1px solid var(--p-line);border-radius:4px;font-size:11px;color:var(--p-muted)}
+.pkt .rsy-m .lit{color:var(--p-text);border-color:var(--p-win)}.pkt .rsy-m .cur{background:var(--p-acc);color:var(--p-bg);border-color:var(--p-acc);font-weight:700}
+.pkt .rsy-lad>div{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--p-line);border-radius:4px;margin-top:4px;font-size:12px}.pkt .rsy-lad .pass{color:var(--p-muted)}
+.pkt .rsy-lad .r1{color:var(--p-gold)}.pkt .rsy-lad .r2{color:var(--p-lose)}.pkt .rsy-lad .hit{border-color:var(--p-acc);background:var(--p-card2)}
+.pkt .rsy-in{display:flex;align-items:center;gap:10px;margin-top:10px}.pkt .rsy-in input{background:var(--p-card2);border:1px solid var(--p-line);color:var(--p-text);font:inherit;padding:6px 8px;border-radius:4px;width:110px}
+.pkt .rsy-g{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:5px;border:1px solid var(--p-win)}.pkt .rsy-g.bad{border-color:var(--p-lose)}.pkt .rsy-g.rk{border-color:var(--p-gold)}
+.pkt .rsy-rk{margin-top:10px;padding:9px 12px;border-radius:5px;font-size:12px;line-height:1.5;border:1px solid var(--p-gold);color:var(--p-gold)}.pkt .rsy-rk.r2{border-color:var(--p-lose);color:var(--p-lose)}
+@media(max-width:900px){.pkt .rsy-two{grid-template-columns:minmax(0,1fr)}}
+.lg-subtabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin:0 0 12px}.lg-subtabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-size:13px;padding:7px 14px;cursor:pointer}.lg-subtabs button.on{color:var(--text);border-bottom-color:var(--accent);font-weight:700}
+.lg-rk1{color:#b45309}.lg-rk2{color:#dc2626}.lg-trk-chip{font-size:10px;border:1px solid var(--border);border-radius:3px;padding:0 5px;margin-right:3px;color:var(--muted);white-space:nowrap}.lg-trk-chip.pr{color:#15803d;border-color:#86efac}
+.lg-bar6{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;min-width:80px}.lg-bar6 i{display:block;height:100%;background:var(--accent)}
+.lg-st{font-size:10px;padding:1px 7px;border-radius:3px;border:1px solid var(--border)}.lg-st.proven{color:#15803d;border-color:#86efac}.lg-st.collecting{color:#2563eb;border-color:#93c5fd}
 .lg-sub{margin-top:6px;padding:8px;border:1px dashed var(--border);border-radius:8px;background:var(--card2)}.lg-sub .lg-seg button{font-size:11.5px;padding:4px 8px}.lg-sub .lg-seg button small{opacity:.65;font-weight:500;margin-left:3px}
 .lg-f label.lg-chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin:8px 0 0;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer}.lg-chk input{width:auto!important;margin:0}
 .lg-pay{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:9px;padding:10px 12px}.lg-pay .big{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lg-pay .big b{font-size:22px;color:#15803d;font-variant-numeric:tabular-nums}
@@ -1784,6 +1801,7 @@ html[data-theme="nothing"] svg text[fill="#6b7280"],html[data-theme="nothing"] s
 <script src="track_profiles.js" onerror=""></script>
 <script src="xa_validation.js" onerror=""></script>
 <script src="eye_log.js" onerror=""></script>
+<script src="race_story.js" onerror=""></script>
 </head>
 <body>
 <div class="hdr">
@@ -5092,12 +5110,14 @@ function renderXaValidationCard(engine){
 (function(){
 'use strict';
 const LS_BETS='ledgerBets',LS_SET='ledgerSettings';
-const DEF={unit:3,bank:0,mode:'engine',pct:5,max:5}; // start bank £0 → Kelly sizes from a notional 100u bank + running P&L
+const DEF={unit:3,bank:0,mode:'story',pct:5,max:5}; // start bank £0 → Kelly sizes from a notional 100u bank + running P&L
 const TYPES=['WIN','EW','PLACE','TOP N','LENGTH','ACCA']; // ACCA opens its own sub-chips: n-fold ACCA / Double … Goliath / CUSTOM (stored as 'OTHER')
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LG={bets:[],db:false,loaded:false};
 const S=()=>{try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(LS_SET)||'{}'));}catch(e){return {...DEF};}};
 const saveS=o=>{try{localStorage.setItem(LS_SET,JSON.stringify(o));}catch(e){}};
+// 🧩 one-time switch to Race story staking (approved 2026-11-30); afterwards the ⚙ Settings choice sticks
+try{const o=JSON.parse(localStorage.getItem(LS_SET)||'{}');if(!o.rsMigrated){o.mode='story';o.rsMigrated=1;localStorage.setItem(LS_SET,JSON.stringify(o));}}catch(e){}
 const today=()=>(window.D&&D.date)||new Date().toISOString().slice(0,10);
 const gbp=x=>(x<0?'−£':'£')+Math.abs(x).toFixed(2);
 const uf=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(2)+'u';
@@ -5317,6 +5337,7 @@ function suggest(c,price){
   const emLive=c.em&&emReady(c.race),vaOn=c.va&&vaLive(c.race),W=winChance(c),p=W.p,paper=(c.em&&!emLive)||(c.va&&!vaOn)||c.seg==='silver'||c.seg==='bronze';
   const paperWhy=c.em&&!emLive?`☘ Emerald ${classifyEmeraldProfile(c.race)} has ${emProfileCount(c.race)}/300 races: paper stake until 300`
     :c.va&&!vaOn?`Vanta ${classifyVantaProfile(c.race)==='fr_nh'?'Jumps':'Flat'} is still Starter (${vaCount(classifyVantaProfile(c.race))}/${VA_RECAL_STEP} races): paper stake until you apply Vanta 1.0`:c.seg==='silver'?'🥈 Silver is paper-only':c.seg==='bronze'?'🥉 Bronze is paper-only':'';
+  if(set.mode==='story'&&c.eng==='prixm'){const R=rsSuggest(c,price,set,paper,paperWhy);if(R)return R;} // 🧩 Race Story (falls back to Kelly when the card has no story data)
   const bank=effBank(),kd=brakeOn()?6:4,maxU=Math.min(set.max,c.seg==='golden'&&c.verif==='CONFIRMED'?5:3);
   const why=W.rows.map(([t])=>t);why.push(`Win chance ${(p*100).toFixed(1)}% · fair price ${(1/p).toFixed(2)}`);
   if(kd===6)why.push('Losing-run brake: ⅙ Kelly until a winning day');
@@ -5332,11 +5353,153 @@ function suggest(c,price){
   if(u>=maxU&&maxU<5)why.push(`Capped at ${maxU}u${maxU===3?' (5u needs ⭐ Golden + ✅ CONFIRMED)':''}`);
   return{u,kind:paper?'paper':'go',p,why,ladder,paperWhy,f,ev};
 }
+/* ── 🧩 RACE STORY STAKE (Prixm picks, added 2026-11-30) ──────────────────────────────────────────
+   Stake set race by race from the horse's context, not a fixed Kelly formula. runner.story (engine/race_story.py,
+   written at racecard fetch) holds every signal read from results logged BEFORE the race; window._raceStory
+   (race_story.js, rebuilt by scripts/race_story_build.py after every Fetch Results) says which signals are PROVEN
+   (n ≥ 40, lift ≥ +5 pts vs the pick's expected win rate, same direction in both halves of the data).
+   Conviction = engine pick 1 pt + proven signal pts → Pass · 0.5u · 1u · 2u · 3u · 4u · 5u (5u needs Verification ✅).
+   Price only gates it: below fair +3% → Pass · +3–12% thin → one level down · +12–25% → story stake ·
+   +25% to 2× fair → ⚠ risky, max 1u · over 2× → 🚩 very risky, max 0.5u (measured: those picks won 28% / 15%, not ~38%).
+   A big price never raises the stake. Unproven signals are shown, never counted. */
+const RS_LV=[0,0.5,1,2,3,4,5],RS_LVL=['Pass','0.5u','1u','2u','3u','4u','5u'];
+function rsGoingCat(g){g=(g||'').toLowerCase();if(!g)return null;if(g.includes('standard')||g==='slow'||g==='fast')return'aw';if(g.includes('heavy'))return'heavy';
+  if(g.includes('yielding to soft')||g.startsWith('soft')||g.includes('very soft'))return'soft';if(g.includes('good to soft')||g.includes('yielding'))return'gs';
+  if(g.includes('good to firm'))return'gf';if(g.includes('firm')||g.includes('hard'))return'firm';if(g.includes('good'))return'good';return null;}
+function rsStory(c){
+  const R=window._raceStory,st=c&&c.r&&c.r.story;if(!R||!R.lib||!st||c.eng!=='prixm')return null;
+  const lib=R.lib,sig=Object.assign({},st.sig||{});
+  // 🌧 weather: today's venue forecast × the horse's own record on the going it may become
+  const W=window._weatherSignal,w=W&&W.date===(D&&D.date)&&W.venues&&W.venues[c.vk];
+  if(w&&w.predicted_going){const pg=rsGoingCat(w.predicted_going),cg=rsGoingCat(c.race.going);
+    if(pg&&cg&&pg!=='aw'&&pg!==cg){const [pl,n]=(st.gr||{})[pg]||[0,0],d=`${c.race.going} → ${w.predicted_going} (${w.rain_mm}mm forecast) · ${pl}/${n} placed on it`;
+      sig.wx_to_best=[n>=2&&pl/n>=0.5?1:0,d];sig.wx_to_bad=[n>=2&&pl===0?1:0,d];}}
+  const key=`${lgConf(c.r.score||0)}|${lgGb(c.gap)}|${c.hcp?'H':'NH'}`; // same buckets as race_story_build.py
+  const exp=(R.buckets||{})[key]!=null?R.buckets[key]:(R.baseline_win||0.35);
+  let pts=1,p=exp;const rows=[];
+  Object.entries(sig).forEach(([k,v])=>{if(!v||!v[0]||!lib[k])return;const l=lib[k],pr=l.status==='proven';if(pr){pts+=l.pts;p+=l.lift;}
+    rows.push({k,label:l.label,detail:v[1]||'',status:l.status,pts:pr?l.pts:0,lift:l.lift,n:l.n});});
+  rows.sort((a,b)=>(b.status==='proven')-(a.status==='proven')||Math.abs(b.pts)-Math.abs(a.pts));
+  p=Math.min(0.85,Math.max(0.03,p));
+  const checks=[st.clash?['w','Same name as a different horse in our history: history signals left blank']:st.tl===true?['ok','Last run confirmed (Racing Post days = our logged date)']:st.tl===false?['w','Its last logged run is not its true last run: last-run signals left blank']:['w','No logged history: history signals left blank'],
+    ['ok',`Form read ${(D&&D.date||'')>=(R.rules&&R.rules.form_newest_first_from||'2026-08-26')?'newest-first':'oldest-first'} (checked against logged runs)`]];
+  return{pts,exp,p,fair:1/p,rows,checks,built:R.built,proven:Object.values(lib).filter(l=>l.status==='proven').length,total:Object.keys(lib).length};
+}
+function rsBands(s,brake,maxI){
+  const lvl=Math.max(0,Math.min(maxI,s.pts-(brake?1:0)));if(!lvl)return{lvl,rows:[]};
+  const f=s.fair,a=f*1.03,b=f*1.12,c2=f*1.25,d=f*2,rows=[{lo:0,hi:a,u:0,risk:0,t:`Below ${a.toFixed(2)}: too short`}];
+  if(lvl>1)rows.push({lo:a,hi:b,u:RS_LV[lvl-1],risk:0,t:`${a.toFixed(2)} – ${b.toFixed(2)}: thin value, one level down`});
+  rows.push({lo:lvl>1?b:a,hi:c2,u:RS_LV[lvl],risk:0,t:`${(lvl>1?b:a).toFixed(2)} – ${c2.toFixed(2)}: good price, full story stake`});
+  rows.push({lo:c2,hi:d,u:Math.min(RS_LV[lvl],1),risk:1,t:`${c2.toFixed(2)} – ${d.toFixed(2)}: ⚠ risky, the market disagrees`});
+  rows.push({lo:d,hi:1e9,u:Math.min(RS_LV[lvl],0.5),risk:2,t:`${d.toFixed(2)}+: 🚩 very risky, over 2× fair`});
+  return{lvl,rows};
+}
+const RS_RISK={1:'⚠ Risky price: picks priced 25%+ above our fair price won about 28% of the time, not the ~38% our model expected. Not extra value: stake capped at 1u.',
+  2:'🚩 Very risky price: over 2× our fair price. Picks priced like this won about 15%: the market usually knows something (non-trier, bad news, the going, or our score is wrong). Max 0.5u, or leave it.'};
+function rsSuggest(c,price,set,paper,paperWhy){
+  const s=rsStory(c);if(!s)return null;
+  const brake=brakeOn(),maxI=c.verif==='CONFIRMED'?6:5,B=rsBands(s,brake,maxI),capU=u=>Math.min(u,set.max);
+  const why=[`🧩 Race story: ${s.pts} pt${s.pts===1?'':'s'} (engine pick +1${s.rows.filter(r=>r.status==='proven').map(r=>` · ${r.label} ${r.pts>0?'+':''}${r.pts}`).join('')}) → ${RS_LVL[B.lvl]}`,
+    `Win chance ${(s.p*100).toFixed(0)}% (this kind of pick wins ${(s.exp*100).toFixed(0)}%${s.p!==s.exp?' + proven lift':''}) · fair price ${s.fair.toFixed(2)}`];
+  const unp=s.rows.filter(r=>r.status!=='proven');if(unp.length)why.push(`Shown, not counted: ${unp.map(r=>r.label).join(', ')}`);
+  if(brake)why.push('Losing-run brake: one level down until a winning day');
+  const ladder=B.rows.filter(r=>r.u>0&&!r.risk).map(r=>({u:capU(r.u),min:r.lo}));
+  const base={p:s.p,story:s,bands:B,ladder,paper,paperWhy,why};
+  if(!B.lvl)return{...base,u:0,kind:'none',why:['No proven story edge: '+why[0].replace(/^🧩 Race story: /,''),...why.slice(1)]};
+  if(!price)return{...base,u:0,kind:'ladder'};
+  const r=B.rows.find(x=>price>=x.lo&&price<x.hi)||B.rows[B.rows.length-1];
+  if(!r.u)return{...base,u:0,kind:'none',why:[`Price too short: ${price.toFixed(2)} needs ${B.rows[0].hi.toFixed(2)}+ (fair ${s.fair.toFixed(2)})`,...why]};
+  const u=capU(r.u);why.push(`At ${price.toFixed(2)}: ${r.t.replace(/^[^:]+: /,'')}${r.risk?'':` · EV +${((price/s.fair-1)*100).toFixed(0)}%`}`);
+  if(r.risk)why.push(RS_RISK[r.risk]);
+  return{...base,u,kind:paper?'paper':'go',risk:r.risk,f:u+s.pts/100,ev:price/s.fair-1};
+}
+function rsHowHTML(set){const R=window._raceStory,L=R&&R.lib||{};const pv=Object.values(L).filter(l=>l.status==='proven');
+  return `<div style="font-size:12.5px;line-height:1.65">${set.mode==='story'?'<b style="color:#15803d">ON</b> for Prixm picks (☘ Emerald / Vanta keep ¼ Kelly).':'<b>OFF</b>: choose “🧩 Race story” in Staking style above.'}<br>
+   <b>1 · Story</b> — every UK runner gets its context read at racecard fetch from results logged before the race: going record, class drop, OR change, last run, connections, track fit, C&amp;D, days off, weather.<br>
+   <b>2 · Only proven signals count</b> — re-tested after every Fetch Results on every past Prixm pick: n ≥ 40, lift ≥ +5 pts vs the pick's expected win rate, same direction in both halves. Proven now: ${pv.length?pv.map(l=>esc(l.label)).join(', '):'none'}. The rest are shown grey.<br>
+   <b>3 · Conviction</b> — engine pick 1 pt + proven pts → Pass · 0.5u · 1u · 2u · 3u · 4u · 5u (5u needs Verification ✅; your max single ${set.max}u caps it).<br>
+   <b>4 · Price</b> — fair price from the win chance. Below fair +3% → Pass · +3–12% → one level down · +12–25% → story stake · +25% to 2× fair → ⚠ max 1u · over 2× → 🚩 max 0.5u. A big price never raises the stake.<br>
+   <b>5 · Guards</b> — tight race / Verification 🚫 → no bet · 3 losing days → one level down · daily budget, strongest first · Silver/Bronze paper.<br>
+   <span class="lg-sm">Data checks: form direction by card date, true last run, name clashes. Last test ${R?esc(String(R.built).replace('T',' ')):'— run Fetch Results'} · ${R?R.picks:0} resulted picks.</span></div>`;}
+function rsTrackerHTML(card,kpi){
+  const R=window._raceStory;if(!R||!R.tracker)return card('🧩 Story tracker','<div class="lg-sm">No tracker data yet: it is built by <b>Fetch Results</b> (scripts/race_story_build.py → race_story.js).</div>');
+  const live=R.tracker.filter(t=>t.live),prev=R.tracker.filter(t=>!t.live);
+  LG.trkMode=LG.trkMode||(live.length?'live':'prev');LG.trkF=LG.trkF||'all';
+  const rows=LG.trkMode==='live'?live:prev,bets=rows.filter(r=>r.u>0),stk=bets.reduce((a,r)=>a+r.u,0),pl=bets.reduce((a,r)=>a+r.story,0);
+  const kst=rows.reduce((a,r)=>a+r.ku,0),kpl=rows.reduce((a,r)=>a+r.kelly,0),fpl=rows.reduce((a,r)=>a+r.flat,0),won=bets.filter(r=>r.pos===1).length;
+  const f1=x=>(x>=0?'+':'')+x.toFixed(1),col=x=>`<span style="color:${x>=0?'#15803d':'#dc2626'}">`;
+  const nh=x=>String(x||'').toLowerCase().replace(/[^a-z]/g,''),mine=r=>LG.bets.find(b=>b.date===r.d&&nh(b.horse)===nh(r.h));
+  const ordn=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
+  let h=`<div class="lg-adv lg-z" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><div>🧩 <b>Paper log of the Race story stake</b> on every Prixm pick since <b>${esc(R.track_from)}</b>, at the morning card price (SP when there was none), next to the old ¼ Kelly and flat 1u. Your real bets stay in 💷 My bets.</div>
+    <div style="margin-left:auto;display:flex;gap:4px">${[['live',`Live (${live.length})`],['prev',`Preview: ${prev.length} picks before`]].map(([k,l])=>`<button class="vbtn lg-mini" style="${LG.trkMode===k?'font-weight:800;border-color:var(--accent)':''}" onclick="window.lgTrk('mode','${k}')">${l}</button>`).join('')}</div></div>`;
+  if(!rows.length)h+=card('Nothing tracked yet',`<div class="lg-sm">Tracking starts with the picks of ${esc(R.track_from)}: they appear here after Fetch Results. Switch to Preview to see how the 30 days before would have looked.</div>`);
+  else{
+   h+=`<div class="lg-kpis">${kpi('Picks tracked',rows.length,`${esc(rows[0].d.slice(5))} → ${esc(rows[rows.length-1].d.slice(5))}`)}${kpi('Story bets',bets.length,(rows.length-bets.length)+' passed')}${kpi('Staked',stk.toFixed(1)+'u',bets.length?'avg '+(stk/bets.length).toFixed(2)+'u':'')}${kpi('P&amp;L',col(pl)+f1(pl)+'u</span>',`${won}/${bets.length} won`)}${kpi('ROI',stk?col(pl)+(pl/stk*100).toFixed(0)+'%</span>':'—','per unit staked')}${kpi('vs old Kelly',col(pl-kpl)+f1(pl-kpl)+'u</span>',`Kelly ${f1(kpl)}u on ${kst.toFixed(0)}u · flat 1u ${f1(fpl)}u`)}</div>`;
+   const a=[0],k=[0],fl=[0];rows.forEach(r=>{a.push(a[a.length-1]+r.story);k.push(k[k.length-1]+r.kelly);fl.push(fl[fl.length-1]+r.flat);});
+   const all=[...a,...k,...fl],mn=Math.min(0,...all),mx=Math.max(0.5,...all),VW=640,VH=190,PL=44,X=i=>PL+i*(VW-PL-8)/Math.max(1,a.length-1),Y=v=>8+(mx-v)*(VH-30)/((mx-mn)||1);
+   const pl3=(arr,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${arr.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`;
+   const svg=`<svg viewBox="0 0 ${VW} ${VH}" style="width:100%;height:auto;display:block" role="img" aria-label="Story ${f1(a[a.length-1])}u, Kelly ${f1(k[k.length-1])}u, flat ${f1(fl[fl.length-1])}u"><line x1="${PL}" x2="${VW}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9ca3af" stroke-dasharray="4 4"/>
+     ${[mx,0,mn].map(v=>`<text x="${PL-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" style="fill:var(--muted)">${f1(v)}</text>`).join('')}${pl3(fl,'#9ca3af',1.2)}${pl3(k,'#60a5fa',1.6)}${pl3(a,'#b45309',2.6)}</svg>
+     <div class="lg-sm" style="display:flex;gap:14px;flex-wrap:wrap"><span><b style="color:#b45309">━</b> 🧩 Story ${f1(a[a.length-1])}u</span><span><b style="color:#60a5fa">━</b> old ¼ Kelly ${f1(k[k.length-1])}u</span><span><b style="color:#9ca3af">━</b> flat 1u every pick ${f1(fl[fl.length-1])}u</span></div>`;
+   const lvRows=[[0.5,'0.5u'],[1,'1u'],[2,'2u'],[3,'3u+']].map(([u,l])=>{const g=bets.filter(r=>u===3?r.u>=3:r.u===u),st=g.reduce((x,r)=>x+r.u,0),p=g.reduce((x,r)=>x+r.story,0);return[l,g.length,g.length?(g.filter(r=>r.pos===1).length/g.length*100).toFixed(0)+'%':'—',st.toFixed(1)+'u',g.length?col(p)+f1(p)+'u</span>':'—'];});
+   const rkRows=[[0,'✅ good price'],[1,'<span class="lg-rk1">⚠ risky (+25% to 2× fair)</span>'],[2,'<span class="lg-rk2">🚩 very risky (over 2× fair)</span>']].map(([k2,l])=>{const g=bets.filter(r=>r.risk===k2),p=g.reduce((x,r)=>x+r.story,0);return[l,g.length,g.length?(g.filter(r=>r.pos===1).length/g.length*100).toFixed(0)+'%':'—',g.length?col(p)+f1(p)+'u</span>':'—'];});
+   h+=`<div class="lg-two"><div>`+card('📈 Running P&amp;L — same picks, three ways to stake',svg)+`</div><div>`+card('🎚 By story stake',tbl(['Level','Bets','Won','Staked','P&amp;L'],lvRows))+card('⚠ Price warnings — were they right?',tbl(['Band','Bets','Won','P&amp;L'],rkRows)+'<div class="lg-sm">Win % is the column to watch: 🚩 winners pay long prices, so P&amp;L swings.</div>')+`</div></div>`;
+  }
+  const L=R.lib||{},ord={proven:0,unproven:1,collecting:2,'no effect':3};
+  const sg=Object.entries(L).sort((x,y)=>(ord[x[1].status]-ord[y[1].status])||(y[1].n-x[1].n)).map(([k2,l])=>[esc(l.label),l.n||'—',l.n?(l.win*100).toFixed(0)+'%':'—',l.n?(l.exp*100).toFixed(0)+'%':'—',l.n?`${l.lift>0?'+':''}${(l.lift*100).toFixed(1)}`:'—',l.n?`<span class="lg-sm">${(l.h1*100).toFixed(0)} / ${(l.h2*100).toFixed(0)}</span>`:'',`<div class="lg-bar6"><i style="width:${Math.min(100,(l.n||0)/((R.rules&&R.rules.min_n)||40)*100)}%"></i></div>`,`<span class="lg-st ${l.status==='proven'?'proven':l.status==='collecting'?'collecting':''}">${esc(l.status)}</span>${l.pts?` <b>${l.pts>0?'+':''}${l.pts}</b>`:''}`]);
+  const W=R.weather||{};
+  h+=card(`🧩 Signals — tested on ${R.picks} resulted Prixm picks`,tbl(['Signal','n','Won','Expected','Lift pts','Halves','To 40','Status'],sg)+'<div class="lg-sm">Proven = n ≥ 40, lift ≥ +5 pts, same direction in both halves of the data. Re-tested after every Fetch Results, so a signal can lose its status.</div>')+
+    card('🌧 Weather tracker',`<div class="lg-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${kpi('Forecast days saved',W.days_saved||0,W.first_day?'since '+esc(W.first_day):'')}${kpi('Races with race-time going',W.races_with_result_going||0,'from the RP result page')}${kpi('Going changed on the day',W.races_with_result_going?(W.going_changed+' ('+(W.going_changed/W.races_with_result_going*100).toFixed(0)+'%)'):'—','card going vs race-time going')}${kpi('Forecast called it',W.forecast_checked?(W.forecast_right+'/'+W.forecast_checked):'—','predicted vs real change')}</div>
+     <div class="lg-sm">Weather signals (going moving to a horse's best / worst ground) stay grey until they reach 40 picks and prove a steady lift.</div>`);
+  const F2=LG.trkF,shown=rows.slice().reverse().filter(r=>F2==='all'||(F2==='bets'?r.u>0:F2==='pass'?!r.u:r.risk>0));
+  const lab=k2=>(L[k2]&&L[k2].label)||k2;
+  h+=card(`📋 Daily log <span style="float:right;display:flex;gap:4px;text-transform:none;letter-spacing:0">${[['all','All'],['bets','Story bets'],['pass','Passed'],['risk','⚠/🚩 price']].map(([k2,l])=>`<button class="vbtn lg-mini" style="${F2===k2?'font-weight:800;border-color:var(--accent)':''}" onclick="window.lgTrk('f','${k2}')">${l}</button>`).join('')}</span>`,
+    shown.length?tbl(['Date','Pick','Story signals','Level','Fair','Price','Advice','Result','Story','Kelly','You'],shown.slice(0,120).map(r=>{const m=mine(r);return[esc(r.d.slice(5))+' '+esc(r.t||''),`<b>${esc(r.h)}</b><div class="lg-sm">${esc(r.c)}</div>`,r.sig.map(k2=>`<span class="lg-trk-chip ${L[k2]&&L[k2].status==='proven'?'pr':''}">${esc(lab(k2))}</span>`).join('')||'<span class="lg-sm">—</span>',RS_LVL[r.lvl]||'Pass',r.fair.toFixed(2),`${(+r.price).toFixed(2)}<div class="lg-sm">${esc(r.psrc)}</div>`,r.u?`<b>${r.u}u</b>${r.risk===1?' <span class="lg-rk1">⚠</span>':r.risk===2?' <span class="lg-rk2">🚩</span>':''}`:'<span class="lg-sm">pass</span>',`<b class="fit-badge ${r.pos===1?'fit-s':r.placed?'fit-q':'fit-u'}">${r.pos===1?'WON':ordn(r.pos)}</b>`,r.u?col(r.story)+f1(r.story)+'</span>':'—',r.ku?col(r.kelly)+f1(r.kelly)+'</span>':'—',m?`✔ ${m.stake_u}u`:''];})):'<div class="lg-sm">Nothing in this view.</div>');
+  return h;
+}
+window.lgTrk=(k,v)=>{if(k==='mode')LG.trkMode=v;else LG.trkF=v;render();};
+
+window.lgStory=function(vk,ri,name,price){try{const c=ctxFor(vk,ri,name);if(!c)return null;return{c,s:suggest(c,price),st:rsStory(c)};}catch(e){return null;}};
+// Picks tab panel (today's Prixm picks): story · data checks · conviction · price ladder · "price I can get"
+window.lgStoryPanel=function(vk,ri,name){
+  if(VIEW_ONLY)return'';const o=window.lgStory(vk,ri,name);
+  if(!o||!o.st)return`<div class="sec"><div class="sh">🧩 Race story stake<span>no story data</span></div><div class="rm">${!window._raceStory?'race_story.js is missing: run <b>Fetch Results</b> once (it builds the signal test).':'This card has no story signals yet. It is added at racecard fetch; for a card fetched earlier run <b>python engine/emerald_engine.py</b>, then reload.'} The Ledger falls back to ¼ Kelly until then.</div></div>`;
+  const set=S();if(set.mode!=='story')return`<div class="sec"><div class="sh">🧩 Race story stake<span>off</span></div><div class="rm">Ledger staking style is "${set.mode==='flat'?'Flat 1u':'Engine-scaled (Kelly)'}". Switch to 🧩 Race story in 💷 Ledger → ⚙ Settings to use it.</div></div>`;
+  const st=o.st,B=rsBands(st,brakeOn(),o.c.verif==='CONFIRMED'?6:5),pr=o.c.price;
+  const pill=r=>r.status==='proven'?`<span class="rsy-p ${r.pts<0?'neg':'pos'}">${r.pts>0?'+':''}${r.pts} pts</span>`:`<span class="rsy-p un">${esc(r.status)}</span>`;
+  const sid='rsy'+String(vk).replace(/\W/g,'')+ri;
+  return`<div class="sec rsy" id="${sid}" data-vk="${esc(vk)}" data-ri="${ri}" data-n="${esc(name)}"><div class="sh">🧩 Race story stake<span>${st.proven}/${st.total} signals proven · only proven count</span></div>
+   <div class="rsy-dc">${st.checks.map(([k,t])=>`<span class="${k}">${k==='ok'?'✔':'⚠'} ${esc(t)}</span>`).join('')}</div>
+   <div class="rsy-two"><div>
+    <div class="rsy-s"><span>🎯</span><span>Engine pick · score ${o.c.r.score} · gap ${o.c.gap.toFixed(1)}<span class="rsy-p pos">base +1</span></span><span class="rm"></span></div>
+    ${st.rows.map(r=>`<div class="rsy-s ${r.status==='proven'?'':'dim'}"><span></span><span>${esc(r.label)}${r.detail?` <span class="rm">(${esc(r.detail)})</span>`:''}${pill(r)}</span><span class="rm">${r.status==='proven'?`${r.lift>0?'+':''}${(r.lift*100).toFixed(1)} pts win · n=${r.n}`:r.n?`n=${r.n}`:''}</span></div>`).join('')}
+    ${st.rows.length?'':'<div class="rm" style="margin-top:6px">No context signal fired for this horse.</div>'}
+   </div><div>
+    <div class="rm">Conviction ${st.pts} pt${st.pts===1?'':'s'} · win chance ${(st.p*100).toFixed(0)}% (expected ${(st.exp*100).toFixed(0)}%) · fair <b>${st.fair.toFixed(2)}</b></div>
+    <div class="rsy-m">${RS_LVL.map((v,i)=>`<div class="${i===B.lvl?'cur':i<B.lvl&&i>0?'lit':''}">${v}</div>`).join('')}</div>
+    <div class="rm" style="margin-top:8px">💡 Possible bet if the price is…</div>
+    <div class="rsy-lad">${B.rows.length?B.rows.map(r=>`<div class="${r.u?'':'pass'} ${r.risk===1?'r1':r.risk===2?'r2':''}"><span>${esc(r.t)}</span><b>${r.u?r.u+'u':'Pass'}</b></div>`).join(''):'<div class="pass"><span>No proven story edge: no bet at any price</span><b>Pass</b></div>'}</div>
+    <div class="rsy-in"><span class="rm">Price I can get</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="7/2 or 4.5" value="${pr?pr.toFixed(2):''}" oninput="window.numClean(this,1);window.lgStoryPrice('${sid}',this.value)"><span class="rm">${pr?'card '+pr.toFixed(2):'no card price'}</span></div>
+    <div class="rsy-out"></div></div></div></div>`;
+};
+window.lgStoryPrice=function(sid,v){
+  const el=document.getElementById(sid);if(!el)return;const out=el.querySelector('.rsy-out');
+  let p=String(v||'').trim();p=p.includes('/')?(()=>{const[a,b]=p.split('/').map(Number);return b?a/b+1:NaN;})():parseFloat(p);
+  const o=window.lgStory(el.dataset.vk,+el.dataset.ri,el.dataset.n,p>1?p:null);if(!o)return;const s=o.s;
+  el.querySelectorAll('.rsy-lad>div').forEach((d,i)=>{const B=s.bands;d.classList.toggle('hit',!!(B&&p>1&&B.rows[i]&&p>=B.rows[i].lo&&p<B.rows[i].hi));});
+  const ok=s.u>0,rk=s.risk||0;
+  out.innerHTML=(rk?`<div class="rsy-rk r${rk}">${esc(RS_RISK[rk])}</div>`:'')+`<div class="rsy-g ${ok?(rk?'rk':''):'bad'}"><div><div class="rm">At your price</div>${p>1?p.toFixed(2):'—'} vs fair ${o.st.fair.toFixed(2)}</div>
+   <div style="text-align:right"><div class="rm">Advice</div><div class="big" style="color:${!ok?'var(--p-lose)':rk?'var(--p-gold)':'var(--p-win)'}">${ok?s.u+'u'+(rk===2?' 🚩':rk===1?' ⚠':''):p>1?'NO BET':'—'}</div>
+   <div class="rm">${!(p>1)?'enter a price':ok?(s.kind==='paper'?'paper stake · ':'')+(rk?'capped for risk':'EV +'+(s.ev*100).toFixed(0)+'%'):esc(s.why[0])}</div>
+   ${ok?`<button class="btn pri" style="margin-top:6px" onclick="window.lgOpenStory('${sid}',${s.u},${p})">＋ Log ${s.u}u @ ${p.toFixed(2)}</button>`:''}</div></div>`;
+};
+window.lgOpenStory=function(sid,u,p){const el=document.getElementById(sid);if(!el)return;openModal(el.dataset.vk,+el.dataset.ri,el.dataset.n,u);
+  setTimeout(()=>{const i=document.getElementById('lgPrice');if(i){i.value=(+p).toFixed(2);window.lgPriceTyped&&window.lgPriceTyped();window.lgUpd();}},40);};
 // small chip for race cards / runner rows — blank when no bet is advised
 function lgChip(s){
   if(!s||s.kind==='none')return'';
   if(s.kind==='ladder'){if(!s.ladder.length)return'';return `<span class="lg-schip${s.paper?' pp':''}" title="${esc(s.why.join(' · '))}">💡 ${s.ladder.slice(0,3).map(l=>`${l.u}u @ ${l.min.toFixed(2)}+`).join(' · ')}${s.paper?' · paper':''}</span>`;}
-  return `<span class="lg-schip${s.kind==='paper'?' pp':''}" title="${esc(s.why.join(' · '))}">💡 ${s.u}u${s.kind==='paper'?' · paper':''}</span>`;
+  return `<span class="lg-schip${s.kind==='paper'?' pp':''}" title="${esc(s.why.join(' · '))}">💡 ${s.u}u${s.risk===2?' 🚩':s.risk===1?' ⚠':''}${s.kind==='paper'?' · paper':''}</span>`;
 }
 window.lgChipForRunner=function(vk,ri,name){if(VIEW_ONLY)return'';try{const c=ctxFor(vk,ri,name);return c&&c.cat?lgChip(suggest(c)):'';}catch(e){return'';}};
 window.lgChipForRace=function(vk,ri){if(VIEW_ONLY||!D||!D.venues[vk])return'';try{const race=D.venues[vk].races[ri];const em=isIreland(race.course||D.venues[vk].course),va=!em&&isFrance(race.course||D.venues[vk].course);
@@ -5511,7 +5674,7 @@ window.lgUpd=()=>{
   if(c){const s=suggest(c,pr);
     if(s.kind==='none')adv=c.cat?`<div class="lg-sm">No bet advised — ${esc(s.why[0])}. You can still log it as your own call.</div>`:'';
     else if(s.kind==='ladder')adv=s.ladder.length?`<div class="lg-adv lg-z"><b>💡 Enter the price.</b> ${s.paper?'(paper) ':''}Stake by price: ${s.ladder.map(l=>`${l.u}u at ${l.min.toFixed(2)}+`).join(' · ')}</div>`:'';
-    else{adv=`<div class="lg-adv ${s.kind==='paper'?'lg-z':'lg-g'}"><b>💡 ${s.kind==='paper'?'Paper stake':'Engine suggests'} ${s.u}u (£${(s.u*unit).toFixed(2)})${M.type!=='WIN'?' — for a WIN bet':''}</b><ul>${[...s.why,s.paperWhy].filter(Boolean).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
+    else{adv=(s.risk?`<div class="lg-adv lg-w" style="${s.risk===2?'border-color:#dc2626;color:#991b1b':''}"><b>${esc(RS_RISK[s.risk])}</b></div>`:'')+`<div class="lg-adv ${s.kind==='paper'?'lg-z':'lg-g'}"><b>💡 ${s.kind==='paper'?'Paper stake':s.story?'🧩 Race story suggests':'Engine suggests'} ${s.u}u (£${(s.u*unit).toFixed(2)})${M.type!=='WIN'?' — for a WIN bet':''}</b><ul>${[...s.why,s.paperWhy].filter(Boolean).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
       btn.style.display='';btn.textContent=`Use ${s.u}u`;btn.onclick=()=>{window.lgUnit('u');document.getElementById('lgStake').value=s.u;window.lgUpd();};
       if(su>s.u*1.5)adv+=`<div class="lg-adv lg-w">⚠ Your stake (${su.toFixed(2)}u) is well above the suggestion.</div>`;}
     M.sug=s.u;}
@@ -5601,12 +5764,16 @@ function render(){
     const card=(t,b)=>`<div class="lg-card"><div class="lg-ch">${t}</div>${b}</div>`;
     const kpi=(l,v,s)=>`<div class="lg-kpi"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
     let h=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><div style="font-size:18px;font-weight:800">💷 Ledger</div><div class="lg-sm">${LG.db?'🟢 saved in race_data.db':'🟡 DB server off — saved in this browser only'} · private, never published</div><button class="vbtn" style="margin-left:auto;background:#15803d;color:#fff;border-color:#15803d" onclick="window.lgOpen()">＋ Log bet</button></div>`;
-    h+=card('Bankroll settings <span class="lg-sm" style="text-transform:none;letter-spacing:0;font-weight:400">— changing the unit only affects future bets; past bets keep the unit they were placed at</span>',`<div class="lg-set">
+    LG.sub=LG.sub||'bets';
+    h+=`<div class="lg-subtabs" role="tablist">${[['bets','💷 My bets'],['story','🧩 Story tracker'],['settings','⚙ Settings']].map(([k,l])=>`<button role="tab" aria-selected="${LG.sub===k}" class="${LG.sub===k?'on':''}" onclick="window.lgSubTab('${k}')">${l}</button>`).join('')}</div>`;
+    if(LG.sub==='story'){el.innerHTML=h+rsTrackerHTML(card,kpi);return;}
+    const setCard=card('Bankroll settings <span class="lg-sm" style="text-transform:none;letter-spacing:0;font-weight:400">— changing the unit only affects future bets; past bets keep the unit they were placed at</span>',`<div class="lg-set">
       <div class="lg-f"><label>1 unit = £</label><input type="number" min="1" step="1" value="${set.unit}" onchange="window.lgSet('unit',this.value)"></div>
       <div class="lg-f"><label>Starting bank £ <span style="text-transform:none;font-weight:400">(0 = notional 100u)</span></label><input type="number" step="10" min="0" value="${set.bank}" onchange="window.lgSet('bank',this.value)"></div>
-      <div class="lg-f"><label>Staking style</label><select onchange="window.lgSet('mode',this.value)"><option value="engine" ${set.mode==='engine'?'selected':''}>Engine-scaled (tiers + ¼ Kelly)</option><option value="flat" ${set.mode==='flat'?'selected':''}>Flat 1u</option></select></div>
+      <div class="lg-f"><label>Staking style</label><select onchange="window.lgSet('mode',this.value)"><option value="story" ${set.mode==='story'?'selected':''}>🧩 Race story (Prixm) · Kelly for ☘/Vanta</option><option value="engine" ${set.mode==='engine'?'selected':''}>Engine-scaled (tiers + ¼ Kelly)</option><option value="flat" ${set.mode==='flat'?'selected':''}>Flat 1u</option></select></div>
       <div class="lg-f"><label>Daily budget (% of bank)</label><input type="number" step="0.5" min="0" value="${set.pct}" onchange="window.lgSet('pct',this.value)"></div>
       <div class="lg-f"><label>Max single (u)</label><input type="number" step="0.5" value="${set.max}" onchange="window.lgSet('max',this.value)"></div></div>`);
+    if(LG.sub==='settings'){h+=setCard+card('🧩 How the Race story stake works',rsHowHTML(set));el.innerHTML=h;return;}
     h+=`<div class="lg-kpis">${kpi('Bank now',gbp(bankNow()),set.bank>0?'start £'+set.bank:'P&amp;L since start (£0)')}${kpi('Staking bank','£'+effBank().toFixed(0),set.bank>0?'start + P&amp;L':'notional 100u + P&amp;L')}${kpi('P&amp;L',`<span style="color:${plU()>=0?'#15803d':'#dc2626'}">${uf(plU())}</span>`,gbp(plGBP()))}${kpi('ROI',staked?`<span style="color:${plU()>=0?'#15803d':'#dc2626'}">${(plU()/staked*100).toFixed(1)}%</span>`:'—',staked.toFixed(1)+'u staked')}${kpi('Strike rate',st.length?(won/st.length*100).toFixed(0)+'%':'—',`${won}/${st.length} bets`)}${kpi('Open exposure',openU.toFixed(1)+'u','£'+open.reduce((a,b)=>a+ownU(b)*(+b.unit_gbp||10),0).toFixed(2)+' at risk')}${kpi('Max drawdown',`<span style="color:#dc2626">${uf(dd)}</span>`,brakeOn()?'🟠 brake ON':'brake off')}</div>`;
     const plan=planRows();
     const realGo=plan.filter(o=>o.s.kind==='go'&&o.u>0);
@@ -5656,7 +5823,7 @@ function render(){
     const grp=(k,f)=>{const g={};st.forEach(b=>{(g[f(b)]=g[f(b)]||[]).push(b);});return Object.entries(g).map(([n,bs])=>{const s=bs.reduce((a,b)=>a+ownU(b),0),p=bs.reduce((a,b)=>a+pnlOf(b),0);return [`${k}: <b>${esc(n)}</b>`,bs.length,`<b style="color:${p>=0?'#15803d':'#dc2626'}">${uf(p)}</b>`,s?(p/s*100).toFixed(0)+'%':'—'];});};
     h+=card('Breakdown',st.length?tbl(['Group','Bets','P&L','ROI'],[...grp('Engine',b=>b.engine==='emerald'?'☘ Emerald':b.engine==='vanta'?'Vanta':'Prixm'),...grp('Type',b=>b.bet_type),...grp('Stake',b=>followed(b)?'followed suggestion':'own call')]):'<div class="lg-sm">—</div>');
     const g=segSR('golden');
-    h+=card('How the stake is worked out',`<div style="font-size:12.5px;line-height:1.6">
+    h+=card('How the stake is worked out',`<div style="font-size:12.5px;line-height:1.6">${set.mode==='story'?'<div class="lg-adv lg-z" style="margin-bottom:8px">🧩 <b>Prixm picks use the Race story stake</b> (see ⚙ Settings / 🧩 Story tracker). The Kelly steps below apply to ☘ Emerald and Vanta picks.</div>':''}
       <b>1 · Win chance</b> — how this kind of pick has actually done in your logged results (engine × confidence × gap × handicap), pulled toward the average when the sample is small; then ⭐ Golden, Verification, 🧭 track fit (measured lifts) and volatile-race adjustments.<br>
       <b>2 · Stake</b> — ¼ Kelly × staking bank: bigger for a bigger edge, small for outsiders (Kelly allows for how often they lose). Nothing under +3% value. Max 3u; 5u only for ⭐ Golden + ✅ CONFIRMED.<br>
       <b>3 · Daily budget</b> — ${set.pct}% of today's staking bank. Picks are funded strongest first; the day's strongest bet is always funded in full.<br>
@@ -5666,6 +5833,7 @@ function render(){
     el.innerHTML=h;
   }catch(e){el.innerHTML=`<div style="padding:20px;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;border-radius:8px"><b>Ledger error:</b> ${esc(e.message)}</div>`;console.error('Ledger',e);}
 }
+window.lgSubTab=k=>{LG.sub=k;render();};
 const followed=b=>b.suggested_u>0&&Math.abs((+b.suggested_u)-(+b.stake_u))<0.01;
 const tbl=(head,rows)=>`<div style="overflow-x:auto;clear:both"><table class="lg-tbl"><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
 window.lgSet=(k,v)=>{const s=S();const n=parseFloat(v);s[k]=k==='mode'?v:(isNaN(n)?DEF[k]:n);saveS(s);refreshChrome();render();};
@@ -7292,7 +7460,8 @@ async function load(){
     // If stored data was pasted for this date or newer, never overwrite with file
     if(storedData&&pastedDate&&storedData.date===pastedDate&&storedData.date>=fileData.date){
       D=filterExcludedVenues(storedData);window._dataSource='stored';
-    }else if(!storedData||fileData.date!==storedData.date||fileRaces!==storedRaces||fileVenues!==storedVenues){
+    }else if(!storedData||fileData.date!==storedData.date||fileRaces!==storedRaces||fileVenues!==storedVenues
+      ||(fileData.processed_at||fileData.generated_at||'')!==(storedData.processed_at||storedData.generated_at||'')){ // re-processed file (e.g. 🧩 story signals added) beats the cached copy
       D=filterExcludedVenues(fileData);window._dataSource='file';
       // Clear stale picks so they recalculate from fresh data
       if(fileData.date){try{localStorage.removeItem(getPicksStorageKey(fileData.date));}catch(e){}}
@@ -7623,6 +7792,19 @@ function showGuide(){
     <div class="guide-section" style="border-left-color:#9ca3af">
       <h3><span class="gi">🧩</span> Layout notes</h3>
       <p style="font-size:11.5px">Runner table columns: <b>Age · Wt · RPR</b> (phone cards show "· 4yo · 9st4lb" after the form) · the right-hand sidebar scrolls on its own · race cards are equal size in each row · the <b>🟢 DB / 🟡 JSON</b> status sits in the header under the subtitle · tab names stay on one line (the bar scrolls sideways on narrow screens).</p>
+    </div>
+
+    <!-- RACE STORY STAKE -->
+    <div class="guide-section" style="border-left-color:#c8b89a">
+      <h3><span class="gi">🧩</span> Race story stake (💷 Ledger · Prixm picks)</h3>
+      <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
+        <li>The stake is set <b>race by race</b> from the horse's context, not a fixed formula. Each UK runner's story is read at racecard fetch from results logged <b>before</b> the race: going record, class drop, OR change, last run, new jockey/trainer, track fit, C&amp;D, days off, weather.</li>
+        <li><b>Only proven signals count.</b> After every Fetch Results each signal is re-tested on every past Prixm pick: 40+ cases, +5 pts above what that kind of pick usually wins, same direction in both halves of the data. Others show grey (“no effect”, “unproven”, “collecting”). Example tested on 1,266 picks: “poor form but the race suits” did <i>not</i> hold up.</li>
+        <li><b>Conviction → stake</b>: engine pick 1 pt + proven points → Pass · 0.5u · 1u · 2u · 3u · 4u · 5u (5u needs Verification ✅).</li>
+        <li><b>Price</b>: 🎯 Picks → open a pick → <b>🧩 Race story stake</b> shows the price ladder (“bet X if the price is Y”) and a <b>Price I can get</b> box. Too short → Pass · thin value → one level down · <span style="color:#b45309">⚠ +25% to 2× fair → max 1u</span> · <span style="color:#dc2626">🚩 over 2× fair → max 0.5u</span>. Picks priced like that won ~28% / ~15%, not ~38%: a big price means the market disagrees, so it never raises the stake.</li>
+        <li><b>Data checks</b> on every pick: form string direction (cards changed on 26 Aug 2026), the horse's true last run, same-name horses. Anything that can't be trusted is left blank.</li>
+        <li><b>💷 Ledger → 🧩 Story tracker</b>: paper log of every Prixm pick from 30 Nov 2026 (+ a 30-day preview) vs the old ¼ Kelly and flat 1u, by stake level, by price warning, every signal's progress, and the 🌧 weather tracker (forecasts saved daily + the going at race time from Racing Post). Switch style in ⚙ Settings; ☘ Emerald / Vanta keep ¼ Kelly.</li>
+      </ul>
     </div>
 
     <!-- WEIGHT VS LAST RUN -->
@@ -15367,7 +15549,7 @@ function rowHTML(p){const cc=CATC[p.category],br=p.betRec||{type:p.bet||'—'};
    <div class="acc" style="background:${cc}"></div>${silk(p.runner&&p.runner.silk_url)}
    <div style="min-width:0"><div class="pcr"><span class="cat" style="color:${cc}">● ${p.category==='NAP'?'NAP — BEST BET':p.category}</span>${seg?`<span class="cat">${seg}</span>`:''}${prime?`<span class="cat">${prime}</span>`:''}</div>
      <div class="rn">${esc(p.horse)}</div><div class="rm">${esc(p.time)} ${esc(tc(p.venue))} · ${p.fieldSize||'?'} run${p.jockey?' · '+esc(p.jockey):''}</div></div>
-   <div class="rr"><span class="betc" style="color:${betCol(br.type)}">${esc(br.type)}</span>
+   <div class="rr">${p.date===today()&&p.race&&!p.race._hist&&!VIEW_ONLY&&window.lgChipForRunner&&p.venueKey!=null?window.lgChipForRunner(p.venueKey,p.raceIdx,p.horse):''}<span class="betc" style="color:${betCol(br.type)}">${esc(br.type)}</span>
      <span class="eb">EDGE<i><u style="width:${p.edge}%;background:${cc}"></u></i><b style="color:${cc}">${p.edge}</b></span>${resChip(p)}</div></div>`;}
 
 function detHTML(p){
@@ -15441,6 +15623,7 @@ function detHTML(p){
        <div class="tags">${(br.tags||[]).map(t=>`<span class="tag ${t.c}">${t.c==='pos'?'✓':t.c==='neg'?'✗':'—'} ${esc(t.t)}</span>`).join('')}</div>
        ${fair?`<div class="rm" style="margin-top:10px">Value only when the price beats fair (${fair}).</div>`:''}</div></div>
    ${verifH}
+   ${canAct&&!VIEW_ONLY&&window.lgStoryPanel&&p.venueKey!=null?window.lgStoryPanel(p.venueKey,p.raceIdx,p.horse):''}
    <div class="two"><div class="sec"><div class="sh">Factor breakdown<span>${bdT.toFixed(1)} / ${MAX_SCORE}</span></div>${fac}</div>
      <div class="sec"><div class="sh">CDP — proven form<span>${p.cdpProven}/4 proven</span></div><div class="cdp">${cdp}</div>
        ${riv?`<div class="sh" style="margin-top:16px">The race<span>top 5 by score</span></div><table class="riv"><tr><th>#</th><th>Horse</th><th>Jockey</th><th class="r">Score</th><th class="r">Gap</th><th class="r">Win</th><th class="r">Price</th></tr>${riv}</table>`:''}</div></div>
