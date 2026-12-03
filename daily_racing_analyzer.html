@@ -5169,8 +5169,12 @@ function multiPnl(b,runs){
   if(d.k==='ACCA'){const nr=runs.some(r=>r.non_runner);
     if(!nr&&+b.price>0)return['W',u*(+b.price-1)];   // all won → the acca odds you logged (incl. boosts)
     if(nr&&!legs.every(l=>+l.price>0))return null; } // non-runner but no leg prices → settle by hand
-  const wf=i=>runs[i].non_runner?1:runs[i].finish_pos===1?(+legs[i].price||1):0;
-  const pf=i=>runs[i].non_runner?1:(runs[i].finish_pos&&legs[i].places&&runs[i].finish_pos<=legs[i].places)?legPlace(legs[i]):0;
+  // leg price = the price you logged, else the SP; a winning/placed leg with neither → settle by hand
+  const lpr=i=>+legs[i].price>1?+legs[i].price:(+runs[i].sp>1?+runs[i].sp:0);
+  const plc=i=>!!(runs[i].finish_pos&&legs[i].places&&runs[i].finish_pos<=legs[i].places);
+  if(runs.some((r,i)=>!r.non_runner&&(r.finish_pos===1||(d.ew&&plc(i)))&&!lpr(i)))return null;
+  const wf=i=>runs[i].non_runner?1:runs[i].finish_pos===1?lpr(i):0;
+  const pf=i=>runs[i].non_runner?1:plc(i)?legPlace({...legs[i],price:lpr(i)}):0;
   if(free){const ln=u/multiBets(d),gw=x=>x>0?ln*(x-1):0; // free bet: each winning line pays winnings only
     const won=combosOf(legs.length,d.sizes).reduce((a,c)=>a+gw(c.reduce((m,i)=>m*wf(i),1))+(d.ew?gw(c.reduce((m,i)=>m*pf(i),1)):0),0);
     return[won>0?'W':'L',won];}
@@ -5792,7 +5796,8 @@ function render(){
       const ret=potReturnU(b)*(+b.unit_gbp||10),fb=b.free_bet?' <b class="fit-badge" style="background:#fef3c7;color:#92400e">🎁 free</b>':'';
       return [lg.length?`${esc(b.date.slice(5))} <b>${b.bet_type==='ACCA'?lg.length+'-fold':esc(b.bet_type)}</b>${lg.map(l=>`<div class="lg-sm"><b style="color:var(--text)">${esc(l.horse)}</b> ${esc(l.venue)} ${esc(l.time)}${l.price?' @ '+(+l.price).toFixed(2):''}</div>`).join('')}`:`${esc(b.date.slice(5))} <b>${esc(b.horse)}</b><div class="lg-sm">${esc(b.venue)} ${esc(b.time)}</div>`,esc(b.bet_type)+fb,`${b.stake_u}u<div class="lg-sm">£${(b.stake_u*b.unit_gbp).toFixed(2)}</div>`,md?'<span class="lg-sm">legs</span>':(+b.price).toFixed(2),
         `<b style="color:#15803d">£${ret.toFixed(2)}</b><div class="lg-sm">${b.free_bet?'winnings only':'+£'+(ret-b.stake_u*(+b.unit_gbp||10)).toFixed(2)}</div>`,
-        manual?`${md?'<div class="lg-sm">auto when all legs are in · or</div>':''}<button class="vbtn lg-mini" onclick="window.lgSettle(${idq},'W')">Won</button> <button class="vbtn lg-mini" onclick="window.lgSettle(${idq},'L')">Lost</button> <button class="vbtn lg-mini" onclick="window.lgSettle(${idq},'V')">Void</button>`:'<span class="lg-sm">auto on Fetch Results</span>',
+        md?`<div class="lg-sm">auto when all legs are in · or</div><button class="vbtn lg-mini" title="Set each leg's result; the return is worked out for the bet type" onclick="window.lgSettleLegs(${idq})">🧮 Settle legs</button> <button class="vbtn lg-mini" onclick="window.lgSettle(${idq},'V')">Void</button>`:
+        manual?`<button class="vbtn lg-mini" onclick="window.lgSettle(${idq},'W')">Won</button> <button class="vbtn lg-mini" onclick="window.lgSettle(${idq},'L')">Lost</button> <button class="vbtn lg-mini" onclick="window.lgSettle(${idq},'V')">Void</button>`:'<span class="lg-sm">auto on Fetch Results</span>',
         `<span style="white-space:nowrap"><button class="vbtn lg-mini" title="Cash out: enter the cash you got back" onclick="window.lgCashOpen(${idq})">💰 Cash out</button> <button class="vbtn lg-mini" title="Edit (wrong horse / price / stake)" onclick="window.lgEdit(${idq})">✏️ Edit</button> <button class="vbtn lg-mini" title="Delete" onclick="window.lgDel(${idq})">🗑</button></span>`];});
     h+=card('Open bets',openRows.length?tbl(['Bet','Type','Stake','Price','To return','Settle',''],openRows):'<div class="lg-sm">No open bets.</div>');
     const fl=st.filter(b=>(!F.eng||b.engine===F.eng)&&(!F.type||b.bet_type===F.type)&&(!F.sug||(F.sug==='f'?followed(b):!followed(b)))).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
@@ -5856,6 +5861,33 @@ window.lgCashOpen=id=>{const b=LG.bets.find(x=>x.id===id);if(!b)return;const sta
   window._lgCashUpd=()=>{const v=parseFloat(document.getElementById('lgCash').value),el=document.getElementById('lgCashPl');if(isNaN(v)){el.textContent='';return;}const p=b.free_bet?v:v-stake;
     el.innerHTML=`P&amp;L <b style="color:${p>=0?'#15803d':'#dc2626'}">${gbp(p)}</b> (${uf(p/b.unit_gbp)})${b.free_bet?', free bet so all of it is profit':` · stake was £${stake.toFixed(2)}`}`;};
   setTimeout(()=>{const f=document.getElementById('lgCash');f&&f.focus();},30);};
+// 🧮 settle a multiple by hand, leg by leg → return worked out for the bet type (Trixie 2 of 3 win = the double pays)
+window.lgSettleLegs=id=>{const b=LG.bets.find(x=>x.id===id);if(!b)return;const legs=legsOf(b),d=multiDef(b.bet_type,legs.length);if(!d)return;
+  const H=((window._allHistory||window._resultsHistory||{}).races)||[];
+  const known=legs.map(l=>findRun(H,b.date,l.venue,l.time,l.horse));
+  const opts=[['W','Won'],['P','Placed'],['L','Lost'],['N','Non-runner']];
+  const pre=r=>!r?'':r.non_runner?'N':r.finish_pos===1?'W':'L';
+  window._lgSL={b,legs,d,res:legs.map((_,i)=>pre(known[i])),pr:legs.map((l,i)=>+l.price>1?(+l.price).toFixed(2):(known[i]&&+known[i].sp>1?(+known[i].sp).toFixed(2):''))};
+  const S_=window._lgSL;
+  miniModal('🧮 Settle '+esc(b.bet_type==='ACCA'?legs.length+'-fold':b.bet_type),`<div class="lg-sm" style="margin-bottom:6px">Pick each leg's result — the return is worked out for the bet type.</div>
+    ${legs.map((l,i)=>`<div class="lg-f" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:140px"><b>${esc(l.horse)}</b><div class="lg-sm">${esc(l.venue)} ${esc(l.time)}${l.places?` · top ${l.places}`:''}</div></div>
+      <span class="lg-seg">${opts.filter(o=>o[0]!=='P'||d.ew).map(o=>`<button data-sl="${i}" data-v="${o[0]}" class="${S_.res[i]===o[0]?'on':''}" onclick="window._lgSLset(${i},'${o[0]}')">${o[1]}</button>`).join('')}</span>
+      <input type="text" inputmode="decimal" style="width:64px" placeholder="price" value="${S_.pr[i]}" oninput="window._lgSL.pr[${i}]=this.value;window._lgSLupd()"></div>`).join('')}
+    <div id="lgSLout" class="lg-sm" style="margin-top:6px"></div>`,async()=>{
+    const o=window._lgSLcalc();if(!o){document.getElementById('lgSum').innerHTML='<span style="color:#dc2626">Set every leg (and a price for each winner).</span>';return;}
+    Object.assign(b,{result:o[0],pnl_u:Math.round(o[1]*10000)/10000,settled_at:new Date().toISOString().slice(0,19)});
+    await saveBet(b);window.lgClose();toast(`Settled ${b.bet_type}: ${gbp(o[1]*b.unit_gbp)}`);});
+  window._lgSLcalc=()=>{const s=window._lgSL;if(s.res.some(x=>!x))return null;
+    const runs=s.res.map((x,i)=>({non_runner:x==='N',finish_pos:x==='W'?1:x==='P'?(+s.legs[i].places||2):99,sp:parsePrice(s.pr[i])}));
+    const bb={...s.b,legs:s.legs.map((l,i)=>({...l,price:parsePrice(s.pr[i])||l.price}))};
+    if(s.d.k==='ACCA'&&s.res.every(x=>x==='W')&&!(+bb.price>1))bb.price=bb.legs.reduce((a,l)=>a*(+l.price||0),1);
+    return multiPnl(bb,runs);};
+  window._lgSLset=(i,v)=>{window._lgSL.res[i]=v;document.querySelectorAll(`#lgModal button[data-sl="${i}"]`).forEach(x=>x.classList.toggle('on',x.dataset.v===v));window._lgSLupd();};
+  window._lgSLupd=()=>{const el=document.getElementById('lgSLout');if(!el)return;const o=window._lgSLcalc();
+    if(!o){el.textContent=window._lgSL.res.some(x=>!x)?'':'Need a price for every winning leg.';return;}
+    const ret=b.free_bet?o[1]:o[1]+(+b.stake_u||0);
+    el.innerHTML=`Returns <b>£${(ret*b.unit_gbp).toFixed(2)}</b> · P&amp;L <b style="color:${o[1]>=0?'#15803d':'#dc2626'}">${gbp(o[1]*b.unit_gbp)}</b> (${o[0]==='W'?'won':o[0]==='P'?'part return':o[0]==='V'?'void':'lost'})`;};
+  window._lgSLupd();};
 // ✏ edit: fix a wrong horse / price / stake / type. A settled bet goes back to open so it re-settles on the new
 // details (auto types on the next results check; manual types → Won/Lost again). A cash-out keeps its cash amount.
 window.lgEdit=id=>{const b=LG.bets.find(x=>x.id===id);if(!b)return;const legs=legsOf(b),md=multiDef(b.bet_type,legs.length),unit=+b.unit_gbp||S().unit;
