@@ -43,33 +43,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .vbtn.venue-has-match{border-color:#22c55e!important;color:#22c55e!important}
 .vbtn.venue-no-match{border-color:#ef4444!important;color:#ef4444!important;opacity:.5}
 .vbtn.on.venue-has-match,.vbtn.on.venue-no-match{color:#fff!important;opacity:1}
-#fieldSizeBar .vbtn.on{background:#331832;color:#fff;border-color:#331832}
-#fieldSizeBar .vbtn:hover{border-color:#331832;color:var(--text)}
 /* Filter pill bar */
-.fsb-bar{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.fsb-pill{position:relative;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:600;background:var(--card2);color:var(--muted);border:1px solid var(--border);transition:all .15s;user-select:none;white-space:nowrap}
-.fsb-pill:hover{border-color:var(--accent);color:var(--text)}
-.fsb-pill.open{border-color:var(--accent);color:var(--text)}
-.fsb-pill.active{background:rgba(124,58,237,.12);border-color:var(--accent);color:var(--text)}
-.fsb-badge{background:var(--accent);color:#fff;font-size:9px;font-weight:800;border-radius:10px;padding:1px 5px;min-width:16px;text-align:center;line-height:14px}
-.fsb-arrow{font-size:9px;opacity:.45;transition:transform .15s}
-.fsb-pill.open .fsb-arrow{transform:rotate(180deg)}
-.fsb-drop{position:absolute;top:calc(100% + 6px);left:0;z-index:300;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.55);min-width:190px;animation:fsb-in .1s ease}
-.fsb-drop-right{left:auto;right:0}
-@keyframes fsb-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
-.fsb-drop-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:8px}
-.fsb-chips{display:flex;gap:5px;flex-wrap:wrap}
-.fsb-chip{padding:4px 11px;border-radius:14px;cursor:pointer;font-size:11px;font-weight:600;background:var(--card2);color:var(--muted);border:1px solid var(--border);white-space:nowrap;display:inline-block;position:relative;overflow:hidden;transition:color .2s,border-color .2s}
-.fsb-chip::before{content:'';position:absolute;inset:0;background:rgba(124,58,237,.18);transform:translateX(-105%);transition:transform .22s cubic-bezier(.4,0,.2,1);border-radius:inherit;pointer-events:none}
-.fsb-chip.on::before{transform:translateX(0)}
-.fsb-chip:hover{border-color:var(--accent);color:var(--text)}
-.fsb-chip.on{color:var(--text);border-color:var(--accent)}
-.fsb-chip.colored{border-left-width:3px}
-.fsb-chip-note{font-size:9px;color:var(--muted);margin-top:3px;padding-left:2px}
-.fsb-chip-note b{color:var(--accent)}
-.fsb-drop-sep{border:none;border-top:1px solid var(--border);margin:8px 0}
-.fsb-clear{font-size:11px;color:var(--muted);cursor:pointer;padding:5px 10px;border-radius:20px;border:1px solid transparent;background:none;font-weight:600;margin-left:4px;transition:color .15s}
-.fsb-clear:hover{color:#f87171}
 .race-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 .rc{background:var(--card);border-radius:10px;padding:16px;border:1px solid var(--border);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;position:relative;max-height:700px;overflow:hidden}
 .rc.rc-collapsing{animation:rc-collapse .28s ease forwards;pointer-events:none}
@@ -971,8 +945,6 @@ html[data-theme="nothing"] .wtc-up{color:#e0a84a}html[data-theme="nothing"] .wtc
 .landing .rc .rc-combo-tag{font-size:9px;color:#059669;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:4px;padding:2px 7px;font-weight:600}
 .landing .rc .rc-head,.landing .rc .rmeta,.landing .rc .top-pick-preview,.landing .rc .rc-spread,.landing .rc .race-brief{display:none!important}
 .landing .rc .golden-flag,.landing .rc .silver-flag,.landing .rc .bronze-flag{display:none!important}
-/* filter bar wrapper in light theme */
-.landing #fieldSizeBar .fsb-bar{background:#fff;border:1px solid #e5e0d8;border-radius:8px;padding:8px 12px}
 /* header light */
 .hdr{background:#fff!important;background-image:none!important;border-bottom:1px solid #e5e0d8!important;padding:12px 28px!important}
 .hdr h1{font-size:20px!important;font-weight:900!important;color:#15803d!important;letter-spacing:-.5px}
@@ -1059,8 +1031,6 @@ html[data-theme="nothing"] .wtc-up{color:#e0a84a}html[data-theme="nothing"] .wtc
 .hsp-btn:hover{background:#dbeafe!important;border-color:#3b82f6!important}
 /* connection dropdown */
 .conn-dropdown{background:#fff!important;border-color:#e5e0d8!important;box-shadow:0 6px 20px rgba(0,0,0,.12)!important}
-/* filter ON pill (fieldSizeBar) */
-#fieldSizeBar .vbtn.on{background:#15803d!important;border-color:#15803d!important}
 /* Prixm edge bar track */
 .prixm-edge-bar{background:#e5e7eb!important}
 /* Golden flag chips (light bg variants) */
@@ -1087,9 +1057,6 @@ html[data-theme="nothing"] .wtc-up{color:#e0a84a}html[data-theme="nothing"] .wtc
 .pl-launch{color:#fff!important}
 /* Performance tab: card backgrounds via var(--card) auto-adapt, but check inline dark */
 /* view-only badge */
-/* fieldSizeBar venue pill ON state (ID specificity > .landing class) */
-#fieldSizeBar .vbtn.on{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
-#fieldSizeBar .vbtn:hover{border-color:#15803d!important;color:#15803d!important}
 /* unban button text on light */
 .unban-action-btn{color:#15803d!important;border-color:rgba(21,128,61,.35)!important;background:rgba(21,128,61,.1)!important}
 /* BP count/export/fab use old teal - update to forest green */
@@ -1351,11 +1318,6 @@ html[data-theme="nothing"] .vbtn.seg-btn:hover{border-color:#3a3a3a!important;co
 html[data-theme="nothing"] .vbtn.seg-btn.on{background:#f5f2eb!important;border-color:#f5f2eb!important;color:#0a0a0a!important}
 html[data-theme="nothing"] .vbtn.seg-btn.seg-em.on{background:#5bb39a!important;border-color:#5bb39a!important;color:#0a0a0a!important}
 html[data-theme="nothing"] .venues-bar .vbtn.on{color:#f5f2eb!important;border-bottom-color:#c8b89a!important}
-html[data-theme="nothing"] #fieldSizeBar .fsb-bar{background:transparent!important;border:none!important;border-top:1px solid #1a1a1a!important;border-bottom:1px solid #1a1a1a!important;border-radius:0!important;padding:12px 0!important}
-html[data-theme="nothing"] .fsb-pill,html[data-theme="nothing"] #fieldSizeBar .vbtn{background:transparent!important;border:1px solid #222!important;border-radius:0!important;color:#7d786f!important;font-size:10px!important;font-weight:400!important;letter-spacing:.14em;text-transform:uppercase}
-html[data-theme="nothing"] .fsb-pill:hover,html[data-theme="nothing"] .fsb-pill.open,html[data-theme="nothing"] #fieldSizeBar .vbtn:hover{border-color:#3a3a3a!important;color:#f5f2eb!important}
-html[data-theme="nothing"] .fsb-pill.active,html[data-theme="nothing"] #fieldSizeBar .vbtn.on{background:#141414!important;border-color:#c8b89a!important;color:#f5f2eb!important}
-html[data-theme="nothing"] .fsb-drop{background:#111!important;border:1px solid #2a2a2a!important;border-radius:0!important;box-shadow:0 18px 40px rgba(0,0,0,.6)!important}
 
 /* ---------- race cards: hairline grid ---------- */
 html[data-theme="nothing"] .landing .race-cards{gap:1px!important;background:#1a1a1a;border:1px solid #1a1a1a}
@@ -1546,7 +1508,6 @@ html[data-theme="nothing"] svg text[fill="#6b7280"],html[data-theme="nothing"] s
   html[data-theme] .venues-bar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -14px 10px!important;padding:0 14px 2px!important}
   html[data-theme] .venues-bar::-webkit-scrollbar{display:none}
   html[data-theme] .venues-bar .vbtn{flex:0 0 auto;min-height:40px;white-space:nowrap}
-  html[data-theme] .fsb-pill,html[data-theme] #fieldSizeBar .vbtn{min-height:38px}
   html[data-theme] .d1-layout{display:flex!important;flex-direction:column!important;gap:14px!important}
   html[data-theme] .d1-layout>div:first-child{order:1}
   html[data-theme] .d1-aside{display:contents!important}
@@ -1795,6 +1756,70 @@ html[data-theme="nothing"] svg text[fill="#6b7280"],html[data-theme="nothing"] s
   html[data-theme] #watchbackView,html[data-theme] #emeraldView,html[data-theme] #vantaView,html[data-theme] #ledgerView,html[data-theme] #topFinishView,html[data-theme] #mView{padding:14px 14px 24px!important}
 }
 </style>
+<style id="horseFinderCss">
+/* 🔎 HORSE FINDER filter bar (2026-12-18). Own theme vars; ntRemap() skips .hf */
+:root{--h-card:#fff;--h-card2:#f5f3f0;--h-line:#e5e0d8;--h-line2:#d3ccc1;--h-text:#111827;--h-mut:#5f6672;--h-acc:#15803d;--h-on:#fff;--h-soft:#e9f5ed;--h-good:#15803d;--h-mid:#1d4ed8;--h-bad:#b91c1c;--h-r:8px;--h-pill:20px;--h-disp:inherit;--h-dw:800;--h-sh:0 10px 30px rgba(0,0,0,.16)}
+html[data-theme="nothing"]{--h-card:#0f0f0f;--h-card2:#161616;--h-line:#1f1f1f;--h-line2:#323232;--h-text:#f5f2eb;--h-mut:#9a948a;--h-acc:#c8b89a;--h-on:#0a0a0a;--h-soft:#1b1914;--h-good:#9fd6ae;--h-mid:#93b4e8;--h-bad:#e59a8c;--h-r:0px;--h-pill:0px;--h-disp:'Bebas Neue',sans-serif;--h-dw:400;--h-sh:0 14px 40px rgba(0,0,0,.8)}
+.hf{color:var(--h-text)}.hf *{box-sizing:border-box}.hf button,.hf input{font:inherit;color:inherit}.hf button{cursor:pointer;background:none;border:0}
+.hf :focus-visible{outline:2px solid var(--h-acc);outline-offset:2px}
+.hf .hf-btn{border:1px solid var(--h-line2);border-radius:var(--h-pill);padding:6px 12px;font-size:12px;white-space:nowrap}.hf .hf-btn:hover{border-color:var(--h-acc)}.hf .hf-btn.pri{background:var(--h-acc);color:var(--h-on);border-color:var(--h-acc)}
+html[data-theme] .landing #venueBar,html[data-theme] #venueBar{gap:6px!important}
+#venueBar .hf-meet{display:inline-flex;border:1px solid var(--h-line2);border-radius:var(--h-pill);background:var(--h-card);overflow:hidden;font-size:12px}
+#venueBar .hf-meet button{padding:6px 11px;color:var(--h-mut);white-space:nowrap}#venueBar .hf-meet button:hover{color:var(--h-text)}#venueBar .hf-meet .x{border-left:1px solid var(--h-line);padding:6px 9px}#venueBar .hf-meet .x:hover{color:var(--h-bad)}
+#venueBar .hf-meet.on{border-color:var(--h-acc)}#venueBar .hf-meet.on button:first-child{background:var(--h-acc);color:var(--h-on)}
+#venueBar .hf-meet.off button:first-child{text-decoration:line-through;opacity:.6}#venueBar .hf-meet.off .x{color:var(--h-bad)}#venueBar .hf-meet.dim{opacity:.45}
+.hf-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px}
+.hf-top{background:var(--h-card);border:1px solid var(--h-line);border-radius:var(--h-r) var(--h-r) 0 0;position:relative;z-index:40}.hf-top .hf-row+.hf-row{border-top:1px solid var(--h-line)}
+.hf .hf-in{background:var(--h-card2)!important;border:1px solid var(--h-line2);border-radius:var(--h-pill);padding:6px 12px;font-size:12px;min-width:0}.hf .hf-in::placeholder{color:var(--h-mut);opacity:1}.hf .hf-top .hf-q{width:190px}.hf .hf-svn{flex:1}
+.hf-pw{position:relative}
+.hf .hf-pill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--h-line2);border-radius:var(--h-pill);background:var(--h-card2);color:var(--h-mut);padding:6px 11px;font-size:12px;font-weight:500;white-space:nowrap}
+.hf .hf-pill:hover,.hf .hf-pill.open{color:var(--h-text);border-color:var(--h-acc)}.hf .hf-pill.act{color:var(--h-text);border-color:var(--h-acc);background:var(--h-soft)}
+.hf-pill b{background:var(--h-acc);color:var(--h-on);font-size:10px;padding:0 6px;border-radius:9px;line-height:16px}.hf-pill i{font-style:normal;font-size:9px;opacity:.6}
+.hf-drop{position:absolute;z-index:5;top:calc(100% + 8px);left:0;width:430px;max-width:calc(100vw - 40px);max-height:min(70vh,560px);overflow:auto;background:var(--h-card);border:1px solid var(--h-line2);border-radius:var(--h-r);box-shadow:var(--h-sh);padding:14px 16px}
+.hf-g{margin-bottom:14px}.hf-g:last-child{margin-bottom:0}.hf-gl{font-size:12px;font-weight:500;margin-bottom:6px}.hf-gl small{color:var(--h-mut);font-weight:400;font-size:11px}
+.hf-chips{display:flex;flex-wrap:wrap;gap:6px}.hf-own{display:inline-flex}
+.hf .hf-chip{border:1px solid var(--h-line2);border-radius:var(--h-pill);padding:5px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hf-chip em{font-style:normal;color:var(--h-mut)}.hf .hf-chip:hover{border-color:var(--h-acc)}.hf .hf-chip.on{background:var(--h-acc);border-color:var(--h-acc);color:var(--h-on)}.hf-chip.on em{color:inherit;opacity:.75}.hf-chip.zero:not(.on){opacity:.5}.hf .hf-chip:disabled{cursor:not-allowed;opacity:.4}
+.hf-sl{display:flex;align-items:center;gap:12px;margin:8px 0}.hf-sl input{flex:1;accent-color:var(--h-acc);min-width:0}.hf-sl output{font-family:var(--h-disp);font-weight:var(--h-dw);font-size:24px;line-height:1;min-width:62px;text-align:right}
+.hf-hint{font-size:11.5px;color:var(--h-mut);margin:6px 0 0}.hf-lab{font-size:12px;color:var(--h-mut)}
+.hf-state{background:var(--h-soft);border:1px solid var(--h-line);border-top:0;border-radius:0 0 var(--h-r) var(--h-r);margin-bottom:10px;position:sticky;top:var(--stickyTop,0px);z-index:30}
+.hf-cnt{font-family:var(--h-disp);font-weight:var(--h-dw);font-size:20px;line-height:1;margin-right:6px}
+.hf .hf-tag{display:inline-flex;align-items:center;gap:7px;background:var(--h-card);border:1px solid var(--h-acc);border-radius:var(--h-pill);padding:4px 10px;font-size:12px}.hf .hf-tag:hover{border-color:var(--h-bad)}.hf-tag span{color:var(--h-mut)}
+.hf-seg{display:inline-flex;border:1px solid var(--h-line2);border-radius:var(--h-pill);overflow:hidden;background:var(--h-card)}.hf .hf-seg button{padding:5px 10px;font-size:12px;color:var(--h-mut);white-space:nowrap}.hf .hf-seg button+button{border-left:1px solid var(--h-line2)}.hf .hf-seg button.on{background:var(--h-acc);color:var(--h-on)}
+.hf-sp{flex:1}
+/* dark theme: lift the open menu off the near-black page */
+html[data-theme="nothing"] .hf-drop{--h-card:#1c1c1c;--h-line2:#454545;border-color:#5c5547}
+/* matching horses on a race card */
+.hf-ms{border-top:1px solid var(--h-line);background:var(--h-soft);font-size:12px}
+.hf-m{padding:8px 12px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:3px 8px;align-items:center}.hf-m+.hf-m{border-top:1px solid var(--h-line)}.hf-m img,.hf-td img{width:24px;height:24px;object-fit:contain}
+.hf-mn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hf-mn small{font-weight:400;color:var(--h-mut);font-size:11px}
+.hf-m .hf-why{grid-column:2/-1}.hf-why{font-size:11px;color:var(--h-good)!important;overflow-wrap:anywhere}
+.hf .hf-more{width:100%;padding:7px;font-size:11.5px;border-top:1px solid var(--h-line);color:var(--h-mut)}.hf .hf-more:hover{color:var(--h-text)}
+html[data-theme] .landing .race-cards.hf-auto{grid-auto-rows:auto;align-items:start}
+html[data-theme="nothing"] .landing .race-cards.hf-auto{gap:10px!important;background:none!important;border-color:transparent!important}html[data-theme="nothing"] .landing .race-cards.hf-auto .rc{border:1px solid #1a1a1a!important}
+html[data-theme] .landing .race-cards.hf-one{display:block!important;background:none!important;border:0!important}
+/* horse list */
+.hf-tw{overflow-x:auto;border:1px solid var(--h-line);border-radius:var(--h-r);background:var(--h-card)}
+.hf-tw table{border-collapse:collapse;width:100%;font-size:12px}.hf-tw th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--h-line2);white-space:nowrap;font-size:11.5px;font-weight:500;color:var(--h-mut)}.hf-tw th button{padding:0}.hf-tw th button:hover,.hf-tw th.s{color:var(--h-text)}
+.hf-tw td{padding:8px;border-bottom:1px solid var(--h-line);vertical-align:middle;font-variant-numeric:tabular-nums}.hf-tw tbody tr{cursor:pointer}.hf-tw tbody tr:hover{background:var(--h-card2)}.hf-tw tr:last-child td{border-bottom:0}
+.hf-tw td small{color:var(--h-mut);display:block;font-size:11px}.hf-tw td b{font-weight:600}.hf-td{display:grid;grid-template-columns:24px minmax(130px,1fr);gap:9px;align-items:center}.hf-pt{display:none}
+.hf-fs{display:inline-flex;gap:2px}.hf-fs i{font-style:normal;width:16px;height:16px;display:grid;place-items:center;font-size:10px;border:1px solid var(--h-line2);color:var(--h-mut)}.hf-fs .w{background:var(--h-good);color:var(--h-card);border-color:var(--h-good)}.hf-fs .p{border-color:var(--h-mid);color:var(--h-mid)}
+.hf-empty{border:1px dashed var(--h-line2);border-radius:var(--h-r);padding:34px 20px;text-align:center}.hf-empty h2{font-family:var(--h-disp);font-weight:var(--h-dw);font-size:24px;line-height:1.1;margin:0 0 6px}.hf-empty p{color:var(--h-mut);margin:0 0 14px}.hf-empty .hf-chips{justify-content:center}
+@media(min-width:701px){#fieldSizeBar.hf{display:contents}}
+@media(max-width:700px){
+  .hf .hf-chip,.hf .hf-btn,.hf .hf-tag,.hf .hf-seg button{min-height:38px;align-items:center}.hf .hf-chip{white-space:normal;text-align:left}
+  html[data-theme] #fieldSizeBar.hf .hf-q{width:100%;min-height:42px;font-size:16px;margin-bottom:4px}
+  html.ph-filt-on[data-theme] #fieldSizeBar.hf{padding-bottom:0!important}
+  #fieldSizeBar details{border-bottom:1px solid var(--h-line)}#fieldSizeBar summary{padding:13px 0;cursor:pointer;font-weight:500;font-size:13px}#fieldSizeBar details[open]{padding-bottom:14px}
+  .hf-foot{position:sticky;bottom:0;display:flex;gap:8px;background:var(--h-card);padding:12px 0 calc(14px + env(safe-area-inset-bottom))}.hf .hf-foot .pri{flex:1;min-height:44px}
+  /* one sideways-scrolling row, so the pinned bar stays short: count, cards/list, then the tags */
+  #phQuick .hf-state{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:1px solid var(--h-line);border-radius:10px;margin:6px 0;padding:6px 10px}#phQuick .hf-state>*{flex-shrink:0;order:2}#phQuick .hf-state>.hf-cnt{order:0}#phQuick .hf-state>.hf-seg:last-child{order:1}#phQuick .hf-sp{display:none}
+  html.hf-horses[data-theme] #phPicks{display:none!important} /* looking for horses → results first */
+  html[data-theme] .ph-hr{gap:8px}
+  html[data-theme] .landing .rc>.hf-ms{display:block!important}
+  .hf-tw table,.hf-tw tbody{display:block}.hf-tw thead,.hf-tw td.hp{display:none}.hf-tw tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--h-line)}.hf-tw td{border:0}.hf-pt{display:inline}
+}
+</style>
 <script src="results_history.js" onerror=""></script>
 <script src="daily_race_data.js" onerror=""></script>
 <script src="weather_signal.js" onerror=""></script>
@@ -1990,7 +2015,7 @@ window.addEventListener('load',f);window.addEventListener('resize',f);setTimeout
 </div>
 
 <script>
-let D=null, st={venue:'all', fieldFilter:new Set(), comboFilter:false, raceTypeFilter:'all', engineFilter:'all', fitFilter:'all', primeFilter:false, regionFilter:new Set(), raceCodeFilter:'all', confidenceFilter:'all', gapFilter:new Set(), hideBanned:false, openRace:null, sort:'score', sortDir:-1, expanded:null, detailTab:'main', h2hPair:null, compareSelect:new Set(), xaVenue:null, attrFilter:{active:new Set(), logic:'OR'}};
+let D=null, st={venue:'all', hideBanned:false, openRace:null, sort:'score', sortDir:-1, expanded:null, detailTab:'main', h2hPair:null, compareSelect:new Set(), xaVenue:null, attrFilter:{active:new Set(), logic:'OR'}};
 
 // ==================== PER-DAY DATA STATUS TRACKER ====================
 function getDayStatus(date){
@@ -7853,8 +7878,9 @@ function showGuide(){
     <!-- FILTERS & TOGGLES -->
     <div class="guide-section" style="border-left-color:#9ca3af">
       <h3><span class="gi">🎛</span> New filters &amp; toggles</h3>
-      <p style="font-size:11.5px"><b>🌍 Region</b> pill (first in the filter bar) — show only 🇬🇧 UK / 🇮🇪 Ireland / 🇪🇺 Europe cards (multi-select, cleared by Clear all) · <b>🎯 Prime</b> one-click toggle · <b>Performance → 📅 Picks calendar</b>: one month at a time (◀ ▶), each day's win / place and the 1u win-single P/L of the picks at SP.</p>
-      <p style="font-size:11.5px"><b>Engine</b> pill (Prixm · UK / ☘ Emerald · IRE) and <b>🧭 Track fit</b> pill (❌ top pick unsuited / hide those races) in the race filter bar · <b>Performance</b> tab has a Prixm / ☘ Emerald toggle — UK and Irish results never mix · header chip shows your bank and P&amp;L.</p>
+      <p style="font-size:11.5px"><b>🔎 Horse Finder</b> (the filter bar above the race cards): find horses by their stats without opening each racecard. <b>Race</b> and <b>Engine</b> hold the earlier filters (region, code, field size, gap, confidence, segment). <b>Last run · Strike rate · Proven here · Jockey &amp; trainer · Today</b> look at each horse. The number beside an option is what you will see with it on.</p>
+      <p style="font-size:11.5px">Filters must all be true for the <b>same horse</b> (switch to <b>Match any</b> for at least one). <b>Top 3 / Top pick</b> keeps only the engine's highest scored horses. Matching horses and the reason show on the race card, or use <b>Horse list</b> for a sortable table. <b>Exclude</b>, or ✕ on a track, hides it and is remembered. <b>★ Saved</b> keeps your own filters. Strike rates use our logged runs only. Filters never change scores, picks or the Ledger.</p>
+      <p style="font-size:11.5px"><b>Performance → 📅 Picks calendar</b>: one month at a time (◀ ▶), each day's win / place and the 1u win-single P/L of the picks at SP. The tab has a Prixm / ☘ Emerald / Vanta toggle, and results never mix between engines · the header chip shows your bank and P&amp;L.</p>
     </div>
 
     <!-- SYSTEM OVERVIEW -->
@@ -10136,225 +10162,314 @@ async function renderTopPicks(){
   updateStatus();
 }
 
-function renderVenueBar(){
-  const venues=Object.keys(D.venues);
-  const codeActive=st.raceCodeFilter&&st.raceCodeFilter!=='all';
-  document.getElementById('venueBar').innerHTML=
-    `<button class="vbtn ${st.venue==='all'?'on':''}" onclick="filterVenue('all')">All (${venues.length})</button>`+
-    venues.map(v=>{
-      const vd=D.venues[v];
-      let matchCls='';
-      if(codeActive){
-        const hasMatch=(vd.races||[]).some(r=>(r.race_type||'').trim()===st.raceCodeFilter);
-        matchCls=hasMatch?' venue-has-match':' venue-no-match';
-      }
-      return `<button class="vbtn${st.venue===v?' on':''}${matchCls}" onclick="filterVenue('${v}')">${vd.course} (${vd.race_count})</button>`;
-    }).join('');
+function renderVenueBar(){ // click a track = only that one · ✕ = hide it (remembered, same list as Exclude)
+  const types=hf.on.filter(k=>k.startsWith('ty:')).map(k=>k.slice(3)),all=Object.values(D.venues).reduce((a,v)=>a+v.races.length,0);
+  document.getElementById('venueBar').innerHTML=`<span class="hf hf-meet${st.venue==='all'?' on':''}"><button type="button" data-hf="ven" data-k="all">All ${all}</button></span>`
+    +Object.entries(D.venues).map(([vk,v])=>{const off=hf.exC.includes(v.course),dim=types.length&&!(v.races||[]).some(r=>types.includes((r.race_type||'').trim()));
+      return `<span class="hf hf-meet${st.venue===vk?' on':''}${off?' off':''}${dim?' dim':''}"><button type="button" data-hf="ven" data-k="${hfEsc(vk)}">${hfEsc(hfName(v.course))} ${v.races.length}</button><button type="button" class="x" data-hf="exc" data-k="${hfEsc(v.course)}" title="${off?'Show again':'Hide this track'}" aria-label="${off?'Show':'Hide'} ${hfEsc(hfName(v.course))}">${off?'↺':'✕'}</button></span>`;}).join('');
 }
 
-function filterVenue(v){st.venue=v;renderVenueBar();renderRaceCards();renderFieldSizeBar()}
-function filterFieldSize(f){if(st.fieldFilter.has(f))st.fieldFilter.delete(f);else st.fieldFilter.add(f);renderRaceCards();renderFieldSizeBar()}
-function setComboFilter(v){st.comboFilter=st.comboFilter===v?false:v;renderRaceCards();renderFieldSizeBar()}
-function filterRaceType(t){st.raceTypeFilter=st.raceTypeFilter===t?'all':t;renderRaceCards();renderFieldSizeBar()}
-function filterEngine(e){st.engineFilter=st.engineFilter===e?'all':e;renderRaceCards();renderFieldSizeBar()}
-function filterFit(f){st.fitFilter=st.fitFilter===f?'all':f;renderRaceCards();renderFieldSizeBar()}
-function filterRegion(k){st.regionFilter.has(k)?st.regionFilter.delete(k):st.regionFilter.add(k);renderRaceCards();renderFieldSizeBar()}
-function filterPrime(){st.primeFilter=!st.primeFilter;renderRaceCards();renderFieldSizeBar()}
+/* ==================== 🔎 HORSE FINDER — filter bar (added 2026-12-18) ====================
+   Replaces the old pill bar; approved mockup: mockups/horse_finder_mockup.html.
+   Two kinds of option: R = whole-race test, H = must hold for the horse itself.
+   Options in the same group = OR, different groups = AND (hf.any: one horse condition is enough; race tests always AND).
+   Horse facts (hfFacts) come from window._allHistory, runs strictly before the card date, same rules as
+   HistoryIndex in engine/emerald_engine.py: pull-ups count as runs, age clash (same name, other horse) = blank.
+   Display only — never changes scores, gaps, segments, picks or the Ledger. */
+const hf={on:[],sr:null,srDraft:{kind:'win',min:30,runs:3,scope:'a'},js:null,ts:null,rank:'any',any:false,q:'',
+  exC:[],exR:[],exH:false,exU:false,exP:false,view:'cards',open:null,sort:['t',1],wide:new Set(),tok:0};
+const HF_LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+(function(){const x=HF_LS.get('hfExclude',{});hf.exC=x.exC||x.exV||[];hf.exR=x.exR||[];['exH','exU','exP'].forEach(k=>hf[k]=!!x[k]);})();
+const hfEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hfName=c=>(c||'').replace(/\s*\((FR|IRE|GB)\)/g,'').toLowerCase().replace(/(^|[\s(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\((\w+)\)/g,m=>m.toUpperCase());
+const hfPh=()=>!!(window.matchMedia&&matchMedia('(max-width:700px)').matches);
+const hfPl=(n,w)=>`${n} ${w}${n===1?'':'s'}`,hfPct=a=>a[0]?Math.round(a[1]/a[0]*100):0;
+const hfForm=f=>(f||'').replace(/[^0-9A-Z]/gi,'').toUpperCase();
+const HF_RGN={uk:'UK',ire:'Ireland',fr:'France',eu:'Europe',usa:'USA / Canada',me:'Middle East',asia:'Asia',aus:'Aus / NZ',other:'Other'};
+const hfEng=r=>r.rg==='ire'?'emerald':r.rg==='fr'?'vanta':'prixm';
 
-const FIELD_BRACKETS=[
-  {key:'all',label:'All',min:0,max:999},
-  {key:'2-5',label:'2-5',min:2,max:5},
-  {key:'6-8',label:'6-8',min:6,max:8},
-  {key:'9-12',label:'9-12',min:9,max:12},
-  {key:'13+',label:'13+',min:13,max:999}
-];
-function getFieldBracket(fs){
-  if(fs<=5) return '2-5';
-  if(fs<=8) return '6-8';
-  if(fs<=12) return '9-12';
-  return '13+';
-}
-
-const CONFIDENCE_LEVELS=[
-  {key:'all',label:'All',color:'var(--muted)'},
-  {key:'TOP PICK',label:'Top Pick',color:'#34d399'},
-  {key:'STRONG',label:'Strong',color:'#2dd4bf'},
-  {key:'SOLID',label:'Solid',color:'#60a5fa'},
-  {key:'MODERATE',label:'Moderate',color:'#fbbf24'},
-];
-const GAP_BRACKETS=[
-  {key:'all',label:'All',min:0,max:999},
-  {key:'tight',label:'Tight',min:0,max:7.9},
-  {key:'competitive',label:'Competitive',min:8,max:14.9},
-  {key:'clear',label:'Clear',min:15,max:999},
-];
-function getGapBracket(gap){if(gap<8)return'tight';if(gap<15)return'competitive';return'clear';}
-function filterConfidence(c){st.confidenceFilter=st.confidenceFilter===c?'all':c;renderRaceCards();renderFieldSizeBar();}
-function filterGap(g){if(st.gapFilter.has(g))st.gapFilter.delete(g);else st.gapFilter.add(g);renderRaceCards();renderFieldSizeBar();}
-function filterRaceCode(c){st.raceCodeFilter=st.raceCodeFilter===c?'all':c;renderVenueBar();renderRaceCards();renderFieldSizeBar();}
-
-let _fsbPillOpen=null;
-function fsbToggle(key){_fsbPillOpen=_fsbPillOpen===key?null:key;renderFieldSizeBar();}
-function fsbClearAll(){_fsbPillOpen=null;st.fieldFilter.clear();st.gapFilter.clear();st.raceTypeFilter='all';st.raceCodeFilter='all';st.confidenceFilter='all';st.comboFilter=false;st.engineFilter='all';st.fitFilter='all';st.primeFilter=false;st.regionFilter.clear();renderVenueBar();renderRaceCards();renderFieldSizeBar();}
-(function(){document.addEventListener('click',function(e){if(_fsbPillOpen&&!e.target.closest('#fieldSizeBar')){_fsbPillOpen=null;renderFieldSizeBar();}});})();
-
-function renderFieldSizeBar(){
-  const el=document.getElementById('fieldSizeBar');
-  if(!D||!D.venues){el.innerHTML='';return;}
-  const venues=st.venue==='all'?Object.keys(D.venues):[st.venue];
-  // ── Accumulate counts ──
-  const fsCounts={};FIELD_BRACKETS.filter(b=>b.key!=='all').forEach(b=>fsCounts[b.key]=0);
-  const rtCounts={eng_nh:0,eng_hcp:0,ire_nh:0,ire_hcp:0,fr_nh:0,fr_hcp:0};
-  const confCounts={'TOP PICK':0,'STRONG':0,'SOLID':0,'MODERATE':0};
-  const gapCounts={tight:0,competitive:0,clear:0};
-  const rcCounts={};
-  const engCounts={prixm:0,emerald:0,vanta:0};let topUCount=0,primeCount=0;const regCounts={};
-  let total=0;
-  venues.forEach(vk=>{
-    const v=D.venues[vk];if(!v)return;
-    v.races.forEach(r=>{
-      total++;
-      const fs=r.field_size||r.runners.length,fb=getFieldBracket(fs);
-      if(fsCounts[fb]!==undefined)fsCounts[fb]++;
-      const ire=isIreland(r.course),fr=!ire&&isFrance(r.course),hcp=r.handicap||/handicap/i.test(r.race_name||'');
-      if(fr)rtCounts[hcp?'fr_hcp':'fr_nh']++;else if(ire&&hcp)rtCounts.ire_hcp++;else if(ire)rtCounts.ire_nh++;else if(hcp)rtCounts.eng_hcp++;else rtCounts.eng_nh++;
-      const top=r.runners&&r.runners[0];
-      if(top&&confCounts[top.confidence]!==undefined)confCounts[top.confidence]++;
-      if(r.runners&&r.runners.length>=2){
-        const s=[...r.runners].sort((a,b)=>b.score-a.score);
-        gapCounts[getGapBracket(Math.round((s[0].score-s[1].score)*10)/10)]++;
-      }else gapCounts.tight++;
-      const rt=(r.race_type||'Unknown').trim();rcCounts[rt]=(rcCounts[rt]||0)+1;
-      engCounts[ire?'emerald':isFrance(r.course)?'vanta':'prixm']++;
-      {const rg=raceRegion(r.course);regCounts[rg]=(regCounts[rg]||0)+1;}
-      try{if(getPrimeFlags(r))primeCount++;}catch(e){}
-      if(r.runners&&r.runners.length){const t0=[...r.runners].sort((a,b)=>b.score-a.score)[0];if(t0&&t0.track_fit&&t0.track_fit.verdict==='u')topUCount++;}
+/* ---------- horse facts from the logged results ---------- */
+const hfNh=t=>/hurdle|chase|nh flat|bumper/i.test(t||'');
+const hfMemo=f=>{const m=new Map();return n=>{let v=m.get(n);if(v===undefined)m.set(n,v=f(n||''));return v;};}; // the same names repeat across 13k races
+const hfHorseKey=hfMemo(n=>n.toLowerCase().replace(/\s*\([a-z]{2,3}\)\s*$/,'').replace(/[^a-z]/g,''));
+const hfConnKey=hfMemo(n=>n.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim());
+function hfGoing(g){g=(g||'').toLowerCase();if(!g)return null;
+  if(g.includes('standard')||g==='slow'||g==='fast')return'aw';if(g.includes('heavy'))return'heavy';
+  if(g.includes('yielding to soft')||g.startsWith('soft')||g.includes('very soft'))return'soft';
+  if(g.includes('good to soft')||g.includes('yielding'))return'gs';if(g.includes('good to firm'))return'gf';
+  if(g.includes('firm')||g.includes('hard'))return'firm';return g.includes('good')?'good':null;}
+function hfGap(s){s=(s||'').toString().trim().toLowerCase();const W={nse:.05,shd:.1,sh:.1,hd:.2,snk:.25,nk:.3,dht:0,dh:0,dist:30};
+  if(s in W)return W[s];const m=/^(\d+)?\s*([½¼¾])?$/.exec(s);return m&&(m[1]||m[2])?+(m[1]||0)+({'½':.5,'¼':.25,'¾':.75}[m[2]]||0):null;}
+let _hfFx=null;
+function hfFacts(){
+  const h=window._allHistory||window._resultsHistory,races=(h&&h.races)||[];
+  if(_hfFx&&_hfFx.D===D&&_hfFx.races===races&&_hfFx.n===races.length)return _hfFx.map;
+  const map=new WeakMap(),runs={},J={},T={},all=[];
+  Object.values(D.venues).forEach(v=>v.races.forEach(r=>(r.runners||[]).forEach(x=>{all.push([r,x,v]);runs[hfHorseKey(x.name)]=[];
+    if(x.jockey)J[hfConnKey(x.jockey)]=[0,0];if(x.trainer)T[hfConnKey(x.trainer)]=[0,0];})));
+  races.forEach(race=>{
+    if(!((race.date||'')<D.date))return;
+    const res=race.results||[],field=race.field_size||res.filter(r=>!r.non_runner).length,pl=getPlaceLimit(field);let btn=null;
+    res.forEach(r=>{
+      if(r.non_runner)return;const won=r.finish_pos===1,jk=r.jockey||r.jockey_result;
+      const t=r.trainer&&T[hfConnKey(r.trainer)],j=jk&&J[hfConnKey(jk)];if(t){t[0]++;if(won)t[1]++;}if(j){j[0]++;if(won)j[1]++;}
+      const list=runs[hfHorseKey(r.name)];if(!list)return;
+      if(!btn){btn=new Map();let cum=0; // distance_beaten = gap to the horse in front → add up to lengths behind the winner
+        res.filter(x=>!x.non_runner&&x.finish_pos).sort((a,b)=>a.finish_pos-b.finish_pos).forEach(x=>{
+          if(x.finish_pos>1&&cum!==null){const g=hfGap(x.distance_beaten);cum=g===null?null:cum+g;}btn.set(x,cum);});}
+      const going=hfGoing(race.going);
+      list.push({date:race.date,track:normalizeTrackKey(race.venue),aw:/\(aw\)/i.test(race.venue||'')||going==='aw',going,dist:parseFloat(race.distance_f)||null,nh:hfNh(race.race_type),
+        cls:parseFloat(race.race_class)||null,won,placed:!!r.finish_pos&&r.finish_pos<=pl,btn:won?0:btn.get(r)??null,jockey:jk,trainer:r.trainer,age:r.age});
     });
   });
-  // ── Historical bracket stats ──
-  const hist=window._resultsHistory;const bst={};
-  if(hist&&hist.races){
-    const bk={};
-    hist.races.forEach(race=>{
-      const fs=race.field_size||race.results.length,b=getFieldBracket(fs);
-      if(!bk[b])bk[b]={t:0,w:0,p:0};bk[b].t++;
-      const top=race.results.find(r=>r.predicted_rank===1)||race.results.reduce((best,r)=>(!best||(r.predicted_score||0)>(best.predicted_score||0))?r:best,null);
-      if(top&&top.finish_pos&&!top.non_runner&&!top.pull_out){
-        const pl=getPlaceLimit(fs);if(top.finish_pos===1)bk[b].w++;if(top.finish_pos<=pl)bk[b].p++;
-      }
-    });
-    Object.entries(bk).forEach(([k,v])=>{if(v.t>=3)bst[k]={pPct:Math.round(v.p/v.t*100),total:v.t};});
-  }
-  // ── Combo count ──
-  const cd=loadCombos();let comboN=0;
-  if(cd?.combos){
-    const hot=cd.combos.filter(c=>c.isHot);
-    venues.forEach(vk=>{
-      const v=D.venues[vk];if(!v)return;
-      v.races.forEach(r=>{
-        if(!r.runners)return;
-        if(r.runners.some(rn=>{
-          const h=(rn.name||'').trim(),j=(rn.jockey||'').trim(),t=(rn.trainer||'').trim();
-          return hot.some(c=>(c.type==='Horse+Jockey+Trainer'&&c.horse===h&&c.jockey===j&&c.trainer===t)||(c.type==='Horse+Jockey'&&c.horse===h&&c.jockey===j)||(c.type==='Horse+Trainer'&&c.horse===h&&c.trainer===t)||(c.type==='Jockey+Trainer'&&c.jockey===j&&c.trainer===t));
-        }))comboN++;
-      });
-    });
-  }
-  // ── Pill builder ──
-  function pill(key,label,active,badge,drop,right=false){
-    const open=_fsbPillOpen===key;
-    return`<div class="fsb-pill${open?' open':''}${active?' active':''}" onclick="event.stopPropagation();fsbToggle('${key}')">
-      <span>${label}</span>${badge?`<span class="fsb-badge">${badge}</span>`:''}
-      <span class="fsb-arrow">▾</span>
-      ${open?`<div class="fsb-drop${right?' fsb-drop-right':''}" onclick="event.stopPropagation()">${drop}</div>`:''}
-    </div>`;
-  }
-  function clearRow(fn){return`<hr class="fsb-drop-sep"><div class="fsb-chip" onclick="${fn}" style="color:var(--muted)">✕ Clear</div>`;}
-  // ── Dropdown: Field Size ──
-  const fsActive=st.fieldFilter.size>0;
-  const fsDrop=`<div class="fsb-drop-title">Field Size</div><div class="fsb-chips">
-    ${FIELD_BRACKETS.filter(b=>b.key!=='all').map(b=>{
-      const c=fsCounts[b.key]||0;if(!c)return'';
-      const s=bst[b.key];
-      return`<div style="display:flex;flex-direction:column;gap:2px">
-        <div class="fsb-chip${st.fieldFilter.has(b.key)?' on':''}" onclick="filterFieldSize('${b.key}')">${b.label}r (${c})</div>
-        ${s?`<div class="fsb-chip-note"><b>${s.pPct}%P</b> · ${s.total}r</div>`:''}
-      </div>`;
-    }).join('')}
-  </div>${fsActive?clearRow("st.fieldFilter.clear();renderRaceCards();renderFieldSizeBar()"):''}`;
-  // ── Dropdown: Gap ──
-  const GAP_D=[{key:'tight',label:'Tight <8',color:'#ef4444'},{key:'competitive',label:'Comp 8–14',color:'#f59e0b'},{key:'clear',label:'Clear 15+',color:'#10b981'}];
-  const gapActive=st.gapFilter.size>0;
-  const gapDrop=`<div class="fsb-drop-title">Score Gap</div><div class="fsb-chips">
-    ${GAP_D.map(g=>{
-      const c=gapCounts[g.key]||0;if(!c)return'';
-      return`<div class="fsb-chip colored${st.gapFilter.has(g.key)?' on':''}" style="border-left-color:${g.color}" onclick="filterGap('${g.key}')">${g.label} (${c})</div>`;
-    }).join('')}
-  </div>${gapActive?clearRow("st.gapFilter.clear();renderRaceCards();renderFieldSizeBar()"):''}`;
-  // ── Dropdown: Race Type ──
-  const RT=[{key:'eng_nh',label:'ENG Non-HCP',short:'ENG NH',color:'#3b82f6'},{key:'eng_hcp',label:'ENG Handicap',short:'ENG HCP',color:'#f59e0b'},{key:'ire_nh',label:'IRE Non-HCP',short:'IRE NH',color:'#10b981'},{key:'ire_hcp',label:'IRE Handicap',short:'IRE HCP',color:'#f87171'},{key:'fr_nh',label:'FR Non-HCP',short:'FR NH',color:'#94a3b8'},{key:'fr_hcp',label:'FR Handicap',short:'FR HCP',color:'#a855f7'}];
-  const rtActive=st.raceTypeFilter!=='all';const rtSel=RT.find(t=>t.key===st.raceTypeFilter);
-  const rtDrop=`<div class="fsb-drop-title">Race Type</div>
-    <div style="font-size:9px;color:var(--muted);margin-bottom:8px"><span style="color:#3b82f6">■</span> ENG NH &nbsp;<span style="color:#f59e0b">■</span> ENG HCP &nbsp;<span style="color:#10b981">■</span> IRE NH &nbsp;<span style="color:#f87171">■</span> IRE HCP${rtCounts.fr_nh||rtCounts.fr_hcp?' &nbsp;<span style="color:#94a3b8">■</span> FR NH &nbsp;<span style="color:#a855f7">■</span> FR HCP':''}</div>
-    <div class="fsb-chips">${RT.map(t=>{const c=rtCounts[t.key]||0;if(!c)return'';return`<div class="fsb-chip colored${st.raceTypeFilter===t.key?' on':''}" style="border-left-color:${t.color}" onclick="filterRaceType('${t.key}')">${t.label} (${c})</div>`;}).join('')}</div>
-    ${rtActive?clearRow("filterRaceType(st.raceTypeFilter)"):''}`;
-  // ── Dropdown: Code ──
-  const RC=[{key:'Flat',label:'Flat',color:'#6366f1'},{key:'Hurdle',label:'Hurdle',color:'#f97316'},{key:'Chase',label:'Chase',color:'#84cc16'}];
-  const codeActive=st.raceCodeFilter!=='all';
-  const showCode=RC.some(d=>(rcCounts[d.key]||0)>0&&d.key!=='Flat')||(rcCounts.Flat||0)<total;
-  const codeDrop=`<div class="fsb-drop-title">Race Code</div><div class="fsb-chips">
-    ${RC.map(d=>{const c=rcCounts[d.key]||0;if(!c)return'';return`<div class="fsb-chip colored${st.raceCodeFilter===d.key?' on':''}" style="border-left-color:${d.color}" onclick="filterRaceCode('${d.key}')">${d.label} (${c})</div>`;}).join('')}
-  </div>${codeActive?clearRow("filterRaceCode(st.raceCodeFilter)"):''}`;
-  // ── Dropdown: Confidence ──
-  const confActive=st.confidenceFilter!=='all';const confSel=CONFIDENCE_LEVELS.find(lv=>lv.key===st.confidenceFilter);
-  const confDrop=`<div class="fsb-drop-title">Confidence</div><div class="fsb-chips">
-    ${CONFIDENCE_LEVELS.filter(lv=>lv.key!=='all').map(lv=>{const c=confCounts[lv.key]||0;if(!c)return'';return`<div class="fsb-chip colored${st.confidenceFilter===lv.key?' on':''}" style="border-left-color:${lv.color}" onclick="filterConfidence('${lv.key}')">${lv.label} (${c})</div>`;}).join('')}
-  </div>${confActive?clearRow("filterConfidence(st.confidenceFilter)"):''}`;
-  // ── Dropdown: Combo ──
-  const comboDrop=comboN?`<div class="fsb-drop-title">Hot Combos</div><div class="fsb-chips">
-    <div class="fsb-chip${st.comboFilter==='combo'?' on':''}" onclick="setComboFilter('combo')">🔥 With Combo (${comboN})</div>
-    <div class="fsb-chip${st.comboFilter==='nocombo'?' on':''}" onclick="setComboFilter('nocombo')">No Combo (${total-comboN})</div>
-  </div>`:null;
-  // ── Dropdown: Banned ──
-  const bc=getBanCount(),hiding=st.hideBanned;
-  const bannedDrop=bc?`<div class="fsb-drop-title">Banned</div><div style="display:flex;flex-direction:column;gap:6px">
-    <div class="fsb-chip" onclick="openBanModal()" style="border-color:rgba(239,68,68,.4);color:#f87171">🚫 Manage Banned (${bc})</div>
-    <div class="fsb-chip" onclick="toggleHideBanned()" style="border-color:${hiding?'#ef4444':'rgba(16,185,129,.4)'};color:${hiding?'#f87171':'#34d399'}">${hiding?'🙈 Hiding Banned':'👀 Show Banned'}</div>
-  </div>`:null;
-  // ── Dropdown: Engine (☘ Emerald) ──
-  const engActive=st.engineFilter&&st.engineFilter!=='all';
-  const engDrop=`<div class="fsb-drop-title">Engine</div><div class="fsb-chips">
-    <div class="fsb-chip colored${st.engineFilter==='prixm'?' on':''}" style="border-left-color:#15803d" onclick="filterEngine('prixm')">${engineLabel()} · UK (${engCounts.prixm})</div>
-    ${engCounts.emerald?`<div class="fsb-chip colored${st.engineFilter==='emerald'?' on':''}" style="border-left-color:#0f766e" onclick="filterEngine('emerald')">☘ ${emeraldLabel()} · IRE (${engCounts.emerald})</div>`:''}
-    ${engCounts.vanta?`<div class="fsb-chip colored${st.engineFilter==='vanta'?' on':''}" style="border-left-color:var(--va2)" onclick="filterEngine('vanta')">${vantaLabel()} · FR (${engCounts.vanta})</div>`:''}
-  </div>${engActive?clearRow("filterEngine(st.engineFilter)"):''}`;
-  // ── Dropdown: Track fit (🧭 only ❌ — validated verdicts) ──
-  const fitActive=st.fitFilter&&st.fitFilter!=='all';
-  const fitDrop=`<div class="fsb-drop-title">🧭 Track fit</div><div class="fsb-chips">
-    <div class="fsb-chip${st.fitFilter==='topU'?' on':''}" onclick="filterFit('topU')">❌ Top pick unsuited (${topUCount})</div>
-    <div class="fsb-chip${st.fitFilter==='hideU'?' on':''}" onclick="filterFit('hideU')">Hide races where top pick is ❌ (${total-topUCount})</div>
-  </div>${fitActive?clearRow("filterFit(st.fitFilter)"):''}`;
-  // ── Dropdown: 🎯 Prime (non-hcap · ≤5 runners · gap ≥12) ──
-  const regActive=st.regionFilter.size>0,regN=REGIONS.filter(g=>regCounts[g.key]).length;
-  const regDrop=`<div class="fsb-drop-title">Region</div><div class="fsb-chips">${REGIONS.map(g=>{const c=regCounts[g.key]||0;if(!c)return'';return`<div class="fsb-chip colored${st.regionFilter.has(g.key)?' on':''}" style="border-left-color:${g.color}" onclick="filterRegion('${g.key}')">${g.label} (${c})</div>`;}).join('')}</div>${regActive?clearRow("st.regionFilter.clear();renderRaceCards();renderFieldSizeBar()"):''}`;
-  const regLbl=regActive?(st.regionFilter.size===1?REGIONS.find(g=>st.regionFilter.has(g.key)).label:'Region'):'🌍 Region';
-  const primeActive=!!st.primeFilter;
-  const anyActive=regActive||fsActive||gapActive||rtActive||codeActive||confActive||!!st.comboFilter||engActive||fitActive||primeActive;
-  el.innerHTML=`<div class="fsb-bar">
-    ${regN>1||regActive?pill('region',regLbl,regActive,regActive&&st.regionFilter.size>1?st.regionFilter.size:0,regDrop):''}
-    ${engCounts.emerald||engCounts.vanta?pill('engine',engActive?(st.engineFilter==='emerald'?'☘ Emerald':st.engineFilter==='vanta'?'Vanta':'Prixm'):'Engine',engActive,0,engDrop):''}
-    ${pill('field','Field Size',fsActive,fsActive?st.fieldFilter.size:0,fsDrop)}
-    ${pill('gap','Gap',gapActive,gapActive?st.gapFilter.size:0,gapDrop)}
-    ${pill('rtype',rtActive?(rtSel?.short||'Race Type'):'Race Type',rtActive,0,rtDrop)}
-    ${showCode?pill('code',codeActive?st.raceCodeFilter:'Code',codeActive,0,codeDrop):''}
-    ${pill('conf',confActive?(confSel?.label||'Confidence'):'Confidence',confActive,0,confDrop,true)}
-    <div class="fsb-pill${primeActive?' active':''}" onclick="event.stopPropagation();_fsbPillOpen=null;filterPrime()" title="${primeActive?'Click to show all races':'Show only 🎯 Prime races: UK · non-handicap · ≤5 runners · gap ≥12 (top pick won ~58% historically)'}"><span>🎯 Prime</span><span class="fsb-badge">${primeCount}</span></div>
-    ${topUCount||fitActive?pill('fit',fitActive?(st.fitFilter==='topU'?'❌ Unsuited':'Hide ❌'):'🧭 Track fit',fitActive,0,fitDrop,true):''}
-    ${comboN&&comboDrop?pill('combo','🔥 Combo',!!st.comboFilter,0,comboDrop,true):''}
-    ${bc&&bannedDrop?pill('banned','🚫 Banned',hiding,bc,bannedDrop,true):''}
-    ${anyActive?`<button class="fsb-clear" onclick="fsbClearAll()">✕ Clear all</button>`:''}
-  </div>`;
+  const cdb=buildComboDatabase()||loadCombos(),hot={};
+  ((cdb&&cdb.combos)||[]).filter(c=>c.isHot).forEach(c=>{hot[[c.type,c.horse,c.jockey,c.trainer].join('|')]=c;});
+  all.forEach(([r,x,v])=>{
+    let q=runs[hfHorseKey(x.name)].slice().sort((a,b)=>b.date.localeCompare(a.date));
+    const age=parseFloat(x.age);if(age&&q.some(u=>u.age&&!(age-u.age>=0&&age-u.age<=1)))q=[];
+    const rec=f=>{const a=q.filter(f);return[a.length,a.filter(u=>u.won).length,a.filter(u=>u.placed).length];};
+    const course=r.course||v.course||'',tk=normalizeTrackKey(course),g=hfGoing(r.going),aw=/\(aw\)/i.test(course)||/^standard/i.test(r.going||''),df=parseFloat(r.distance_f)||null,nh=hfNh(r.race_type);
+    const here=u=>u.track===tk&&u.aw===aw,trip=u=>!!df&&!!u.dist&&Math.abs(u.dist-df)<=.5&&u.nh===nh; // turf and all-weather at one venue are kept apart
+    const lr=/^\d+$/.test(String(x.last_run??''))?+x.last_run:null;
+    // last-run facts only when our last logged run is the horse's TRUE last run
+    const last=q[0]&&lr!==null&&Math.abs(Math.round((Date.parse(D.date)-Date.parse(q[0].date))/864e5)-lr)<=1?q[0]:null;
+    const same=(a,b)=>(a||'').toLowerCase().replace(/[^a-z]/g,'')===(b||'').toLowerCase().replace(/[^a-z]/g,'');
+    const cl=parseFloat(r.race_class)||null,fs=r.field_size||r.runners.length,dr=parseInt(x.draw)||null,or=parseFloat(x.ofr),rp=parseFloat(x.rpr);
+    const h=(x.name||'').trim(),j=(x.jockey||'').trim(),t=(x.trainer||'').trim();
+    const cb=hot[['Horse+Jockey+Trainer',h,j,t].join('|')]||hot[['Horse+Jockey',h,j,''].join('|')]||hot[['Horse+Trainer',h,'',t].join('|')]||hot[['Jockey+Trainer','',j,t].join('|')];
+    map.set(x,{a:rec(()=>true),c:rec(here),g:rec(u=>!!g&&u.going===g),d:rec(trip),cd:rec(u=>here(u)&&trip(u)),lr,
+      js:(j&&J[hfConnKey(j)])||[0,0],ts:(t&&T[hfConnKey(t)])||[0,0],lw:!!(last&&last.won),lb:last&&last.btn!==null?Math.round(last.btn*10)/10:null,
+      jc:last&&last.jockey&&j&&!same(last.jockey,j)?last.jockey:null,tc:last&&last.trainer&&!same(last.trainer,t)?last.trainer:null,
+      cdr:last&&cl&&last.cls&&cl>last.cls?[last.cls,cl]:null,rd:or&&rp?Math.trunc(rp-or):null,
+      dr,dz:!dr||fs<6||nh?null:dr<=fs/3?'low':dr>fs*2/3?'high':'mid',cb:cb?`${cb.type.toLowerCase().replace(/\+/g,' + ')} ${cb.places}/${cb.total} placed`:null});
+  });
+  _hfFx={D,races,n:races.length,map};return map;
 }
+
+/* ---------- today's card in filter form (scores read live, facts cached) ---------- */
+function hfBase(){
+  const F=hfFacts(),out=[];
+  Object.entries(D.venues).forEach(([vk,v])=>v.races.forEach((r,ri)=>{
+    const rs=[...(r.runners||[])].filter(x=>!x.non_runner).sort((a,b)=>b.score-a.score),flag=fn=>{try{return !!fn(r);}catch(e){return false;}};
+    const b={r,vk,ri,c:r.course||v.course,t:r.time||'',rg:raceRegion(r.course||v.course),h:!!r.handicap||/handicap/i.test(r.race_name||''),fs:r.field_size||rs.length,
+      ty:(r.race_type||'').trim(),cl:r.race_class!=null?String(r.race_class):null,gap:rs.length>1?Math.round((rs[0].score-rs[1].score)*10)/10:0,
+      sg:{golden:flag(getGoldenFlags),silver:flag(getSilverFlags),bronze:flag(getBronzeFlags),prime:flag(getPrimeFlags)}};
+    b.H=rs.map((x,i)=>({x,k:i+1,b,f:F.get(x),form:hfForm(x.form),p:parseFloat(x.price)||null,fit:x.track_fit&&x.track_fit.verdict,wt:x.wt_change||null}));
+    out.push(b);
+  }));
+  return out.sort((a,b)=>a.t.localeCompare(b.t));
+}
+
+/* ---------- the options ---------- */
+const HF_O={},HF_G=[];
+function hfGrp(pill,kind,id,label,opts,note){HF_G.push({pill,kind,id,label,note,opts:opts.map(o=>id+':'+o[0])});opts.forEach(o=>{HF_O[id+':'+o[0]]={g:id,kind,l:o[1],t:o[2],why:o[3],s:o[4]||o[1]};});}
+(function(){
+  const won=a=>`won ${a[1]}/${a[0]}`,plc=a=>`placed ${a[2]}/${a[0]}`,T=b=>b.H[0]||{x:{}};
+  hfGrp('race','R','reg','Region',Object.keys(HF_RGN).map(k=>[k,HF_RGN[k],b=>b.rg===k]));
+  hfGrp('race','R','hc','Handicap',[['n','Non-handicap',b=>!b.h],['y','Handicap',b=>b.h]]);
+  hfGrp('race','R','ty','Race code',['Flat','Hurdle','Chase','NH Flat'].map(k=>[k,k,b=>b.ty===k]));
+  hfGrp('race','R','cl','Class',['1','2','3','4','5','6'].map(k=>[k,'Class '+k,b=>b.cl===k]),'UK races only');
+  hfGrp('race','R','fs','Field size',[['a','2 to 5',b=>b.fs<=5],['b','6 to 8',b=>b.fs>5&&b.fs<9],['c','9 to 12',b=>b.fs>8&&b.fs<13],['d','13+',b=>b.fs>12]].map(o=>[...o,null,o[1]+' runners']));
+  hfGrp('engine','R','en','Engine',[['prixm','Prixm'],['emerald','☘ Emerald'],['vanta','Vanta']].map(o=>[o[0],o[1],b=>hfEng(b)===o[0]]));
+  hfGrp('engine','R','sg','Segment',[['golden','⭐ Golden'],['silver','🥈 Silver'],['bronze','🥉 Bronze'],['prime','🎯 Prime']].map(o=>[o[0],o[1],b=>b.sg[o[0]]]));
+  hfGrp('engine','R','gp','Gap to 2nd',[['t','Tight, under 8',b=>b.gap<8],['c','8 to 14',b=>b.gap>=8&&b.gap<15],['x','Clear, 15+',b=>b.gap>=15]].map(o=>[...o,null,'Gap '+o[1].toLowerCase()]));
+  hfGrp('engine','R','cf','Top pick confidence',[['TOP PICK','Top pick'],['STRONG','Strong'],['SOLID','Solid'],['MODERATE','Moderate']].map(o=>[o[0],o[1],b=>T(b).x.confidence===o[0],null,'Confidence: '+o[1].toLowerCase()]));
+  hfGrp('engine','R','tu','Top pick and the track',[['u','❌ Top pick unsuited',b=>T(b).fit==='u'],['h','Hide top pick unsuited',b=>T(b).fit!=='u']]);
+  hfGrp('engine','H','sc','Horse score',[['80','80+',h=>h.x.score>=80],['70','70 to 79',h=>h.x.score>=70&&h.x.score<80],['60','60 to 69',h=>h.x.score>=60&&h.x.score<70]].map(o=>[...o,h=>'score '+h.x.score,'Score '+o[1]]));
+  hfGrp('last','H','lr','Last run',[['won','Won last time',h=>h.form[0]==='1',()=>'won last time'],['plc','Placed last time',h=>/^[123]/.test(h.form),h=>`finished ${['1st','2nd','3rd'][h.form[0]-1]} last time`],
+    ['cl','Beaten 2 lengths or less',h=>!h.f.lw&&h.f.lb!==null&&h.f.lb<=2,h=>h.f.lb<.1?'just beaten last time':`beaten ${h.f.lb}L last time`]]);
+  hfGrp('last','H','sk','Streak',[['w2','Won last 2',h=>/^11/.test(h.form),()=>'won last 2'],['p3','Placed in last 3',h=>/^[123]{3}/.test(h.form),h=>'last 3: '+h.form.slice(0,3).split('').join('-')]]);
+  hfGrp('last','H','dy','Days since last run',[['a','Up to 14',0,14],['b','15 to 30',15,30],['c','31 to 60',31,60],['d','61 to 90',61,90],['e','Over 90',91,9999]].map(o=>[o[0],o[1],h=>h.f.lr!==null&&h.f.lr>=o[2]&&h.f.lr<=o[3],h=>hfPl(h.f.lr,'day')+' off',o[1]+' days off']),'not published for French and some overseas runners');
+  hfGrp('prov','H','cw','Course',[['w','Course winner',h=>h.f.c[1]>0,h=>won(h.f.c)+' here'],['p','Placed at the course',h=>h.f.c[2]>0,h=>plc(h.f.c)+' here']]);
+  hfGrp('prov','H','cd','Course and distance',[['w','Course + distance winner',h=>h.f.cd[1]>0,h=>won(h.f.cd)+' over course and distance']]);
+  hfGrp('prov','H','gw','Going',[['w','Won on this going',h=>h.f.g[1]>0,h=>won(h.f.g)+' on this going'],['p','Placed on this going',h=>h.f.g[2]>0,h=>plc(h.f.g)+' on this going']]);
+  hfGrp('prov','H','dw','Distance',[['w','Won at this trip',h=>h.f.d[1]>0,h=>won(h.f.d)+' at this trip'],['p','Placed at this trip',h=>h.f.d[2]>0,h=>plc(h.f.d)+' at this trip']]);
+  hfGrp('prov','H','ft','Track fit',[['s','✅ Suits this track',h=>h.fit==='s',()=>'suits this track']]);
+  hfGrp('conn','H','tf','Trainer form',[['y','60%+ running to form',h=>parseFloat(h.x.trainer_rtf)>=60,h=>`stable ${h.x.trainer_rtf}% to form`,'Trainer in form']],'Racing Post figure');
+  hfGrp('conn','H','ch','Change since last run',[['j','New jockey',h=>!!h.f.jc,h=>'new jockey, was '+h.f.jc],['t','New trainer',h=>!!h.f.tc,h=>'new trainer, was '+h.f.tc]]);
+  hfGrp('conn','H','cb','Hot combination',[['y','🔥 80%+ placed together',h=>!!h.f.cb,h=>h.f.cb,'Hot combination']],'7 or more runs together');
+  hfGrp('conn','R','nc','Races without one',[['y','No hot combination in the race',b=>!b.H.some(h=>h.f.cb),null,'No hot combination']]);
+  hfGrp('today','H','pr','Price on the card',[['a','Under 2',0,2],['b','2 to 4',2,4],['c','4 to 8',4,8],['d','8 to 16',8,16],['e','16+',16,1e9]].map(o=>[o[0],o[1],h=>h.p!==null&&h.p>=o[2]&&h.p<o[3],h=>'price '+h.p,'Price '+o[1].toLowerCase()]));
+  hfGrp('today','H','cx','Class',[['d','Dropping in class',h=>!!h.f.cdr,h=>`class ${h.f.cdr[0]} down to ${h.f.cdr[1]}`]]);
+  hfGrp('today','H','rt','Rating',[['u','RPR 10+ above official',h=>h.f.rd>=10,h=>`RPR ${h.f.rd} above official`]]);
+  hfGrp('today','H','wt','Weight',[['up','▲ Official rating up',h=>!!h.wt&&h.wt.kind==='up',h=>'official rating +'+h.wt.dor],['pen','⚑ Winner’s penalty',h=>!!h.wt&&h.wt.kind==='pen',h=>`penalty +${h.wt.dl}lb`]]);
+  hfGrp('today','H','hg','Headgear',[['f','First-time headgear',h=>!!h.x.headgear_first,h=>`first-time headgear (${h.x.headgear})`]]);
+  hfGrp('today','H','dr','Stall',[['low','Low third'],['mid','Middle'],['high','High third']].map(o=>[o[0],o[1],h=>h.f.dz===o[0],h=>'stall '+h.f.dr,o[0][0].toUpperCase()+o[0].slice(1)+' stall']),'flat races, 6+ runners');
+  hfGrp('today','H','ey','Model',[['y','🔭 Eye-catcher',h=>!!(h.x.eye&&h.x.eye.flag),()=>'model eye-catcher']]);
+})();
+const HF_PILLS=[['race','Race'],['engine','Engine'],['last','Last run'],['sr','Strike rate'],['prov','Proven here'],['conn','Jockey & trainer'],['today','Today'],['ex','Exclude'],['sv','★ Saved']];
+const HF_QUICK=['sg:prime','sg:golden','lr:won','sk:p3','cw:w','cd:w','tf:y','cx:d'];
+const HF_SCOPE={a:'All runs',c:'At this course',g:'On this going',d:'At this trip'};
+const HF_BUILT=[{n:'Won last + course winner',s:{on:['lr:won','cw:w']}},{n:'Placed in last 3, trainer in form',s:{on:['sk:p3','tf:y']}},{n:'Class droppers that placed last time',s:{on:['cx:d','lr:plc']}},{n:'Places 60%+, 5 or more runs',s:{on:[],sr:{kind:'place',min:60,runs:5,scope:'a'}}}];
+const hfBlank=()=>({on:[],sr:null,js:null,ts:null,rank:'any',any:false});
+
+/* ---------- matching ---------- */
+const hfSrVal=(h,z)=>{const a=h.f[z.scope];return a[0]?a[z.kind==='win'?1:2]/a[0]*100:-1;};
+function hfConds(s){const out=[],by={};s.on.forEach(k=>{const o=HF_O[k];if(o.kind==='H')(by[o.g]=by[o.g]||[]).push(o);});
+  for(const g in by){const a=by[g];out.push({id:'g:'+g,label:a.map(o=>o.s).join(' or '),t:h=>a.some(o=>o.t(h)),why:h=>a.find(o=>o.t(h)).why(h)});}
+  if(s.sr){const z=s.sr,i=z.kind==='win'?1:2,w=z.scope==='a'?'':' '+HF_SCOPE[z.scope].toLowerCase();
+    out.push({id:'sr',label:`${z.min}%+ ${z.kind}${w}, ${z.runs}+ runs`,t:h=>h.f[z.scope][0]>=z.runs&&hfSrVal(h,z)>=z.min-1e-9,why:h=>`${z.kind==='win'?'won':'placed'} ${h.f[z.scope][i]}/${h.f[z.scope][0]}${w} (${Math.round(hfSrVal(h,z))}%)`});}
+  [['js','jockey'],['ts','trainer']].forEach(([k,w])=>{if(s[k]!=null)out.push({id:k,label:`${w[0].toUpperCase()+w.slice(1)} ${s[k]}%+ win`,t:h=>h.f[k][0]>=20&&h.f[k][1]/h.f[k][0]*100>=s[k]-1e-9,why:h=>`${w} wins ${hfPct(h.f[k])}% (${h.f[k][1]}/${h.f[k][0]})`});});
+  return out;}
+function hfNow(){const p=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',dateStyle:'short',timeStyle:'short'}).format(new Date()).split(' ');return p[0]===D.date?p[1]:null;} // null = not today's card
+function hfRun(B,s){
+  const C=hfConds(s),q=s.q.trim().toLowerCase(),horse=C.length>0||!!q||s.rank!=='any',now=s.exP?hfNow():null,ban=st.hideBanned?loadBanList():null,races=[];let horses=0;
+  const bh=ban&&new Set(ban.horses.map(x=>x.name.toLowerCase())),bj=ban&&new Set(ban.jockeys.map(x=>x.name.toLowerCase())),by={};
+  s.on.forEach(k=>{const o=HF_O[k];if(o.kind==='R')(by[o.g]=by[o.g]||[]).push(o);});const RT=Object.values(by);
+  for(const b of B){
+    if(s.venue!=='all'?b.vk!==s.venue:s.exC.includes(b.c))continue;
+    if(s.exR.includes(b.rg)||s.exH&&b.h||now&&b.t<now||!RT.every(a=>a.some(o=>o.t(b))))continue;
+    const m=[];
+    if(horse)for(const h of b.H){
+      if(s.exU&&h.fit==='u'||s.rank==='1'&&h.k>1||s.rank==='3'&&h.k>3)continue;
+      if(ban&&(bh.has((h.x.name||'').trim().toLowerCase())||bj.has((h.x.jockey||'').trim().toLowerCase())))continue;
+      if(q&&!`${h.x.name}|${h.x.jockey}|${h.x.trainer}`.toLowerCase().includes(q))continue;
+      const hit=C.filter(c=>c.t(h));if(C.length&&(s.any?!hit.length:hit.length<C.length))continue;
+      m.push({h,hit});
+    }
+    if(horse&&!m.length)continue;horses+=m.length;races.push({b,m});
+  }
+  return{races,horses,horse,C};
+}
+const hfS=()=>({...hf,venue:st.venue});
+// number beside an option = what you would see with it on (Match any: what it finds by itself)
+function hfCnt(B,k){const o=HF_O[k],solo=hf.any&&o.kind==='H',s=hfS();s.on=hf.on.filter(x=>HF_O[x].g!==o.g&&!(solo&&HF_O[x].kind==='H')).concat(k);if(solo)s.sr=s.js=s.ts=null;const x=hfRun(B,s);return o.kind==='H'?x.horses:x.races.length;}
+function hfCntP(B,p){const s=hfS();if(hf.any){s.on=hf.on.filter(x=>HF_O[x].kind==='R');s.sr=s.js=s.ts=null;}return hfRun(B,{...s,...p}).horses;}
+function hfDrop(k){const s=hfS();
+  if(k.startsWith('g:'))s.on=s.on.filter(x=>HF_O[x].g!==k.slice(2));else if(k.startsWith('v:'))s.exC=s.exC.filter(x=>x!==k.slice(2));else if(k.startsWith('r:'))s.exR=s.exR.filter(x=>x!==k.slice(2));
+  else if(k==='ex'){s.exC=[];s.exR=[];s.exH=s.exU=s.exP=false;}else if(k==='rank')s.rank='any';else if(k==='q')s.q='';else if(k==='venue')s.venue='all';else if(/^ex/.test(k))s[k]=false;else s[k]=null;return s;}
+const hfExOn=()=>{const c=new Set(Object.values(D.venues).map(v=>v.course)),R=new Set(Object.values(D.venues).map(v=>raceRegion(v.course)));return{c:hf.exC.filter(x=>c.has(x)),r:hf.exR.filter(x=>R.has(x))};};
+function hfPillN(p){if(p==='sv')return 0;if(p==='sr')return hf.sr?1:0;if(p==='ex'){const e=hfExOn();return e.c.length+e.r.length+(hf.exH?1:0)+(hf.exU?1:0)+(hf.exP?1:0)+(st.hideBanned?1:0);}
+  return hf.on.filter(k=>HF_G.find(g=>g.opts.includes(k)).pill===p).length+(p==='conn'?(hf.js!=null)+(hf.ts!=null):0);}
+const hfCount=()=>HF_PILLS.reduce((a,p)=>a+hfPillN(p[0]),0);
+const hfAnyOn=()=>hfCount()>0||hf.rank!=='any'||!!hf.q||st.venue!=='all';
+
+/* ---------- drawing ---------- */
+const hfChip=(on,a,k,txt,c,dis)=>`<button type="button" class="hf-chip${on?' on':''}${c===0?' zero':''}" aria-pressed="${!!on}" data-hf="${a}" data-k="${hfEsc(k)}"${dis?' disabled':''}>${hfEsc(txt)}${c==null?'':`<em>${c}</em>`}</button>`;
+const hfSec=(l,body,note)=>`<div class="hf-g"><div class="hf-gl">${l}${note?` <small>${note}</small>`:''}</div>${body}</div>`;
+const hfChips=a=>`<div class="hf-chips">${a.join('')}</div>`;
+let _hfFsNote=null;
+function hfFieldNote(){ // how often the top pick placed, by field size (UK results, as in the old Field Size pill)
+  const R=(window._resultsHistory&&window._resultsHistory.races)||[];if(_hfFsNote&&_hfFsNote.n===R.length)return _hfFsNote.t;
+  const bk=[[0,0],[0,0],[0,0],[0,0]];R.forEach(r=>{const fs=r.field_size||r.results.length,x=r.results.reduce((b,c)=>(!b||(c.predicted_score||0)>(b.predicted_score||0))?c:b,null);
+    if(!x||!x.finish_pos||x.non_runner||x.pull_out)return;const i=fs<=5?0:fs<=8?1:fs<=12?2:3;bk[i][0]++;if(x.finish_pos<=getPlaceLimit(fs))bk[i][1]++;});
+  const t=bk.map((a,i)=>a[0]>=3?`${['2 to 5','6 to 8','9 to 12','13+'][i]}: ${hfPct(a)}%`:'').filter(Boolean).join(' · ');_hfFsNote={n:R.length,t:t?'Top pick placed, UK so far: '+t:''};return _hfFsNote.t;}
+function hfPanel(B,p){
+  if(p==='sr'){const z=hf.sr||hf.srDraft,f=x=>hfCntP(B,{sr:{...z,...x}}),h=window._allHistory||window._resultsHistory,n=(h&&h.races||[]).length;
+    return hfSec('Horse’s own strike rate',hfChips([hfChip(z.kind==='win','srk','win','Win %'),hfChip(z.kind==='place','srk','place','Place %')])
+      +`<div class="hf-sl"><input type="range" min="5" max="100" step="5" value="${z.min}" data-hfs="1" aria-label="Minimum strike rate"><output>${z.min}%</output></div>`
+      +hfChips([20,30,40,50,60,80].map(n=>hfChip(hf.sr&&z.min===n,'srn',n,n+'%+',f({min:n})))))
+      +hfSec('Counting',hfChips(Object.entries(HF_SCOPE).map(([k,l])=>hfChip(z.scope===k,'srs',k,l,f({scope:k})))))
+      +hfSec('At least this many runs',hfChips([2,3,5,10].map(n=>hfChip(z.runs===n,'srr',n,n+' runs',f({runs:n}))))+`<p class="hf-hint">From our ${n.toLocaleString('en-GB')} logged races, not full careers. Horses with fewer runs never match.</p>`)
+      +(hf.sr?'<button type="button" class="hf-btn" data-hf="del" data-k="sr">Remove strike rate</button>':'');}
+  if(p==='ex'){const V=Object.values(D.venues).map(v=>v.course),now=hfNow(),bans=getBanCount(),H=B.flatMap(b=>b.H);
+    return hfSec('Hide these tracks',hfChips(V.map(c=>hfChip(hf.exC.includes(c),'exc',c,hfName(c),B.filter(b=>b.c===c).length))),'remembered next time')
+      +hfSec('Hide a whole region',hfChips(Object.keys(HF_RGN).filter(k=>B.some(b=>b.rg===k)).map(k=>hfChip(hf.exR.includes(k),'exr',k,HF_RGN[k],B.filter(b=>b.rg===k).length))))
+      +hfSec('Hide races',hfChips([hfChip(hf.exH,'exf','exH','Handicaps',B.filter(b=>b.h).length),hfChip(hf.exP,'exf','exP','Already run',now?B.filter(b=>b.t<now).length:null,!now)]))
+      +hfSec('Hide horses',hfChips([hfChip(hf.exU,'exf','exU','❌ Unsuited to the track',H.filter(h=>h.fit==='u').length),hfChip(st.hideBanned,'ban','','🚫 Banned',H.filter(h=>isBannedHorse(h.x.name)||isBannedJockey(h.x.jockey)).length,!bans&&!st.hideBanned),hfChip(false,'banm','',`Manage ban list (${bans})`)]));}
+  if(p==='sv'){const full=s=>hfRun(B,{...hfS(),...hfBlank(),...s}),n=s=>{const x=full(s);return x.horse?x.horses:x.races.length;},sv=HF_LS.get('hfSaved',[]);
+    return hfSec('Ready made',hfChips(HF_BUILT.map((b,i)=>hfChip(0,'pre',i,b.n,n(b.s)))))
+      +hfSec('Yours',sv.length?hfChips(sv.map((b,i)=>`<span class="hf-own">${hfChip(0,'own',i,b.n,n(hfClean(b.s)))}<button type="button" class="hf-chip" data-hf="unsave" data-k="${i}" aria-label="Delete ${hfEsc(b.n)}">✕</button></span>`)):'<p class="hf-hint">Nothing saved yet.</p>')
+      +hfSec('Save the filters that are on now',`<div class="hf-chips"><input class="hf-in hf-svn" maxlength="40" placeholder="Name" aria-label="Filter name"><button type="button" class="hf-btn pri" data-hf="save">Save filter</button></div>`);}
+  const top=p==='conn'?[['js','Jockey win rate'],['ts','Trainer win rate']].map(([k,l])=>hfSec(l,hfChips([10,15,20,25,30].map(n=>hfChip(hf[k]===n,k,n,n+'%+',hfCntP(B,{[k]:n})))),'20 or more logged runs')).join(''):'';
+  const has={reg:k=>B.some(b=>'reg:'+b.rg===k),ty:k=>B.some(b=>'ty:'+b.ty===k),cl:k=>B.some(b=>'cl:'+b.cl===k)}; // only what is on today's card
+  return top+HF_G.filter(g=>g.pill===p).map(g=>{const o=g.opts.filter(k=>hf.on.includes(k)||!has[g.id]||has[g.id](k));if(!o.length)return'';
+    return hfSec(g.label,hfChips(o.map(k=>hfChip(hf.on.includes(k),'opt',k,HF_O[k].l,hfCnt(B,k))))+(g.id==='fs'&&hfFieldNote()?`<p class="hf-hint">${hfFieldNote()}</p>`:''),g.note);}).join('');
+}
+function hfStateHTML(R){
+  const tags=[],rg={},e=hfExOn();hf.on.forEach(k=>{if(HF_O[k].kind==='R')(rg[HF_O[k].g]=rg[HF_O[k].g]||[]).push(HF_O[k].s);});
+  for(const g in rg)tags.push(['g:'+g,rg[g].join(' or ')]);R.C.forEach(c=>tags.push([c.id,c.label]));
+  if(hf.q&&hfPh())tags.push(['q','“'+hf.q+'”']);if(st.venue!=='all'&&D.venues[st.venue])tags.push(['venue',hfName(D.venues[st.venue].course)+' only']);
+  e.c.forEach(c=>tags.push(['v:'+c,'No '+hfName(c)]));e.r.forEach(c=>tags.push(['r:'+c,'No '+HF_RGN[c]]));
+  [['exH','No handicaps'],['exU','No unsuited'],['exP','Not yet run']].forEach(([k,l])=>hf[k]&&tags.push([k,l]));if(st.hideBanned)tags.push(['ban','No banned']);
+  const seg=(a,cur,o)=>`<span class="hf-seg">${o.map(([k,l])=>`<button type="button" class="${cur===k?'on':''}" aria-pressed="${cur===k}" data-hf="${a}" data-k="${k}">${l}</button>`).join('')}</span>`;
+  return `<span class="hf-cnt">${R.horse?hfPl(R.horses,'horse')+' in ':''}${hfPl(R.races.length,'race')}</span>${tags.map(([k,l])=>`<button type="button" class="hf-tag" data-hf="del" data-k="${hfEsc(k)}" aria-label="Remove ${hfEsc(l)}">${hfEsc(l)}<span>✕</span></button>`).join('')}${hfAnyOn()?'<button type="button" class="hf-btn" data-hf="clear">Clear all</button>':''}<span class="hf-sp"></span>`
+    +(R.C.length>1?`<span title="All: one horse must pass every condition. Any: one is enough.">${seg('any',hf.any?'1':'0',[['0','Match all'],['1','Match any']])}</span>`:'')
+    +seg('rank',hf.rank,[['any','Any horse'],['3','Top 3'],['1','Top pick']])+seg('view',hf.view,[['cards','Race cards'],['list','Horse list']]);
+}
+function renderFieldSizeBar(){
+  const el=document.getElementById('fieldSizeBar');if(!el)return;if(!D||!D.venues){el.innerHTML='';return;}
+  const B=hfBase(),R=hfRun(B,hfS());el.className='hf';
+  if(hfPh()){ // phone: the ⚙ Filters sheet (opened by phFilt), accordion + sticky Show button
+    const y=el.scrollTop,old=[...el.querySelectorAll('details')],op=old.length?old.filter(d=>d.open).map(d=>d.dataset.p):['last'];
+    el.innerHTML=`<input class="hf-in hf-q" type="search" placeholder="Horse, jockey, trainer" aria-label="Search horse, jockey or trainer" value="${hfEsc(hf.q)}">`
+      +HF_PILLS.map(([k,l])=>`<details data-p="${k}"${op.includes(k)?' open':''}><summary>${l}${hfPillN(k)?` · ${hfPillN(k)} on`:''}</summary>${hfPanel(B,k)}</details>`).join('')
+      +`<div class="hf-foot">${hfAnyOn()?'<button type="button" class="hf-btn" data-hf="clear">Clear all</button>':''}<button type="button" class="hf-btn pri" data-hf="close">Show ${R.horse?hfPl(R.horses,'horse'):hfPl(R.races.length,'race')}</button></div>`;
+    el.scrollTop=y;return;
+  }
+  const inp=el.querySelector('.hf-q'),foc=inp&&document.activeElement===inp?[inp.selectionStart,inp.selectionEnd]:null;
+  el.innerHTML=`<div class="hf-top"><div class="hf-row"><input class="hf-in hf-q" type="search" placeholder="Horse, jockey, trainer" aria-label="Search horse, jockey or trainer" value="${hfEsc(hf.q)}">${HF_PILLS.map(([k,l])=>{const n=hfPillN(k),o=hf.open===k;
+      return `<span class="hf-pw"><button type="button" class="hf-pill${n?' act':''}${o?' open':''}" aria-expanded="${o}" data-hf="pill" data-k="${k}">${l}${n?`<b>${n}</b>`:''}<i>▾</i></button>${o?`<div class="hf-drop">${hfPanel(B,k)}</div>`:''}</span>`;}).join('')}</div>
+    <div class="hf-row"><span class="hf-lab">Quick</span>${HF_QUICK.map(k=>hfChip(hf.on.includes(k),'opt',k,HF_O[k].s,hfCnt(B,k))).join('')}</div></div>
+    <div class="hf-row hf-state">${hfStateHTML(R)}</div>`;
+  const d=el.querySelector('.hf-drop');if(d){const over=d.getBoundingClientRect().right-(document.documentElement.clientWidth-12);if(over>0)d.style.left=-over+'px';}
+  if(foc){const i=el.querySelector('.hf-q');i.focus();try{i.setSelectionRange(foc[0],foc[1]);}catch(e){}}
+}
+const hfSilk=x=>x.silk_url?`<img src="${hfEsc(x.silk_url)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span></span>';
+const hfWhy=o=>o.hit.map(c=>hfEsc(c.why(o.h))).join(' · ');
+function hfCardStrip(o){ // matching horses on a race card
+  if(!o||!o.m.length)return'';const id=o.b.vk+'|'+o.b.ri,all=hf.wide.has(id),show=all?o.m:o.m.slice(0,3);
+  return `<div class="hf hf-ms">${show.map(x=>`<div class="hf-m">${hfSilk(x.h.x)}<div class="hf-mn">${x.h.k===1?'★ ':''}${hfEsc(x.h.x.name)} <small>${x.h.k===1?'top pick':'ranked '+x.h.k}</small></div><div>${x.h.p??''}</div>${x.hit.length?`<div class="hf-why">${hfWhy(x)}</div>`:''}</div>`).join('')}${o.m.length>3?`<button type="button" class="hf-more" onclick="event.stopPropagation();hfMore('${hfEsc(id).replace(/&#39;/g,"\\'")}')">${all?'Show fewer':`${o.m.length-3} more matching`}</button>`:''}</div>`;
+}
+function hfMore(id){hf.wide.has(id)?hf.wide.delete(id):hf.wide.add(id);renderRaceCards();}
+const HF_COL=(()=>{const rate=(a,i)=>a[0]?a[i]/a[0]+a[0]/1e4:-1,big=a=>a[0]>=20?a[1]/a[0]:-1;
+  return[['t','Time',h=>h.b.t],['n','Horse',h=>h.x.name],['f','Form',null],['w','Win',h=>rate(h.f.a,1)],['p','Place',h=>rate(h.f.a,2)],['c','Course',h=>h.f.c[1]*100+h.f.c[2]],['j','Jockey',h=>big(h.f.js)],['tr','Trainer',h=>big(h.f.ts)],['d','Days off',h=>h.f.lr??1e9],['o','Price',h=>h.p??1e9],['s','Score',h=>h.x.score]];})();
+function hfListHTML(R,B){
+  const s=R.horse?R:{races:R.races.map(o=>({b:o.b,m:o.b.H.map(h=>({h,hit:[]}))}))}; // nothing about horses picked yet → everyone in the shown races
+  const L=s.races.flatMap(o=>o.m),N=L.length,c=HF_COL.find(c=>c[0]===hf.sort[0]);
+  L.sort((a,b)=>{const x=c[2](a.h),y=c[2](b.h);return(x<y?-1:x>y?1:0)*hf.sort[1]||a.h.b.t.localeCompare(b.h.b.t);});
+  const f=(a,i)=>a[0]?`${a[i]}/${a[0]}<small>${Math.round(a[i]/a[0]*100)}%</small>`:'',cs=a=>a[0]>=20?`<small>wins ${hfPct(a)}% of ${a[0]}</small>`:'';
+  return `<div class="hf"><div class="hf-tw"><table><thead><tr>${HF_COL.map(c=>{const on=hf.sort[0]===c[0];return `<th class="${on?'s':''}"${on?` aria-sort="${hf.sort[1]>0?'ascending':'descending'}"`:''}>${c[2]?`<button type="button" data-hf="sort" data-k="${c[0]}">${c[1]}${on?(hf.sort[1]>0?' ↑':' ↓'):''}</button>`:c[1]}</th>`;}).join('')}</tr></thead><tbody>${L.slice(0,200).map(o=>{const h=o.h,x=h.x,b=h.b;
+    return `<tr onclick="openRace('${b.vk.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}',${b.ri})"><td class="hp"><b>${b.t}</b><small>${hfEsc(hfName(b.c))}</small></td><td><span class="hf-td">${hfSilk(x)}<span><b>${h.k===1?'★ ':''}${hfEsc(x.name)}</b><small><span class="hf-pt">${b.t} ${hfEsc(hfName(b.c))} · </span>${h.k===1?'top pick':'ranked '+h.k} of ${b.H.length}</small>${o.hit.length?`<small class="hf-why">${hfWhy(o)}</small>`:''}</span></span></td><td><span class="hf-fs">${h.form.slice(0,6).split('').map(c=>`<i class="${c==='1'?'w':c==='2'||c==='3'?'p':''}">${c}</i>`).join('')}</span></td><td class="hp">${f(h.f.a,1)}</td><td class="hp">${f(h.f.a,2)}</td><td class="hp">${h.f.c[0]?`${h.f.c[1]}/${h.f.c[0]}`:''}</td><td class="hp">${hfEsc(x.jockey)}${cs(h.f.js)}</td><td class="hp">${hfEsc(x.trainer)}${cs(h.f.ts)}</td><td class="hp">${h.f.lr??''}</td><td class="hp">${h.p??''}</td><td class="hp"><b>${x.score}</b></td></tr>`;}).join('')}</tbody></table></div>${N>200?`<p class="hf-hint">Showing the first 200 of ${N}. Add a filter to narrow it.</p>`:''}</div>`;
+}
+function hfEmptyHTML(R,B){
+  const rg=[...new Set(hf.on.filter(k=>HF_O[k].kind==='R').map(k=>HF_O[k].g))];
+  const fix=[...R.C.map(c=>[c.id,c.label]),...(hf.rank!=='any'?[['rank',hf.rank==='1'?'top pick only':'top 3 only']]:[]),...(hf.q?[['q','search']]:[]),...rg.map(g=>['g:'+g,hf.on.filter(k=>HF_O[k].g===g).map(k=>HF_O[k].s).join(' or ')]),...(hfPillN('ex')-(st.hideBanned?1:0)>0?[['ex','exclusions']]:[]),...(st.venue!=='all'?[['venue',hfName((D.venues[st.venue]||{}).course)+' only']]:[])]
+    .map(([k,l])=>{const x=hfRun(B,hfDrop(k));return[k,l,x.horse?hfPl(x.horses,'horse'):hfPl(x.races.length,'race')];});
+  return `<div class="hf"><div class="hf-empty"><h2>Nothing matches today</h2><p>${fix.length>1?'Take one filter off to see more.':'Try a lower setting, or take the filter off.'}</p>${hfChips(fix.map(f=>`<button type="button" class="hf-chip" data-hf="del" data-k="${hfEsc(f[0])}">Without ${hfEsc(f[1])}<em>${f[2]}</em></button>`))}</div></div>`;
+}
+
+/* ---------- actions ---------- */
+const hfTog=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k];
+const hfClean=s=>({...hfBlank(),...s,on:((s&&s.on)||[]).filter(k=>HF_O[k])});
+function hfRefresh(){HF_LS.set('hfExclude',{exC:hf.exC,exR:hf.exR,exH:hf.exH,exU:hf.exU,exP:hf.exP});renderVenueBar();renderFieldSizeBar();renderRaceCards();}
+function hfClear(){Object.assign(hf,hfBlank(),{q:'',exC:[],exR:[],exH:false,exU:false,exP:false,open:null});st.hideBanned=false;st.venue='all';}
+const hfSetSr=p=>{hf.sr=hf.srDraft={...(hf.sr||hf.srDraft),...p};};
+const hfUse=s=>{Object.assign(hf,JSON.parse(JSON.stringify(hfClean(s))));if(hf.sr)hf.srDraft=hf.sr;hf.open=null;};
+const HF_ACT={
+  opt:k=>{hf.on=hfTog(hf.on,k);},pill:k=>{hf.open=hf.open===k?null:k;},
+  srk:k=>hfSetSr({kind:k}),srn:k=>{if(hf.sr&&hf.sr.min===+k)hf.sr=null;else hfSetSr({min:+k});},srs:k=>hfSetSr({scope:k}),srr:k=>hfSetSr({runs:+k}),
+  js:k=>{hf.js=hf.js===+k?null:+k;},ts:k=>{hf.ts=hf.ts===+k?null:+k;},
+  exc:k=>{hf.exC=hfTog(hf.exC,k);if(st.venue!=='all'&&(D.venues[st.venue]||{}).course===k)st.venue='all';},exr:k=>{hf.exR=hfTog(hf.exR,k);},exf:k=>{hf[k]=!hf[k];},
+  ban:()=>{st.hideBanned=!st.hideBanned;},banm:()=>{openBanModal();return false;},
+  ven:k=>{st.venue=st.venue===k?'all':k;},clear:hfClear,
+  del:k=>{if(k==='ban'){st.hideBanned=false;return;}const s=hfDrop(k);st.venue=s.venue;delete s.venue;Object.assign(hf,s);},
+  any:k=>{hf.any=k==='1';},rank:k=>{hf.rank=k;},view:k=>{hf.view=k;},
+  sort:k=>{hf.sort=hf.sort[0]===k?[k,-hf.sort[1]]:[k,['t','n','d','o'].includes(k)?1:-1];},
+  pre:k=>hfUse(HF_BUILT[k].s),own:k=>hfUse(HF_LS.get('hfSaved',[])[k].s),unsave:k=>HF_LS.set('hfSaved',HF_LS.get('hfSaved',[]).filter((_,i)=>i!==+k)),
+  save:(k,el)=>{const i=el.parentNode.querySelector('.hf-svn'),n=i.value.trim();if(!n){i.placeholder='Type a name first';i.focus();return false;}const{on,sr,js,ts,rank,any}=hf;HF_LS.set('hfSaved',[...HF_LS.get('hfSaved',[]),{n,s:{on,sr,js,ts,rank,any}}]);},
+  close:()=>{window.phCloseAll&&phCloseAll();return false;}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-hf]');
+  if(!el){if(hf.open&&!e.target.closest('.hf-pw')&&!e.target.closest('#banModalOverlay')){hf.open=null;renderFieldSizeBar();}return;}
+  const a=el.dataset.hf,k=el.dataset.k||'',box=el.closest('.hf-drop')?'.hf-drop ':'';
+  if(hf.open&&!el.closest('.hf-pw'))hf.open=null;
+  if(HF_ACT[a](k,el)===false)return;
+  if(a==='pill')renderFieldSizeBar();else hfRefresh();
+  const f=[...document.querySelectorAll(`${box}[data-hf="${a}"]`)].find(x=>(x.dataset.k||'')===k);if(f)f.focus({preventScroll:true});
+});
+let _hfQt=0;
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.hfs)t.parentNode.querySelector('output').textContent=t.value+'%';
+  else if(t.classList&&t.classList.contains('hf-q')){hf.q=t.value;clearTimeout(_hfQt);_hfQt=setTimeout(()=>{if(hfPh()){renderRaceCards();const b=document.querySelector('#fieldSizeBar .hf-foot .pri'),R=hfRun(hfBase(),hfS());if(b)b.textContent='Show '+(R.horse?hfPl(R.horses,'horse'):hfPl(R.races.length,'race'));}else{renderFieldSizeBar();renderRaceCards();}},180);}
+});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.hfs){hfSetSr({min:+e.target.value});hfRefresh();const n=document.querySelector('[data-hfs]');if(n)n.focus({preventScroll:true});}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&hf.open){const k=hf.open;hf.open=null;renderFieldSizeBar();const b=document.querySelector(`[data-hf=pill][data-k=${k}]`);if(b)b.focus();}
+  if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('hf-svn'))e.target.parentNode.querySelector('[data-hf=save]').click();
+});
+if(window.matchMedia)matchMedia('(max-width:700px)').addEventListener('change',()=>{hf.open=null;if(D&&D.venues)renderFieldSizeBar();});
 
 // Synced copy of IRE_TRACKS in scripts/results_fetcher.py (single source of truth) — 26 tracks, ROI + NI.
 const IRE_TRACKS=new Set(['ballinrobe','bellewstown','clonmel','cork','curragh','down royal','downpatrick','dundalk','fairyhouse','galway','gowran park','kilbeggan','killarney','laytown','leopardstown','limerick','listowel','naas','navan','punchestown','roscommon','sligo','thurles','tipperary','tramore','wexford']);
@@ -10677,72 +10792,18 @@ function renderBanFlag(bf){
 
 function renderRaceCards(){
   const el=document.getElementById('raceCards');
-  let races=[];
-  const venues=st.venue==='all'?Object.keys(D.venues):[st.venue];
-  venues.forEach(vk=>{
-    const v=D.venues[vk];if(!v)return;
-    v.races.forEach((r,ri)=>{races.push({...r,venueKey:vk,raceIdx:ri})});
-  });
-  // Apply field size filter (multi-select)
-  if(st.fieldFilter.size>0){
-    races=races.filter(r=>{
-      const fs=r.field_size||r.runners.length;
-      const bk=getFieldBracket(fs);
-      return st.fieldFilter.has(bk);
-    });
+  const todayCombos=findTodayCombos(buildComboDatabase());
+  // 🔎 Horse Finder: races that pass every filter + the horses that match in each
+  const _hfB=hfBase(),_hfR=hfRun(_hfB,hfS()),_hfBy={};
+  const races=_hfR.races.map(o=>{_hfBy[o.b.vk+'_'+o.b.ri]=o;return {...o.b.r,venueKey:o.b.vk,raceIdx:o.b.ri};});
+  const _hfTok=++hf.tok,_hfOne=!races.length||hf.view==='list';
+  el.classList.toggle('hf-one',_hfOne);el.classList.toggle('hf-auto',!_hfOne&&_hfR.horse);
+  document.documentElement.classList.toggle('hf-horses',_hfR.horse);
+  if(_hfOne){
+    el.innerHTML=races.length?hfListHTML(_hfR):hfEmptyHTML(_hfR,_hfB);
+    try{window.phRenderQuick&&phRenderQuick();window.phAfterCards&&phAfterCards();}catch(e){}
+    return;
   }
-  // Apply race type filter
-  if(st.raceTypeFilter&&st.raceTypeFilter!=='all'){
-    races=races.filter(r=>{
-      const ire=isIreland(r.course),fr=!ire&&isFrance(r.course),hcp=r.handicap||/handicap/i.test(r.race_name||'');
-      if(st.raceTypeFilter==='fr_nh') return fr&&!hcp;
-      if(st.raceTypeFilter==='fr_hcp') return fr&&hcp;
-      if(st.raceTypeFilter==='eng_nh') return !ire&&!fr&&!hcp;
-      if(st.raceTypeFilter==='eng_hcp') return !ire&&!fr&&hcp;
-      if(st.raceTypeFilter==='ire_nh') return ire&&!hcp;
-      if(st.raceTypeFilter==='ire_hcp') return ire&&hcp;
-      return true;
-    });
-  }
-  // 🌍 Region filter (multi-select)
-  if(st.regionFilter&&st.regionFilter.size)races=races.filter(r=>st.regionFilter.has(raceRegion(r.course)));
-  // ☘ Engine filter (Prixm UK / Emerald IRE)
-  if(st.engineFilter&&st.engineFilter!=='all'){
-    races=races.filter(r=>st.engineFilter==='emerald'?isIreland(r.course):st.engineFilter==='vanta'?isFrance(r.course):!isIreland(r.course)&&!isFrance(r.course));
-  }
-  // 🧭 Track-fit filter — only ever acts on ❌ UNSUITED (validated verdicts)
-  if(st.fitFilter==='topU') races=races.filter(r=>{const t=r.runners&&[...r.runners].sort((a,b)=>b.score-a.score)[0];return t&&t.track_fit&&t.track_fit.verdict==='u';});
-  else if(st.fitFilter==='hideU') races=races.filter(r=>{const t=r.runners&&[...r.runners].sort((a,b)=>b.score-a.score)[0];return !(t&&t.track_fit&&t.track_fit.verdict==='u');});
-  // 🎯 Prime filter — races with a Prime spot (getPrimeFlags)
-  if(st.primeFilter) races=races.filter(r=>{try{return !!getPrimeFlags(r);}catch(e){return false;}});
-  // 📱 phone quick chip ⭐ Golden
-  if(st.phGolden) races=races.filter(r=>{try{return !!getGoldenFlags(r);}catch(e){return false;}});
-  // Apply race code filter (Flat/Hurdle/Chase)
-  if(st.raceCodeFilter&&st.raceCodeFilter!=='all'){
-    races=races.filter(r=>(r.race_type||'').trim()===st.raceCodeFilter);
-  }
-  // Apply combo filter
-  const comboData=buildComboDatabase();
-  const todayCombos=findTodayCombos(comboData);
-  if(st.comboFilter&&todayCombos.length){
-    const comboRaceKeys=new Set(todayCombos.map(m=>m.venueKey+'_'+m.raceIdx));
-    if(st.comboFilter==='combo') races=races.filter(r=>comboRaceKeys.has(r.venueKey+'_'+r.raceIdx));
-    else if(st.comboFilter==='nocombo') races=races.filter(r=>!comboRaceKeys.has(r.venueKey+'_'+r.raceIdx));
-  }
-  // Apply confidence filter (top horse)
-  if(st.confidenceFilter&&st.confidenceFilter!=='all'){
-    races=races.filter(r=>{const top=r.runners&&r.runners[0];return top&&top.confidence===st.confidenceFilter;});
-  }
-  // Apply gap filter (multi-select)
-  if(st.gapFilter.size>0){
-    races=races.filter(r=>{
-      if(!r.runners||r.runners.length<2) return st.gapFilter.has('tight');
-      const sorted=[...r.runners].sort((a,b)=>b.score-a.score);
-      const gap=Math.round((sorted[0].score-sorted[1].score)*10)/10;
-      return st.gapFilter.has(getGapBracket(gap));
-    });
-  }
-  races.sort((a,b)=>a.time.localeCompare(b.time));
   // 📱 phone "by meeting" grouping
   const _phMeet=st.phGroup==='meet'&&window.matchMedia&&matchMedia('(max-width:700px)').matches;
   if(_phMeet) races.sort((a,b)=>(a.course||'').localeCompare(b.course||'')||a.time.localeCompare(b.time));
@@ -10785,6 +10846,7 @@ function renderRaceCards(){
   const _nextIds=new Set(races.map(r=>`raceCard_${r.venueKey}_${r.raceIdx}`));
   const _toCollapse=[...el.querySelectorAll('.rc[id]')].filter(c=>!_nextIds.has(c.id)&&!c.classList.contains('rc-collapsing'));
   function _doRender(){
+  if(_hfTok!==hf.tok) return; // a newer filter click already redrew
   let _phLastC=null;
   el.innerHTML=races.map(r=>{
     const top=r.runners&&r.runners[0];
@@ -10871,6 +10933,7 @@ function renderRaceCards(){
     ${top?`<div class="rc-p1"><span class="rc-p1-star">★</span><span class="rc-p1-name">${top.name}${_uIcon(sortedR[0])}</span><span class="rc-p1-sc">${topScore}/118</span></div><div class="rc-p1-bar"><div class="rc-p1-fill" style="width:${topPct}%"></div></div>${_pxLine}`:`<span style="font-size:11px;color:#9ca3af">No data</span>`}
     ${second?`<div class="rc-p2"><span class="rc-p2-num">2.</span><span class="rc-p2-name">${second.name}${_uIcon(second)}</span><span class="rc-p2-sc">${second.score}/118</span></div><div class="rc-p2-bar"><div class="rc-p2-fill" style="width:${secondPct}%"></div></div>`:''}
   </div>
+  ${hfCardStrip(_hfBy[r.venueKey+'_'+r.raceIdx])}
   ${window.eyeChipForRace?window.eyeChipForRace(r,top):''}
   ${rCombos.length?`<div class="rc-combo-row">${rCombos.map(m=>`<span class="rc-combo-tag">⚡ ${m.runner.name} · ${m.combo.type.replace('+',' + ')} · ${Math.round(m.combo.placeRate)}% placed</span>`).join('')}</div>`:''}
   ${_ban?renderBanFlag(_ban):''}
@@ -14530,7 +14593,7 @@ window.toggleTheme=function(){
   // dark text sitting on a cream/sand surface (e.g. the Log bet button) must stay dark
   function onKeptBg(el){for(let e=el,i=0;e&&i<6;e=e.parentElement,i++){const b=parse(getComputedStyle(e).backgroundColor);if(b&&b.a>.5)return keep(b);}return false;}
   function fix(el){
-    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
+    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.hf')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
     const cs=getComputedStyle(el);
     // background
     const bg=parse(cs.backgroundColor);
@@ -14692,35 +14755,27 @@ window.phGloss=function(){phSheet('Glossary',[
 ].map(([k,v])=>`<div class="gl"><b>${esc(k)}</b>${esc(v)}</div>`).join(''));};
 
 /* ---------- quick bar ---------- */
-function activeFilters(){let n=0;
-  if(st.fieldFilter&&st.fieldFilter.size)n++;if(st.raceTypeFilter&&st.raceTypeFilter!=='all')n++;if(st.engineFilter&&st.engineFilter!=='all')n++;
-  if(st.fitFilter&&st.fitFilter!=='all')n++;if(st.raceCodeFilter&&st.raceCodeFilter!=='all')n++;if(st.comboFilter)n++;
-  if(st.confidenceFilter&&st.confidenceFilter!=='all')n++;if(st.gapFilter&&st.gapFilter.size)n++;return n;}
 function cardStamp(){const g=D&&D.generated_at;if(!g)return'';const d=new Date(g);if(isNaN(d))return'';
   return 'Card '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' · '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'});}
 window.phRenderQuick=function(){
   const el=document.getElementById('phQuick');if(!el||!D||!D.venues)return;
   const all=[];Object.entries(D.venues).forEach(([vk,v])=>v.races.forEach((r,ri)=>all.push(r)));
   let nG=0,nP=0;all.forEach(r=>{try{if(getGoldenFlags(r))nG++;}catch(e){}try{if(getPrimeFlags(r))nP++;}catch(e){}});
-  const reg=st.regionFilter&&st.regionFilter.size===1?[...st.regionFilter][0]:null;
-  const isAll=!st.phGolden&&!st.primeFilter&&!(st.regionFilter&&st.regionFilter.size)&&st.venue==='all';
+  const on=k=>hf.on.includes(k),isAll=!hfAnyOn();
   const chip=(on,cls,act,l)=>`<button class="phq-chip${on?' on':''}${cls}" onclick="${act}">${l}</button>`;
-  const nf=activeFilters();
+  const nf=hfCount();
   el.innerHTML=`<div class="phq-stats"><span><b>${all.length}</b> races</span><span>⭐ <b>${nG}</b></span><span>🎯 <b>${nP}</b></span><span><b>${Object.keys(D.venues).length}</b> meetings</span></div>
-  <div class="phq-row">${chip(isAll,'',"phQ('all')",'All')}${chip(st.phGolden,'',"phQ('g')",'⭐ Golden '+nG)}${chip(st.primeFilter,'',"phQ('p')",'🎯 Prime '+nP)}
-    ${chip(reg==='uk','',"phQ('r','uk')",'UK')}${chip(reg==='ire','',"phQ('r','ire')",'IRE')}${chip(reg==='fr','',"phQ('r','fr')",'FR')}
+  <div class="phq-row">${chip(isAll,'',"phQ('all')",'All')}${chip(on('sg:golden'),'',"phQ('o','sg:golden')",'⭐ Golden '+nG)}${chip(on('sg:prime'),'',"phQ('o','sg:prime')",'🎯 Prime '+nP)}
     ${chip(false,' f',"phFilt()",'⚙ Filters'+(nf?`<span class="n">${nf}</span>`:''))}
+    ${[['lr:won','Won last time'],['cw:w','Course winner'],['reg:uk','UK'],['reg:ire','IRE'],['reg:fr','FR']].map(([k,l])=>chip(on(k),'',`phQ('o','${k}')`,l)).join('')}
     ${Object.entries(D.venues).map(([vk,v])=>chip(st.venue===vk,'',`phQ('v','${vk}')`,esc(cname(v.course))+' '+v.races.length)).join('')}</div>
+  ${hfPh()&&(hfAnyOn()||hf.view==='list')?`<div class="hf hf-row hf-state">${hfStateHTML(hfRun(hfBase(),hfS()))}</div>`:''}
   <div class="phq-meta"><span>${cardStamp()}</span><span><a class="${st.phGroup!=='meet'?'on':''}" onclick="phGroup('time')">by time</a> · <a class="${st.phGroup==='meet'?'on':''}" onclick="phGroup('meet')">by meeting</a>
     <span class="phq-ts" title="Text size"><button class="${html.classList.contains('ph-big')?'':'on'}" onclick="phText(0)">A</button><button class="${html.classList.contains('ph-big')?'on':''}" onclick="phText(1)">A</button></span></span></div>`;
 };
 window.phQ=function(k,x){
-  if(k==='all'){st.phGolden=false;st.primeFilter=false;st.regionFilter=new Set();st.venue='all';}
-  else if(k==='g')st.phGolden=!st.phGolden;
-  else if(k==='p')st.primeFilter=!st.primeFilter;
-  else if(k==='r'){const on=st.regionFilter&&st.regionFilter.size===1&&st.regionFilter.has(x);st.regionFilter=on?new Set():new Set([x]);}
-  else if(k==='v')st.venue=st.venue===x?'all':x;
-  try{renderVenueBar();renderFieldSizeBar();}catch(e){}renderRaceCards();
+  if(k==='all')hfClear();else if(k==='v')HF_ACT.ven(x);else HF_ACT.opt(x);
+  hfRefresh();
 };
 window.phFilt=function(){html.classList.remove('ph-sheet-on','ph-hl-on');html.classList.add('ph-filt-on');};
 window.phGroup=function(m){st.phGroup=m;renderRaceCards();};
