@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T21:32:44",
+ "generated": "2026-12-22T10:57:43",
  "since": "2026-06-01",
  "min_n": 40,
  "min_lift": 0.05,
@@ -8,61 +8,61 @@
    "n": 4076,
    "placed": 0.3587,
    "expected": 0.3325,
-   "lift": 0.0788
+   "lift": 0.0786
   },
   "draw_bad": {
    "n": 3175,
    "placed": 0.2687,
-   "expected": 0.289,
-   "lift": -0.0704
+   "expected": 0.2891,
+   "lift": -0.0706
   },
   "draw_good": {
    "n": 3054,
    "placed": 0.3084,
-   "expected": 0.2926,
-   "lift": 0.0541
+   "expected": 0.2927,
+   "lift": 0.0539
   },
   "uphill_record_good": {
    "n": 1631,
    "placed": 0.3746,
    "expected": 0.339,
-   "lift": 0.1051
+   "lift": 0.105
   },
   "direction_good": {
-   "n": 4771,
-   "placed": 0.3756,
-   "expected": 0.3496,
-   "lift": 0.0745
+   "n": 4792,
+   "placed": 0.376,
+   "expected": 0.3497,
+   "lift": 0.0752
   },
   "uphill_stayer_good": {
    "n": 398,
    "placed": 0.3719,
-   "expected": 0.33,
-   "lift": 0.1267
+   "expected": 0.3301,
+   "lift": 0.1266
   },
   "pace_holdup_bad": {
-   "n": 1241,
-   "placed": 0.253,
-   "expected": 0.2668,
-   "lift": -0.0515
+   "n": 1159,
+   "placed": 0.2537,
+   "expected": 0.2674,
+   "lift": -0.0514
   },
   "uphill_weakener_bad": {
    "n": 859,
    "placed": 0.2619,
-   "expected": 0.2757,
-   "lift": -0.05
+   "expected": 0.2758,
+   "lift": -0.0503
   },
   "sharp_record_good": {
-   "n": 1310,
-   "placed": 0.4076,
-   "expected": 0.3543,
-   "lift": 0.1506
+   "n": 1326,
+   "placed": 0.4072,
+   "expected": 0.3547,
+   "lift": 0.148
   },
   "draw_static_low_good": {
    "n": 122,
    "placed": 0.3689,
    "expected": 0.3187,
-   "lift": 0.1575
+   "lift": 0.1573
   },
   "draw_static_low_bad": {
    "n": 124,
@@ -74,123 +74,123 @@
    "n": 24,
    "placed": 0.2917,
    "expected": 0.2722,
-   "lift": 0.0716
+   "lift": 0.0715
   },
   "draw_static_high_bad": {
    "n": 27,
    "placed": 0.2593,
-   "expected": 0.2866,
-   "lift": -0.0953
+   "expected": 0.2867,
+   "lift": -0.0957
   },
   "sharp_handy_good": {
-   "n": 353,
-   "placed": 0.3201,
-   "expected": 0.3041,
-   "lift": 0.0527
+   "n": 331,
+   "placed": 0.3142,
+   "expected": 0.3044,
+   "lift": 0.0321
   },
   "sharp_holdup_bad": {
-   "n": 496,
-   "placed": 0.2742,
-   "expected": 0.2779,
-   "lift": -0.0132
+   "n": 468,
+   "placed": 0.2821,
+   "expected": 0.2795,
+   "lift": 0.0092
   },
   "sharp_galloper_bad": {
    "n": 76,
    "placed": 0.3684,
    "expected": 0.3015,
-   "lift": 0.2222
+   "lift": 0.2219
   },
   "uphill_record_bad": {
    "n": 22,
    "placed": 0.4091,
-   "expected": 0.2768,
-   "lift": 0.478
+   "expected": 0.2769,
+   "lift": 0.4775
   },
   "direction_bad": {
-   "n": 214,
-   "placed": 0.2804,
-   "expected": 0.2829,
-   "lift": -0.0089
+   "n": 217,
+   "placed": 0.2857,
+   "expected": 0.2832,
+   "lift": 0.0089
   },
   "pace_lone_leader_good": {
-   "n": 83,
-   "placed": 0.253,
-   "expected": 0.312,
-   "lift": -0.189
+   "n": 89,
+   "placed": 0.2584,
+   "expected": 0.3114,
+   "lift": -0.17
   }
  },
  "verdicts": {
   "none": {
-   "n": 40304,
-   "placed": 0.2831,
-   "expected": 0.2883,
-   "lift": -0.018
+   "n": 40746,
+   "placed": 0.2832,
+   "expected": 0.2884,
+   "lift": -0.0177
   },
   "prixm:none": {
-   "n": 34046,
-   "placed": 0.2891,
-   "expected": 0.2921,
-   "lift": -0.0103
+   "n": 34311,
+   "placed": 0.2893,
+   "expected": 0.2922,
+   "lift": -0.0101
   },
   "s": {
-   "n": 11537,
-   "placed": 0.3524,
-   "expected": 0.327,
-   "lift": 0.0776
+   "n": 11395,
+   "placed": 0.3534,
+   "expected": 0.3278,
+   "lift": 0.078
   },
   "prixm:s": {
-   "n": 10412,
+   "n": 10381,
    "placed": 0.3554,
-   "expected": 0.3284,
-   "lift": 0.0819
+   "expected": 0.3286,
+   "lift": 0.0813
   },
   "q": {
-   "n": 3795,
-   "placed": 0.2793,
-   "expected": 0.288,
-   "lift": -0.0302
+   "n": 3714,
+   "placed": 0.2798,
+   "expected": 0.2886,
+   "lift": -0.0306
   },
   "prixm:q": {
-   "n": 2672,
-   "placed": 0.2822,
+   "n": 2677,
+   "placed": 0.2832,
    "expected": 0.2939,
-   "lift": -0.04
+   "lift": -0.0367
   },
   "u": {
-   "n": 1324,
-   "placed": 0.2296,
-   "expected": 0.268,
-   "lift": -0.1432
+   "n": 1346,
+   "placed": 0.2303,
+   "expected": 0.2677,
+   "lift": -0.1398
   },
   "prixm:u": {
-   "n": 683,
-   "placed": 0.2313,
-   "expected": 0.2805,
-   "lift": -0.1753
+   "n": 685,
+   "placed": 0.2307,
+   "expected": 0.2804,
+   "lift": -0.1774
   },
   "emerald:none": {
-   "n": 6258,
-   "placed": 0.2506,
+   "n": 6435,
+   "placed": 0.251,
    "expected": 0.2676,
-   "lift": -0.0638
+   "lift": -0.0623
   },
   "emerald:s": {
-   "n": 1125,
-   "placed": 0.3253,
-   "expected": 0.314,
-   "lift": 0.0361
+   "n": 1014,
+   "placed": 0.3333,
+   "expected": 0.3196,
+   "lift": 0.0431
   },
   "emerald:q": {
-   "n": 1123,
-   "placed": 0.2725,
-   "expected": 0.274,
-   "lift": -0.0054
+   "n": 1037,
+   "placed": 0.271,
+   "expected": 0.2748,
+   "lift": -0.014
   },
   "emerald:u": {
-   "n": 641,
-   "placed": 0.2278,
+   "n": 661,
+   "placed": 0.23,
    "expected": 0.2546,
-   "lift": -0.1055
+   "lift": -0.0968
   }
  }
 }
