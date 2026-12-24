@@ -317,7 +317,6 @@ html[data-theme="nothing"] .wtc-up{color:#e0a84a}html[data-theme="nothing"] .wtc
 .mom-steady{background:rgba(156,163,175,.12);color:#9ca3af}
 .mom-sfall{background:rgba(245,158,11,.15);color:#fbbf24}
 .mom-fall{background:rgba(239,68,68,.2);color:#f87171}
-.price-dec{font-size:11px;font-weight:800;background:rgba(251,191,36,.13);color:#fbbf24;border-radius:4px;padding:2px 7px;letter-spacing:.2px;border:1px solid rgba(251,191,36,.2)}
 
 /* Guide-specific styles */
 .guide-section{background:var(--card2);border-radius:10px;padding:14px 16px;margin-bottom:14px;border-left:3px solid var(--accent)}
@@ -1015,7 +1014,6 @@ html[data-theme="nothing"] .wtc-up{color:#e0a84a}html[data-theme="nothing"] .wtc
 .f3{background:rgba(180,83,9,.12)!important;color:#b45309!important}
 .tp-place{background:rgba(180,83,9,.12)!important;color:#b45309!important}
 .mom-sfall{background:rgba(180,83,9,.1)!important;color:#b45309!important}
-.price-dec{background:rgba(180,83,9,.08)!important;border-color:rgba(180,83,9,.18)!important;color:#b45309!important}
 .verif-conditional{color:#b45309!important}
 .conn-lateral{color:#b45309!important}
 .vh-amber{background:rgba(180,83,9,.08)!important;color:#b45309!important}
@@ -1186,7 +1184,7 @@ html body .lg-fab.lg-fab:hover .lgf-x,html body .lg-fab.lg-fab:focus-visible .lg
 .lg-pay{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:9px;padding:10px 12px}.lg-pay .big{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lg-pay .big b{font-size:22px;color:#15803d;font-variant-numeric:tabular-nums}
 .lg-pay table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.lg-pay td{padding:3px 0;border-top:1px dashed #bbf7d0;font-variant-numeric:tabular-nums}.lg-pay td:last-child{text-align:right;font-weight:700}.lg-pay.off{background:var(--card2);border-color:var(--border)}
 .lg-legs{margin-top:6px;display:flex;flex-direction:column;gap:4px}.lg-leg{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12.5px}.lg-leg input{width:62px;padding:3px 5px}.lg-leg .lg-x{margin-left:auto}
-.lg-schip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;background:#dcfce7;color:#166534;border:1px solid #bbf7d0;white-space:nowrap;margin-top:3px}
+.lg-plan .lg-schip{white-space:normal;text-align:right}.lg-schip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;background:#dcfce7;color:#166534;border:1px solid #bbf7d0;white-space:nowrap;margin-top:3px}
 .lg-schip.pp{background:#fff;color:#6b7280;border:1px dashed #cbd5e1}
 .lg-tier{display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--border)}.lg-tier b{font-size:15px}
 @media(max-width:700px){.lg-fab{right:78px;bottom:16px;padding:10px 14px}.lg-fab small{display:none}}
@@ -1663,7 +1661,7 @@ html[data-theme="nothing"] svg text[fill="#6b7280"],html[data-theme="nothing"] s
   html[data-theme] .ph-swipe{display:block;text-align:center;font-size:10px;color:var(--muted);padding:14px 0 4px}
   /* bigger text (A A in the quick bar) */
   html.ph-big[data-theme] #landingView,html.ph-big[data-theme] #detailView,html.ph-big[data-theme] #perfView,html.ph-big[data-theme] #goldenView,html.ph-big[data-theme] #tracksView,
-  html.ph-big[data-theme] #combosView,html.ph-big[data-theme] #trendsView,html.ph-big[data-theme] #topFinishView,html.ph-big[data-theme] #watchbackView,html.ph-big[data-theme] #trackedView,html.ph-big[data-theme] #picksView,html.ph-big[data-theme] #eyeView{zoom:1.12}
+  html.ph-big[data-theme] #combosView,html.ph-big[data-theme] #trendsView,html.ph-big[data-theme] #topFinishView,html.ph-big[data-theme] #watchbackView,html.ph-big[data-theme] #trackedView,html.ph-big[data-theme] #picksView,html.ph-big[data-theme] #eyeView,html.ph-big[data-theme] #labView,html.ph-big[data-theme] #secondView{zoom:1.12}
   /* More sheet → tiles + search */
   html[data-theme] #phMore{display:block!important;max-height:78vh;overflow-y:auto;background:var(--bg)!important;padding:12px 12px 16px}
   html[data-theme] .phm-cap{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 2px 6px}
@@ -1827,6 +1825,10 @@ html[data-theme] .landing .race-cards.hf-one{display:block!important;background:
 <script src="xa_validation.js" onerror=""></script>
 <script src="eye_log.js" onerror=""></script>
 <script src="race_story.js" onerror=""></script>
+<script src="edge_lab.js" onerror=""></script>
+<script src="second_opinion.js" onerror=""></script>
+<script src="trends.js" onerror=""></script>
+<script src="second_opinion_log.js" onerror=""></script>
 </head>
 <body>
 <div class="hdr">
@@ -1861,6 +1863,8 @@ html[data-theme] .landing .race-cards.hf-one{display:block!important;background:
   <button class="tab-btn" id="tabWatchback" onclick="switchTab('watchback')">Watchback</button>
   <button class="tab-btn" id="tabTracked" onclick="switchTab('tracked')" title="Your tracked horses — notes, today's runs, full logged history">Tracked</button>
   <button class="tab-btn" id="tabEye" onclick="switchTab('eye')" title="🔭 Model — data chance, eye-catchers, model vs engine (display only)">Model</button>
+  <button class="tab-btn vo-hide" id="tabSecond" onclick="switchTab('second')" title="Second Opinion: a 10-year model checks our picks, best 2 a day, yard records and trends">2nd Opinion</button>
+  <button class="tab-btn vo-hide" id="tabLab" onclick="switchTab('lab')" title="Edge Lab: our picks against the Betfair price, and the Daily 2 paper test">Edge Lab</button>
   <button class="tab-btn vo-hide" id="tabLedger" onclick="switchTab('ledger')">Ledger</button>
   <button class="tab-btn" id="tabM" onclick="switchTab('m')" title="🐎 Race track animation">MT</button>
 </div>
@@ -1914,6 +1918,8 @@ window.addEventListener('load',f);window.addEventListener('resize',f);setTimeout
 <div id="mView" style="display:none;padding:20px 28px;max-width:1300px;margin:0 auto"><div id="mContent">Loading...</div></div>
 <div id="picksView" style="display:none;padding:20px 28px;max-width:1360px;margin:0 auto"><div id="picksContent">Loading...</div></div>
 <div id="trackedView" style="display:none;padding:20px 28px;max-width:1360px;margin:0 auto"><div id="trackedContent">Loading...</div></div>
+<div id="secondView" style="display:none;padding:20px 28px;max-width:1320px;margin:0 auto"><div id="secondContent"></div></div>
+<div id="labView" style="display:none;padding:20px 28px;max-width:1320px;margin:0 auto"><div id="labContent"></div></div>
 <div id="eyeView" style="display:none;padding:20px 28px;max-width:1240px;margin:0 auto"><div id="eyeContent">Loading...</div></div>
 <button id="lgFab" class="lg-fab vo-hide" onclick="window.lgOpen&&window.lgOpen()" title="Log a bet (shortcut: B)">＋<span class="lgf-x"> Log bet <small id="lgFabSub"></small><span class="kbd">B</span></span></button>
 
@@ -2670,6 +2676,8 @@ function switchTab(tab){
   document.getElementById('tabTracked').classList.toggle('active',tab==='tracked');
   document.getElementById('tabPicks').classList.toggle('active',tab==='picks');
   document.getElementById('tabEye').classList.toggle('active',tab==='eye');
+  document.getElementById('tabLab').classList.toggle('active',tab==='lab');
+  document.getElementById('tabSecond').classList.toggle('active',tab==='second');
   document.getElementById('landingView').style.display=tab==='races'?'block':'none';
   document.getElementById('detailView').style.display='none';
   document.getElementById('perfView').style.display=tab==='performance'?'block':'none';
@@ -2684,6 +2692,8 @@ function switchTab(tab){
   document.getElementById('trackedView').style.display=tab==='tracked'?'block':'none';
   document.getElementById('picksView').style.display=tab==='picks'?'block':'none';
   document.getElementById('eyeView').style.display=tab==='eye'?'block':'none';
+  document.getElementById('labView').style.display=tab==='lab'&&!VIEW_ONLY?'block':'none';
+  document.getElementById('secondView').style.display=tab==='second'&&!VIEW_ONLY?'block':'none';
   if(tab==='performance') renderPerformance();
   if(tab==='combos') renderCombos();
   if(tab==='trends') renderTrends();
@@ -2695,6 +2705,8 @@ function switchTab(tab){
   if(tab==='tracked') window.renderTrackedTab&&window.renderTrackedTab();
   if(tab==='picks') window.renderPicksTab&&window.renderPicksTab();
   if(tab==='eye') window.renderEyeTab&&window.renderEyeTab();
+  if(tab==='lab') window.renderEdgeLab&&window.renderEdgeLab();
+  if(tab==='second') window.renderSecondTab&&window.renderSecondTab();
   if(tab==='m') window.renderMTab&&window.renderMTab();
   else if(window.MTSim) MTSim.stop();
 }
@@ -5316,7 +5328,7 @@ function ctxFor(vk,ri,name){
   const gap=srt.length>1?srt[0].score-srt[1].score:0;
   let vol=false;try{vol=rpComputeVolatility(race,rpBuildPredictedOrder(race.runners,race).order).level==='VOLATILE';}catch(e){}
   return {vk,ri,race,r,em,va,eng,pick,cat:pick&&pick.category,seg,verif,fit:r.track_fit&&r.track_fit.verdict,tight,fs,hcp,isTop,gap,vol,
-    model:calcCompetitiveProb(r.score||0,race.runners.map(x=>x.score||0),1)/100,price:r.price?parseFloat(r.price):null};
+    model:calcCompetitiveProb(r.score||0,race.runners.map(x=>x.score||0),1)/100};
 }
 const floorHalf=x=>Math.floor(x*2)/2;
 // ── Stake sizing: real win chance × price → ¼ Kelly on the staking bank ──
@@ -5358,7 +5370,7 @@ function winChance(c){
   return{p:Math.min(p,0.85),rows};
 }
 function suggest(c,price){
-  price=price||c.price;const set=S();
+  const set=S();   // price = the one you can get (typed) — cards carry no price
   const none=why=>({u:0,kind:'none',why:[why]});
   if(!c.cat)return none(`Not a ${c.em?'☘ Emerald':c.va?'Vanta':'Prixm'} pick`);
   if(c.tight)return none('Tight race: the engine can\'t separate the top runners');
@@ -5389,7 +5401,7 @@ function suggest(c,price){
    (n ≥ 40, lift ≥ +5 pts vs the pick's expected win rate, same direction in both halves of the data).
    Conviction = engine pick 1 pt + proven signal pts → Pass · 0.5u · 1u · 2u · 3u · 4u · 5u (5u needs Verification ✅).
    Price only gates it: below fair +3% → Pass · +3–12% thin → one level down · +12–25% → story stake ·
-   +25% to 2× fair → ⚠ risky, max 1u · over 2× → 🚩 very risky, max 0.5u (measured: those picks won 28% / 15%, not ~38%).
+   +25% to 2× fair → ⚠ risky, max 1u · over 2× → 🚩 very risky, max 0.5u (measured at Betfair morning prices, 2026-12-23: those picks won 32% / 22%, not ~42%).
    A big price never raises the stake. Unproven signals are shown, never counted. */
 const RS_LV=[0,0.5,1,2,3,4,5],RS_LVL=['Pass','0.5u','1u','2u','3u','4u','5u'];
 function rsGoingCat(g){g=(g||'').toLowerCase();if(!g)return null;if(g.includes('standard')||g==='slow'||g==='fast')return'aw';if(g.includes('heavy'))return'heavy';
@@ -5423,8 +5435,8 @@ function rsBands(s,brake,maxI){
   rows.push({lo:d,hi:1e9,u:Math.min(RS_LV[lvl],0.5),risk:2,t:`${d.toFixed(2)}+: 🚩 very risky, over 2× fair`});
   return{lvl,rows};
 }
-const RS_RISK={1:'⚠ Risky price: picks priced 25%+ above our fair price won about 28% of the time, not the ~38% our model expected. Not extra value: stake capped at 1u.',
-  2:'🚩 Very risky price: over 2× our fair price. Picks priced like this won about 15%: the market usually knows something (non-trier, bad news, the going, or our score is wrong). Max 0.5u, or leave it.'};
+const RS_RISK={1:'⚠ Risky price: picks priced 25%+ above our fair price won about 32% of the time at Betfair morning prices, not the ~42% our model expected. Stake capped at 1u.',
+  2:'🚩 Very risky price: over 2× our fair price. Picks priced like this won about 22%, not ~42%: the market usually knows something (non-trier, bad news, the going, or our score is wrong). Max 0.5u, or leave it.'};
 function rsSuggest(c,price,set,paper,paperWhy){
   const s=rsStory(c);if(!s)return null;
   const brake=brakeOn(),maxI=c.verif==='CONFIRMED'?6:5,B=rsBands(s,brake,maxI),capU=u=>Math.min(u,set.max);
@@ -5459,7 +5471,7 @@ function rsTrackerHTML(card,kpi){
   const f1=x=>(x>=0?'+':'')+x.toFixed(1),col=x=>`<span style="color:${x>=0?'#15803d':'#dc2626'}">`;
   const nh=x=>String(x||'').toLowerCase().replace(/[^a-z]/g,''),mine=r=>LG.bets.find(b=>b.date===r.d&&nh(b.horse)===nh(r.h));
   const ordn=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
-  let h=`<div class="lg-adv lg-z" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><div>🧩 <b>Paper log of the Race story stake</b> on every Prixm pick since <b>${esc(R.track_from)}</b>, at the morning card price (SP when there was none), next to the old ¼ Kelly and flat 1u. Your real bets stay in 💷 My bets.</div>
+  let h=`<div class="lg-adv lg-z" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><div>🧩 <b>Paper log of the Race story stake</b> on every Prixm pick since <b>${esc(R.track_from)}</b>, at the Betfair morning price (SP when there was none), next to the old ¼ Kelly and flat 1u. Your real bets stay in 💷 My bets.</div>
     <div style="margin-left:auto;display:flex;gap:4px">${[['live',`Live (${live.length})`],['prev',`Preview: ${prev.length} picks before`]].map(([k,l])=>`<button class="vbtn lg-mini" style="${LG.trkMode===k?'font-weight:800;border-color:var(--accent)':''}" onclick="window.lgTrk('mode','${k}')">${l}</button>`).join('')}</div></div>`;
   if(!rows.length)h+=card('Nothing tracked yet',`<div class="lg-sm">Tracking starts with the picks of ${esc(R.track_from)}: they appear here after Fetch Results. Switch to Preview to see how the 30 days before would have looked.</div>`);
   else{
@@ -5494,7 +5506,7 @@ window.lgStoryPanel=function(vk,ri,name){
   if(VIEW_ONLY)return'';const o=window.lgStory(vk,ri,name);
   if(!o||!o.st)return`<div class="sec"><div class="sh">🧩 Race story stake<span>no story data</span></div><div class="rm">${!window._raceStory?'race_story.js is missing: run <b>Fetch Results</b> once (it builds the signal test).':'This card has no story signals yet. It is added at racecard fetch; for a card fetched earlier run <b>python engine/emerald_engine.py</b>, then reload.'} The Ledger falls back to ¼ Kelly until then.</div></div>`;
   const set=S();if(set.mode!=='story')return`<div class="sec"><div class="sh">🧩 Race story stake<span>off</span></div><div class="rm">Ledger staking style is "${set.mode==='flat'?'Flat 1u':'Engine-scaled (Kelly)'}". Switch to 🧩 Race story in 💷 Ledger → ⚙ Settings to use it.</div></div>`;
-  const st=o.st,B=rsBands(st,brakeOn(),o.c.verif==='CONFIRMED'?6:5),pr=o.c.price;
+  const st=o.st,B=rsBands(st,brakeOn(),o.c.verif==='CONFIRMED'?6:5);
   const pill=r=>r.status==='proven'?`<span class="rsy-p ${r.pts<0?'neg':'pos'}">${r.pts>0?'+':''}${r.pts} pts</span>`:`<span class="rsy-p un">${esc(r.status)}</span>`;
   const sid='rsy'+String(vk).replace(/\W/g,'')+ri;
   return`<div class="sec rsy" id="${sid}" data-vk="${esc(vk)}" data-ri="${ri}" data-n="${esc(name)}"><div class="sh">🧩 Race story stake<span>${st.proven}/${st.total} signals proven · only proven count</span></div>
@@ -5508,7 +5520,7 @@ window.lgStoryPanel=function(vk,ri,name){
     <div class="rsy-m">${RS_LVL.map((v,i)=>`<div class="${i===B.lvl?'cur':i<B.lvl&&i>0?'lit':''}">${v}</div>`).join('')}</div>
     <div class="rm" style="margin-top:8px">💡 Possible bet if the price is…</div>
     <div class="rsy-lad">${B.rows.length?B.rows.map(r=>`<div class="${r.u?'':'pass'} ${r.risk===1?'r1':r.risk===2?'r2':''}"><span>${esc(r.t)}</span><b>${r.u?r.u+'u':'Pass'}</b></div>`).join(''):'<div class="pass"><span>No proven story edge: no bet at any price</span><b>Pass</b></div>'}</div>
-    <div class="rsy-in"><span class="rm">Price I can get</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="7/2 or 4.5" value="${pr?pr.toFixed(2):''}" oninput="window.numClean(this,1);window.lgStoryPrice('${sid}',this.value)"><span class="rm">${pr?'card '+pr.toFixed(2):'no card price'}</span></div>
+    <div class="rsy-in"><span class="rm">Price I can get</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="7/2 or 4.5" value="" oninput="window.numClean(this,1);window.lgStoryPrice('${sid}',this.value)"></div>
     <div class="rsy-out"></div></div></div></div>`;
 };
 window.lgStoryPrice=function(sid,v){
@@ -5564,7 +5576,7 @@ function openModal(vk,ri,name,presetU){
       <div id="lgPay"></div><div id="lgAdv"></div></div>
     <div class="lg-mf"><span id="lgSum" class="lg-sm"></span><div style="display:flex;gap:6px"><button class="vbtn" id="lgUseSug" style="display:none"></button><button class="vbtn" style="background:#15803d;color:#fff;border-color:#15803d" onclick="window.lgSave()">Save bet</button></div></div>
   </div></div>`;
-  if(M.c){document.getElementById('lgHorse').value=M.c.r.name;if(M.c.price)document.getElementById('lgPrice').value=M.c.price.toFixed(2);}
+  if(M.c){document.getElementById('lgHorse').value=M.c.r.name;}
   if(presetU){window.lgUnit('u');document.getElementById('lgStake').value=presetU;}
   window.lgUpd();setTimeout(()=>{const f=document.getElementById(M.c?'lgStake':'lgHorse');f&&f.focus();},30);
 }
@@ -5603,9 +5615,9 @@ window.lgKey=e=>{
   else if(e.key==='Enter'){e.preventDefault();if(window._lgAcIdx>=0)window.lgPick(window._lgAcIdx);}
   else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();box.style.display='none';}
 };
-function legFrom(vk,ri,name){const race=D.venues[vk].races[ri],run=(race.runners||[]).find(x=>x.name===name)||{};
+function legFrom(vk,ri,name){const race=D.venues[vk].races[ri];
   const hcp=!!(race.handicap||/handicap/i.test(race.race_name||race.name||'')),pt=placeTerms(race.field_size||(race.runners||[]).length,hcp);
-  return{vk,ri,horse:name,venue:race.course||D.venues[vk].course||vk,time:race.time,price_raw:run.price?parseFloat(run.price).toFixed(2):'',
+  return{vk,ri,horse:name,venue:race.course||D.venues[vk].course||vk,time:race.time,price_raw:'',
     hcp,em:isIreland(race.course||D.venues[vk].course||vk),va:isFrance(race.course||D.venues[vk].course||vk),places:pt.places,frac:pt.frac};}
 function renderSub(){
   const el=document.getElementById('lgSub');if(!el)return;
@@ -5641,7 +5653,7 @@ window.lgPick=i=>{const r=window._lgAc[i];window._lgAc=[];document.getElementByI
     else if(fixedMulti()&&M.legs.length>=d.n)toast(`${M.multi} takes ${d.n} horses — remove one first`);
     else M.legs.push(legFrom(r.vk,r.ri,r.name));
     renderLegs();window.lgUpd();h.focus();return;}
-  M.c=ctxFor(r.vk,r.ri,r.name);M.ewPl=M.ewFr=null;document.getElementById('lgHorse').value=r.name;if(M.c&&M.c.price)document.getElementById('lgPrice').value=M.c.price.toFixed(2);window.lgUpd();};
+  M.c=ctxFor(r.vk,r.ri,r.name);M.ewPl=M.ewFr=null;document.getElementById('lgHorse').value=r.name;window.lgUpd();};
 window.lgType=t=>{
   const was=multiMode(),to=t==='ACCA'||t==='OTHER';
   if(to&&!was&&M.c){M.legs=[legFrom(M.c.vk,M.c.ri,M.c.r.name)];M.c=null;document.getElementById('lgHorse').value='';document.getElementById('lgPrice').value='';}
@@ -5806,7 +5818,7 @@ function render(){
     h+=`<div class="lg-kpis">${kpi('Bank now',gbp(bankNow()),set.bank>0?'start £'+set.bank:'P&amp;L since start (£0)')}${kpi('Staking bank','£'+effBank().toFixed(0),set.bank>0?'start + P&amp;L':'notional 100u + P&amp;L')}${kpi('P&amp;L',`<span style="color:${plU()>=0?'#15803d':'#dc2626'}">${uf(plU())}</span>`,gbp(plGBP()))}${kpi('ROI',staked?`<span style="color:${plU()>=0?'#15803d':'#dc2626'}">${(plU()/staked*100).toFixed(1)}%</span>`:'—',staked.toFixed(1)+'u staked')}${kpi('Strike rate',st.length?(won/st.length*100).toFixed(0)+'%':'—',`${won}/${st.length} bets`)}${kpi('Open exposure',openU.toFixed(1)+'u','£'+open.reduce((a,b)=>a+ownU(b)*(+b.unit_gbp||10),0).toFixed(2)+' at risk')}${kpi('Max drawdown',`<span style="color:#dc2626">${uf(dd)}</span>`,brakeOn()?'🟠 brake ON':'brake off')}</div>`;
     const plan=planRows();
     const realGo=plan.filter(o=>o.s.kind==='go'&&o.u>0);
-    const planHtml=(realGo.length?'':'<div class="lg-adv lg-z" style="margin-bottom:8px">😌 <b>No bets advised today.</b> Nothing has enough value (or prices aren\'t in yet). That\'s a fine outcome; the budget carries over.</div>')+plan.map(o=>{const logged=LG.bets.some(b=>b.date===today()&&norm(b.horse)===norm(o.p.horse));
+    const planHtml=(realGo.length?'':plan.some(o=>o.s.kind==='ladder')?'<div class="lg-adv lg-z" style="margin-bottom:8px">💡 <b>Check the price first.</b> Each pick below shows the lowest price worth taking and the stake for it. Shorter than that → leave it.</div>':'<div class="lg-adv lg-z" style="margin-bottom:8px">😌 <b>No bets advised today.</b> That\'s a fine outcome; the budget carries over.</div>')+plan.map(o=>{const logged=LG.bets.some(b=>b.date===today()&&norm(b.horse)===norm(o.p.horse));
       if(o.s.kind==='go'&&!o.u)return '';                      // squeezed out by the budget → blank
       const val=o.s.kind==='ladder'?lgChip(o.s):`${o.u}u<div class="lg-sm" style="font-weight:600">£${(o.u*set.unit).toFixed(0)}${o.s.kind==='paper'?' · paper':''}</div>`;
       return `<div class="lg-plan"><div><b>${esc(o.p.horse)}</b> <span class="lg-sm">${esc(o.p.venue)} ${esc(o.p.time)}</span><br>
@@ -5816,7 +5828,7 @@ function render(){
         <div>${logged?'<span class="lg-sm">✔ logged</span>':(o.u||o.s.kind==='ladder')?`<button class="vbtn" style="font-size:11px;padding:3px 10px;background:#15803d;color:#fff;border-color:#15803d" onclick="window.lgOpen('${o.p.venueKey.replace(/'/g,"\\'")}',${o.p.raceIdx},'${o.p.horse.replace(/'/g,"\\'")}',${o.u||0})">Log</button>`:''}</div></div>`;}).join('');
     const planned=realGo.reduce((a,o)=>a+o.u,0),budget=dailyBudgetU();
     h+=`<div class="lg-two"><div>`;
-    h+=card('💡 Today\'s staking plan <span class="lg-sm" style="text-transform:none;letter-spacing:0;font-weight:400">— Prixm + ☘ Emerald picks, strongest first</span>',planHtml+`<div style="margin-top:10px;font-size:12px"><b>Planned ${planned.toFixed(1)}u${planned>budget?' (strongest bet over-rides the budget)':''} · today's budget ${budget}u (${set.pct}% of £${effBank().toFixed(0)} staking bank${set.bank>0?'':' — notional 100u, no start bank set'})</b></div><div class="lg-cap"><i style="width:${Math.min(100,planned/Math.max(0.5,budget)*100)}%"></i></div><div class="lg-sm">No bet advised → left out. Prices not in yet → the price you'd need for each stake.</div>`);
+    h+=card('💡 Today\'s staking plan <span class="lg-sm" style="text-transform:none;letter-spacing:0;font-weight:400">— Prixm + ☘ Emerald picks, strongest first</span>',planHtml+`<div style="margin-top:10px;font-size:12px"><b>Planned ${planned.toFixed(1)}u${planned>budget?' (strongest bet over-rides the budget)':''} · today's budget ${budget}u (${set.pct}% of £${effBank().toFixed(0)} staking bank${set.bank>0?'':' — notional 100u, no start bank set'})</b></div><div class="lg-cap"><i style="width:${Math.min(100,planned/Math.max(0.5,budget)*100)}%"></i></div><div class="lg-sm">No bet advised → left out. Each pick shows the lowest price worth taking for each stake.</div>`);
     const openRows=open.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(b=>{const lg=legsOf(b),md=multiDef(b.bet_type,lg.length),manual=['LENGTH','OTHER'].includes(b.bet_type)||!!md;const idq=typeof b.id==='number'?b.id:`'${b.id}'`;
       const ret=potReturnU(b)*(+b.unit_gbp||10),fb=b.free_bet?' <b class="fit-badge" style="background:#fef3c7;color:#92400e">🎁 free</b>':'';
       return [lg.length?`${esc(b.date.slice(5))} <b>${b.bet_type==='ACCA'?lg.length+'-fold':esc(b.bet_type)}</b>${lg.map(l=>`<div class="lg-sm"><b style="color:var(--text)">${esc(l.horse)}</b> ${esc(l.venue)} ${esc(l.time)}${l.price?' @ '+(+l.price).toFixed(2):''}</div>`).join('')}`:`${esc(b.date.slice(5))} <b>${esc(b.horse)}</b><div class="lg-sm">${esc(b.venue)} ${esc(b.time)}</div>`,esc(b.bet_type)+fb,`${b.stake_u}u<div class="lg-sm">£${(b.stake_u*b.unit_gbp).toFixed(2)}</div>`,md?'<span class="lg-sm">legs</span>':(+b.price).toFixed(2),
@@ -6816,7 +6828,7 @@ async function renderPerformance(){
 
     const raceResults=[];
     races.forEach(race=>{
-      const results=(race.results||[]).filter(r=>!r.non_runner&&!r.pull_out&&r.finish_pos);
+      const results=(race.results||[]).filter(r=>!r.non_runner&&!r.pull_out&&r.finish_pos&&r.predicted_score!=null);
       if(results.length<2) return;
       const fs=race.field_size||results.length;
       const pl=getPlaceLimit(fs);
@@ -7794,7 +7806,7 @@ function showGuide(){
       <h3><span class="gi">💷</span> Ledger — money tracker &amp; staking advisor</h3>
       <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
         <li>Log a bet from <b>any tab</b>: the <b>＋ Log bet</b> button, the <b>B</b> key, or <b>BET</b> on a runner (pre-filled). Stake in <b>£ or units</b> — £5 with 1u = £10 is saved as 0.5u. Price as 7/4 or 2.75. EW terms come from the field size.</li>
-        <li><b>💡 Stake per pick</b> (Prixm / ☘ Emerald NAP · WIN · STRONG · PLACE): win chance = how that kind of pick has actually done in your logged results (confidence × gap × handicap), adjusted for ⭐ Golden, Verification and 🧭 track fit. Stake = <b>¼ Kelly</b> on the staking bank: bigger edge → bigger stake, outsiders stay small. Shown as a 💡 chip on race cards and runner rows; with no price yet it shows the price needed for each stake.</li>
+        <li><b>💡 Stake per pick</b> (Prixm / ☘ Emerald NAP · WIN · STRONG · PLACE): win chance = how that kind of pick has actually done in your logged results (confidence × gap × handicap), adjusted for ⭐ Golden, Verification and 🧭 track fit. Stake = <b>¼ Kelly</b> on the staking bank: bigger edge → bigger stake, outsiders stay small. Shown as a 💡 chip on race cards and runner rows; it shows the lowest price worth taking for each stake; type the price you can get in the log window for a yes / no.</li>
         <li><b>No bet advised → left blank</b> (tight race, no value, Verification 🚫). Days with no bets are normal.</li>
         <li><b>Staking bank</b> = your starting bank (0 = a notional 100u) + settled P&amp;L. <b>Daily budget</b> = % of it; picks are funded strongest first and the day's strongest bet is always funded in full. Max 3u (5u only for ⭐ Golden + ✅ CONFIRMED); 3 losing days → ⅙ Kelly. ☘ Emerald / Silver / Bronze stakes are paper.</li>
         <li>Open WIN / EW / PLACE / TOP N bets <b>settle automatically</b> when Fetch Results runs; <b>ACCA</b> opens the multiples — ACCA (any number of legs), Double, Treble, Trixie, Patent, Yankee, Lucky 15/31/63, Canadian, Heinz, Super Heinz, Goliath (each-way optional) or CUSTOM; stake is per bet, they settle automatically too. The modal shows the <b>potential return</b> live (and Open bets shows it per bet). In the horse search use <b>↑ ↓</b> and <b>Enter</b>. <b>ACCA</b>: pick ACCA, then add 2+ horses (one per race) with a price each — the acca price is the legs multiplied, and it settles automatically once every leg has a result (non-runner leg = void). LENGTH / CUSTOM are settled by hand in the Ledger.</li>
@@ -7839,9 +7851,31 @@ function showGuide(){
       <h3><span class="gi">🔭</span> Model — eye-catchers &amp; soft blend</h3>
       <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
         <li>A model trained on every logged runner (pre-race data only, no market prices) gives each runner a <b>data chance</b>: form, class change, days since run, trainer form, course/distance/going wins, rating change, draw, track fit, RPR/Topspeed, pace.</li>
-        <li><b>Eye-catcher</b> = not the engine's top pick, data chance 15%+ and at least 2× what its engine rank normally wins. Purple <b>🔭 chip</b> on the race card and <b>🔭</b> next to the horse → click to open the <b>🔭 Model</b> tab: data vs rank chance, fair odds, reasons with their measured multiple, and a value line only when the price beats fair odds. Many days have none.</li>
+        <li><b>Eye-catcher</b> = not the engine's top pick, data chance 15%+ and at least 2× what its engine rank normally wins. Purple <b>🔭 chip</b> on the race card and <b>🔭</b> next to the horse → click to open the <b>🔭 Model</b> tab: data vs rank chance, fair odds, the lowest price worth taking, and reasons with their measured multiple. Many days have none.</li>
         <li>Dashed chip = the model's top pick differs from the engine's. Both top picks are logged with results after every Fetch Results (<b>soft blend</b>) — the engine itself is never changed.</li>
         <li><b>Proven: hit rate. Not proven: profit</b> — the tab shows the walk-forward back-test and the live record since launch.</li>
+      </ul>
+    </div>
+
+    <div class="guide-section" style="border-left-color:#c8b89a">
+      <h3><span class="gi">📐</span> Edge Lab — do we beat the market?</h3>
+      <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
+        <li>Every group of picks (engines, segments, NAP–PLACE, Race Story signals) checked against real <b>Betfair</b> prices, not just SP. Rebuilt at the end of every Fetch Results.</li>
+        <li><b>Verdict</b>: ✓ beats the price (100+ picks, clear margin, both halves of the period) · ✕ no edge (300+ picks, nothing there) · … too early. One group passing by luck is normal.</li>
+        <li><b>Daily 2</b> = paper test from 23 Dec 2026: up to 2 bets a day, none when nothing qualifies. Go down the list and take the first 2 whose Betfair price is at or above the minimum. Judge it after 100 live bets.</li>
+        <li>Display only: never changes scores, picks, segments or Ledger stakes. Private: hidden on the public site.</li>
+      </ul>
+    </div>
+
+    <div class="guide-section" style="border-left-color:#6fc7c0">
+      <h3><span class="gi">🤝</span> 2nd Opinion: does a 10-year model agree?</h3>
+      <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
+        <li>A separate model gives every UK horse a win chance from racing since 2017: horse, yard, jockey, sire, going, course, run number, days off. It never looks at prices.</li>
+        <li><b>Daily shortlist</b>: up to 2 horses, only when a Prixm pick is also the model's number one. None is a normal day. Paper only; live record starts 26 Dec 2026.</li>
+        <li><b>Race view</b>: Prixm score next to model chance, with the reasons and records behind both choices.</li>
+        <li><b>Yard record</b>: any yard, year by year, by season, run number and days off, against its own normal.</li>
+        <li><b>Trends</b>: found after every Fetch Results for all yards, jockeys and sires. ▲ Steady (good most years) · ↗ Rising · ↘ Fading · ▼ Poor. Each kind is checked on the following year; kinds that don't come true switch off.</li>
+        <li>Display only: never changes scores, picks, segments or Ledger stakes. Private: hidden on the public site.</li>
       </ul>
     </div>
 
@@ -7858,7 +7892,7 @@ function showGuide(){
         <li>The stake is set <b>race by race</b> from the horse's context, not a fixed formula. Each UK runner's story is read at racecard fetch from results logged <b>before</b> the race: going record, class drop, OR change, last run, new jockey/trainer, track fit, C&amp;D, days off, weather.</li>
         <li><b>Only proven signals count.</b> After every Fetch Results each signal is re-tested on every past Prixm pick: 40+ cases, +5 pts above what that kind of pick usually wins, same direction in both halves of the data. Others show grey (“no effect”, “unproven”, “collecting”). Example tested on 1,266 picks: “poor form but the race suits” did <i>not</i> hold up.</li>
         <li><b>Conviction → stake</b>: engine pick 1 pt + proven points → Pass · 0.5u · 1u · 2u · 3u · 4u · 5u (5u needs Verification ✅).</li>
-        <li><b>Price</b>: 🎯 Picks → open a pick → <b>🧩 Race story stake</b> shows the price ladder (“bet X if the price is Y”) and a <b>Price I can get</b> box. Too short → Pass · thin value → one level down · <span style="color:#b45309">⚠ +25% to 2× fair → max 1u</span> · <span style="color:#dc2626">🚩 over 2× fair → max 0.5u</span>. Picks priced like that won ~28% / ~15%, not ~38%: a big price means the market disagrees, so it never raises the stake.</li>
+        <li><b>Price</b>: 🎯 Picks → open a pick → <b>🧩 Race story stake</b> shows the price ladder (“bet X if the price is Y”) and a <b>Price I can get</b> box. Too short → Pass · thin value → one level down · <span style="color:#b45309">⚠ +25% to 2× fair → max 1u</span> · <span style="color:#dc2626">🚩 over 2× fair → max 0.5u</span>. Picks priced like that won ~32% / ~22%, not ~42%: a big price means the market disagrees, so it never raises the stake.</li>
         <li><b>Data checks</b> on every pick: form string direction (cards changed on 26 Aug 2026), the horse's true last run, same-name horses. Anything that can't be trusted is left blank.</li>
         <li><b>💷 Ledger → 🧩 Story tracker</b>: paper log of every Prixm pick from 30 Nov 2026 (+ a 30-day preview) vs the old ¼ Kelly and flat 1u, by stake level, by price warning, every signal's progress, and the 🌧 weather tracker (forecasts saved daily + the going at race time from Racing Post). Switch style in ⚙ Settings; ☘ Emerald / Vanta keep ¼ Kelly.</li>
       </ul>
@@ -7944,7 +7978,7 @@ function showGuide(){
         </div>
       </div>
       <p>Each card has a thin coloured stripe down its left edge: <b style="color:#3b82f6">blue</b> UK non-handicap · <b style="color:#f59e0b">amber</b> UK handicap · <b style="color:#10b981">green</b> Ireland · <b style="color:#f87171">red</b> Ireland handicap.</p>
-      <p>Inside a race: a <b>🎯 Top pick card</b> at the top (silk, jockey · trainer, score, gap to 2nd, win chance, price, and "why it's on top" lines from the horse's own data — strongest/weakest areas, biggest edge over the 2nd, CDP, track fit, RPR vs OR; a line with no data is left out). Then the <b>runner table</b> sorted by score with each horse's <b>jockey silk</b>, <b>14-square variable grid</b> per horse (green/amber/red ticks), <b>confidence badges</b>, click any row to expand full factor breakdown + finish probabilities. Display only — nothing here changes scores or picks.</p>
+      <p>Inside a race: a <b>🎯 Top pick card</b> at the top (silk, jockey · trainer, score, gap to 2nd, win chance, and "why it's on top" lines from the horse's own data — strongest/weakest areas, biggest edge over the 2nd, CDP, track fit, RPR vs OR; a line with no data is left out). Then the <b>runner table</b> sorted by score with each horse's <b>jockey silk</b>, <b>14-square variable grid</b> per horse (green/amber/red ticks), <b>confidence badges</b>, click any row to expand full factor breakdown + finish probabilities. Display only — nothing here changes scores or picks.</p>
     </div>
 
     <!-- SCORING ENGINE -->
@@ -10254,7 +10288,7 @@ function hfBase(){
     const b={r,vk,ri,c:r.course||v.course,t:r.time||'',rg:raceRegion(r.course||v.course),h:!!r.handicap||/handicap/i.test(r.race_name||''),fs:r.field_size||rs.length,
       ty:(r.race_type||'').trim(),cl:r.race_class!=null?String(r.race_class):null,gap:rs.length>1?Math.round((rs[0].score-rs[1].score)*10)/10:0,
       sg:{golden:flag(getGoldenFlags),silver:flag(getSilverFlags),bronze:flag(getBronzeFlags),prime:flag(getPrimeFlags)}};
-    b.H=rs.map((x,i)=>({x,k:i+1,b,f:F.get(x),form:hfForm(x.form),p:parseFloat(x.price)||null,fit:x.track_fit&&x.track_fit.verdict,wt:x.wt_change||null}));
+    b.H=rs.map((x,i)=>({x,k:i+1,b,f:F.get(x),form:hfForm(x.form),fit:x.track_fit&&x.track_fit.verdict,wt:x.wt_change||null}));
     out.push(b);
   }));
   return out.sort((a,b)=>a.t.localeCompare(b.t));
@@ -10289,7 +10323,6 @@ function hfGrp(pill,kind,id,label,opts,note){HF_G.push({pill,kind,id,label,note,
   hfGrp('conn','H','ch','Change since last run',[['j','New jockey',h=>!!h.f.jc,h=>'new jockey, was '+h.f.jc],['t','New trainer',h=>!!h.f.tc,h=>'new trainer, was '+h.f.tc]]);
   hfGrp('conn','H','cb','Hot combination',[['y','🔥 80%+ placed together',h=>!!h.f.cb,h=>h.f.cb,'Hot combination']],'7 or more runs together');
   hfGrp('conn','R','nc','Races without one',[['y','No hot combination in the race',b=>!b.H.some(h=>h.f.cb),null,'No hot combination']]);
-  hfGrp('today','H','pr','Price on the card',[['a','Under 2',0,2],['b','2 to 4',2,4],['c','4 to 8',4,8],['d','8 to 16',8,16],['e','16+',16,1e9]].map(o=>[o[0],o[1],h=>h.p!==null&&h.p>=o[2]&&h.p<o[3],h=>'price '+h.p,'Price '+o[1].toLowerCase()]));
   hfGrp('today','H','cx','Class',[['d','Dropping in class',h=>!!h.f.cdr,h=>`class ${h.f.cdr[0]} down to ${h.f.cdr[1]}`]]);
   hfGrp('today','H','rt','Rating',[['u','RPR 10+ above official',h=>h.f.rd>=10,h=>`RPR ${h.f.rd} above official`]]);
   hfGrp('today','H','wt','Weight',[['up','▲ Official rating up',h=>!!h.wt&&h.wt.kind==='up',h=>'official rating +'+h.wt.dor],['pen','⚑ Winner’s penalty',h=>!!h.wt&&h.wt.kind==='pen',h=>`penalty +${h.wt.dl}lb`]]);
@@ -10351,7 +10384,7 @@ const hfChips=a=>`<div class="hf-chips">${a.join('')}</div>`;
 let _hfFsNote=null;
 function hfFieldNote(){ // how often the top pick placed, by field size (UK results, as in the old Field Size pill)
   const R=(window._resultsHistory&&window._resultsHistory.races)||[];if(_hfFsNote&&_hfFsNote.n===R.length)return _hfFsNote.t;
-  const bk=[[0,0],[0,0],[0,0],[0,0]];R.forEach(r=>{const fs=r.field_size||r.results.length,x=r.results.reduce((b,c)=>(!b||(c.predicted_score||0)>(b.predicted_score||0))?c:b,null);
+  const bk=[[0,0],[0,0],[0,0],[0,0]];R.forEach(r=>{const fs=r.field_size||r.results.length,x=r.results.reduce((b,c)=>(!b||(c.predicted_score||0)>(b.predicted_score||0))?c:b,null);if(!x||x.predicted_score==null)return;
     if(!x||!x.finish_pos||x.non_runner||x.pull_out)return;const i=fs<=5?0:fs<=8?1:fs<=12?2:3;bk[i][0]++;if(x.finish_pos<=getPlaceLimit(fs))bk[i][1]++;});
   const t=bk.map((a,i)=>a[0]>=3?`${['2 to 5','6 to 8','9 to 12','13+'][i]}: ${hfPct(a)}%`:'').filter(Boolean).join(' · ');_hfFsNote={n:R.length,t:t?'Top pick placed, UK so far: '+t:''};return _hfFsNote.t;}
 function hfPanel(B,p){
@@ -10409,18 +10442,18 @@ const hfSilk=x=>x.silk_url?`<img src="${hfEsc(x.silk_url)}" alt="" loading="lazy
 const hfWhy=o=>o.hit.map(c=>hfEsc(c.why(o.h))).join(' · ');
 function hfCardStrip(o){ // matching horses on a race card
   if(!o||!o.m.length)return'';const id=o.b.vk+'|'+o.b.ri,all=hf.wide.has(id),show=all?o.m:o.m.slice(0,3);
-  return `<div class="hf hf-ms">${show.map(x=>`<div class="hf-m">${hfSilk(x.h.x)}<div class="hf-mn">${x.h.k===1?'★ ':''}${hfEsc(x.h.x.name)} <small>${x.h.k===1?'top pick':'ranked '+x.h.k}</small></div><div>${x.h.p??''}</div>${x.hit.length?`<div class="hf-why">${hfWhy(x)}</div>`:''}</div>`).join('')}${o.m.length>3?`<button type="button" class="hf-more" onclick="event.stopPropagation();hfMore('${hfEsc(id).replace(/&#39;/g,"\\'")}')">${all?'Show fewer':`${o.m.length-3} more matching`}</button>`:''}</div>`;
+  return `<div class="hf hf-ms">${show.map(x=>`<div class="hf-m">${hfSilk(x.h.x)}<div class="hf-mn">${x.h.k===1?'★ ':''}${hfEsc(x.h.x.name)} <small>${x.h.k===1?'top pick':'ranked '+x.h.k}</small></div><div></div>${x.hit.length?`<div class="hf-why">${hfWhy(x)}</div>`:''}</div>`).join('')}${o.m.length>3?`<button type="button" class="hf-more" onclick="event.stopPropagation();hfMore('${hfEsc(id).replace(/&#39;/g,"\\'")}')">${all?'Show fewer':`${o.m.length-3} more matching`}</button>`:''}</div>`;
 }
 function hfMore(id){hf.wide.has(id)?hf.wide.delete(id):hf.wide.add(id);renderRaceCards();}
 const HF_COL=(()=>{const rate=(a,i)=>a[0]?a[i]/a[0]+a[0]/1e4:-1,big=a=>a[0]>=20?a[1]/a[0]:-1;
-  return[['t','Time',h=>h.b.t],['n','Horse',h=>h.x.name],['f','Form',null],['w','Win',h=>rate(h.f.a,1)],['p','Place',h=>rate(h.f.a,2)],['c','Course',h=>h.f.c[1]*100+h.f.c[2]],['j','Jockey',h=>big(h.f.js)],['tr','Trainer',h=>big(h.f.ts)],['d','Days off',h=>h.f.lr??1e9],['o','Price',h=>h.p??1e9],['s','Score',h=>h.x.score]];})();
+  return[['t','Time',h=>h.b.t],['n','Horse',h=>h.x.name],['f','Form',null],['w','Win',h=>rate(h.f.a,1)],['p','Place',h=>rate(h.f.a,2)],['c','Course',h=>h.f.c[1]*100+h.f.c[2]],['j','Jockey',h=>big(h.f.js)],['tr','Trainer',h=>big(h.f.ts)],['d','Days off',h=>h.f.lr??1e9],['s','Score',h=>h.x.score]];})();
 function hfListHTML(R,B){
   const s=R.horse?R:{races:R.races.map(o=>({b:o.b,m:o.b.H.map(h=>({h,hit:[]}))}))}; // nothing about horses picked yet → everyone in the shown races
   const L=s.races.flatMap(o=>o.m),N=L.length,c=HF_COL.find(c=>c[0]===hf.sort[0]);
   L.sort((a,b)=>{const x=c[2](a.h),y=c[2](b.h);return(x<y?-1:x>y?1:0)*hf.sort[1]||a.h.b.t.localeCompare(b.h.b.t);});
   const f=(a,i)=>a[0]?`${a[i]}/${a[0]}<small>${Math.round(a[i]/a[0]*100)}%</small>`:'',cs=a=>a[0]>=20?`<small>wins ${hfPct(a)}% of ${a[0]}</small>`:'';
   return `<div class="hf"><div class="hf-tw"><table><thead><tr>${HF_COL.map(c=>{const on=hf.sort[0]===c[0];return `<th class="${on?'s':''}"${on?` aria-sort="${hf.sort[1]>0?'ascending':'descending'}"`:''}>${c[2]?`<button type="button" data-hf="sort" data-k="${c[0]}">${c[1]}${on?(hf.sort[1]>0?' ↑':' ↓'):''}</button>`:c[1]}</th>`;}).join('')}</tr></thead><tbody>${L.slice(0,200).map(o=>{const h=o.h,x=h.x,b=h.b;
-    return `<tr onclick="openRace('${b.vk.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}',${b.ri})"><td class="hp"><b>${b.t}</b><small>${hfEsc(hfName(b.c))}</small></td><td><span class="hf-td">${hfSilk(x)}<span><b>${h.k===1?'★ ':''}${hfEsc(x.name)}</b><small><span class="hf-pt">${b.t} ${hfEsc(hfName(b.c))} · </span>${h.k===1?'top pick':'ranked '+h.k} of ${b.H.length}</small>${o.hit.length?`<small class="hf-why">${hfWhy(o)}</small>`:''}</span></span></td><td><span class="hf-fs">${h.form.slice(0,6).split('').map(c=>`<i class="${c==='1'?'w':c==='2'||c==='3'?'p':''}">${c}</i>`).join('')}</span></td><td class="hp">${f(h.f.a,1)}</td><td class="hp">${f(h.f.a,2)}</td><td class="hp">${h.f.c[0]?`${h.f.c[1]}/${h.f.c[0]}`:''}</td><td class="hp">${hfEsc(x.jockey)}${cs(h.f.js)}</td><td class="hp">${hfEsc(x.trainer)}${cs(h.f.ts)}</td><td class="hp">${h.f.lr??''}</td><td class="hp">${h.p??''}</td><td class="hp"><b>${x.score}</b></td></tr>`;}).join('')}</tbody></table></div>${N>200?`<p class="hf-hint">Showing the first 200 of ${N}. Add a filter to narrow it.</p>`:''}</div>`;
+    return `<tr onclick="openRace('${b.vk.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}',${b.ri})"><td class="hp"><b>${b.t}</b><small>${hfEsc(hfName(b.c))}</small></td><td><span class="hf-td">${hfSilk(x)}<span><b>${h.k===1?'★ ':''}${hfEsc(x.name)}</b><small><span class="hf-pt">${b.t} ${hfEsc(hfName(b.c))} · </span>${h.k===1?'top pick':'ranked '+h.k} of ${b.H.length}</small>${o.hit.length?`<small class="hf-why">${hfWhy(o)}</small>`:''}</span></span></td><td><span class="hf-fs">${h.form.slice(0,6).split('').map(c=>`<i class="${c==='1'?'w':c==='2'||c==='3'?'p':''}">${c}</i>`).join('')}</span></td><td class="hp">${f(h.f.a,1)}</td><td class="hp">${f(h.f.a,2)}</td><td class="hp">${h.f.c[0]?`${h.f.c[1]}/${h.f.c[0]}`:''}</td><td class="hp">${hfEsc(x.jockey)}${cs(h.f.js)}</td><td class="hp">${hfEsc(x.trainer)}${cs(h.f.ts)}</td><td class="hp">${h.f.lr??''}</td><td class="hp"><b>${x.score}</b></td></tr>`;}).join('')}</tbody></table></div>${N>200?`<p class="hf-hint">Showing the first 200 of ${N}. Add a filter to narrow it.</p>`:''}</div>`;
 }
 function hfEmptyHTML(R,B){
   const rg=[...new Set(hf.on.filter(k=>HF_O[k].kind==='R').map(k=>HF_O[k].g))];
@@ -10482,6 +10515,11 @@ function splitEngineHistory(){
   // _allHistory = all three (horse/venue-level lookups only — STAT+, form history, Track Explorer, …).
   const h=window._resultsHistory;if(!h||!Array.isArray(h.races))return;
   const all=(window._allHistory&&window._allHistory.races&&h.races.length<window._allHistory.races.length)?window._allHistory.races:h.races;
+  // Saved results list the finishers in order, so with a tied top score "first in the list" was always the winner
+  // (UK top pick showed 28.9% wins, really 25.4%). Order every race by score, then name: ties no longer know the result.
+  // Races logged without a racecard have 0 for every runner: no score, so no top pick (null, not 0).
+  all.forEach(r=>{if(!Array.isArray(r.results))return;if(!r.results.some(x=>x.predicted_score))r.results.forEach(x=>{x.predicted_score=null;});
+    r.results.sort((a,b)=>((b.predicted_score??-1)-(a.predicted_score??-1))||(String(a.name||'')<String(b.name||'')?-1:1));});
   const emer=all.filter(isEmeraldRace), va=all.filter(r=>!isEmeraldRace(r)&&isVantaRace(r)), uk=all.filter(r=>!isEmeraldRace(r)&&!isVantaRace(r));
   window._allHistory={version:1,races:all};
   // weight_profiles = each profile's latest APPLIED weights, so the next review starts from them (was {} → Vanta 1.1
@@ -11015,7 +11053,6 @@ function renderTopPickCard(runners,race){
         <div><b>${t.score}</b><small>Score /${MAX_SCORE}</small><div class="tpc-bar"><i style="width:${Math.min(100,t.score/MAX_SCORE*100)}%"></i></div></div>
         ${gap!=null?`<div><b>${gap}</b><small>Gap to 2nd</small></div>`:''}
         ${win!=null?`<div><b>${win}%</b><small>Win chance</small></div>`:''}
-        ${t.price?`<div><b>${t.price}</b><small>Price</small></div>`:''}
       </div>${why.length?'<span class="ph-tpc-more">WHY IT\'S ON TOP ▾</span>':''}</div>
     ${why.length?`<div><div class="tpc-lab"><span>Why it's on top</span></div><div class="tpc-why">${why.map(([c,i,txt])=>`<div><span class="tpc-i ${c}">${i}</span><span>${txt}</span></div>`).join('')}</div></div>`:''}
   </div>`;
@@ -11615,7 +11652,7 @@ function renderMainTab(runners,race,vk,ri){
     const hrsBadge=bhrs?`<span class="ban-hrs-badge">🚫 HORSE</span>`:'';
     let rows=`<tr class="${rowCl} expandable" style="${attrRowStyle}" onclick="toggleExp('${r.name.replace(/'/g,"\\'")}')">
       <td style="font-weight:700;color:var(--muted)">${r.number||'—'}</td>
-      <td>${r.silk_url?`<img class="rsilk" src="${r.silk_url}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<div style="font-weight:700;font-size:14px"><button class="wl-track-btn ${isWatched(r.name)?'tracked':''}" onclick="event.stopPropagation();toggleWatch('${r.name.replace(/'/g,"\\'")}','${(race.course||'').replace(/'/g,"\\'")}','${(race.name||'').replace(/'/g,"\\'")}')" title="${isWatched(r.name)?(getWatchNote(r.name)?'📝 '+wlEsc(getWatchNote(r.name))+' — click to remove':'Remove from watchlist'):'Add to watchlist (you can add a note why)'}">${isWatched(r.name)?'TRACKING':'TRACK'}</button><button class="bet-btn ${isBetted(r.name,race.time||'',race.course||'')?'betting':''}" onclick="event.stopPropagation();toggleBet('${r.name.replace(/'/g,"\\'")}','${(race.time||'').replace(/'/g,"\\'")}','${(race.course||'').replace(/'/g,"\\'")}',${r.score||0})">${isBetted(r.name,race.time||'',race.course||'')?'BETTING':'BET'}</button><button class="cmpsel-btn${st.compareSelect.has(r.name)?' on':''}" id="cmpsel_${r.name.replace(/[^a-zA-Z0-9]/g,'_')}" onclick="event.stopPropagation();hcmpToggle('${r.name.replace(/'/g,"\\'")}')" title="Add to compare">${st.compareSelect.has(r.name)?'✓':'+CMP'}</button>${r.name}${hrsBadge}${rankBadge(r.name)}${getRunnerComboBadges(r)}${getCourseSpecialistBadge(r,race)}${getWatchbackBadge(r,race)}${window.eyeBadgeForRunner?window.eyeBadgeForRunner(r,race,vk,ri):''}${r.price?`<span class="price-dec">${parseFloat(r.price).toFixed(2)}</span>`:''}</div><div style="font-size:11px;color:var(--muted)">${jkyHtml} · ${r.trainer||'?'} ${getConnectionChangeBadge(r)}</div></td>
+      <td>${r.silk_url?`<img class="rsilk" src="${r.silk_url}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<div style="font-weight:700;font-size:14px"><button class="wl-track-btn ${isWatched(r.name)?'tracked':''}" onclick="event.stopPropagation();toggleWatch('${r.name.replace(/'/g,"\\'")}','${(race.course||'').replace(/'/g,"\\'")}','${(race.name||'').replace(/'/g,"\\'")}')" title="${isWatched(r.name)?(getWatchNote(r.name)?'📝 '+wlEsc(getWatchNote(r.name))+' — click to remove':'Remove from watchlist'):'Add to watchlist (you can add a note why)'}">${isWatched(r.name)?'TRACKING':'TRACK'}</button><button class="bet-btn ${isBetted(r.name,race.time||'',race.course||'')?'betting':''}" onclick="event.stopPropagation();toggleBet('${r.name.replace(/'/g,"\\'")}','${(race.time||'').replace(/'/g,"\\'")}','${(race.course||'').replace(/'/g,"\\'")}',${r.score||0})">${isBetted(r.name,race.time||'',race.course||'')?'BETTING':'BET'}</button><button class="cmpsel-btn${st.compareSelect.has(r.name)?' on':''}" id="cmpsel_${r.name.replace(/[^a-zA-Z0-9]/g,'_')}" onclick="event.stopPropagation();hcmpToggle('${r.name.replace(/'/g,"\\'")}')" title="Add to compare">${st.compareSelect.has(r.name)?'✓':'+CMP'}</button>${r.name}${hrsBadge}${rankBadge(r.name)}${getRunnerComboBadges(r)}${getCourseSpecialistBadge(r,race)}${getWatchbackBadge(r,race)}${window.eyeBadgeForRunner?window.eyeBadgeForRunner(r,race,vk,ri):''}</div><div style="font-size:11px;color:var(--muted)">${jkyHtml} · ${r.trainer||'?'} ${getConnectionChangeBadge(r)}</div></td>
       <td>${formHtml(r.form)}${r.age||r.lbs?`<span class="ph-agewt"> · ${r.age?r.age+'yo':''}${r.age&&r.lbs?' · ':''}${r.lbs?wtStr(r.lbs):''}${wtChangeChip(r)}</span>`:''}</td>
       <td style="font-weight:600">${r.age||'?'}</td>
       <td style="white-space:nowrap">${wtStr(r.lbs)}${wtChangeChip(r)}</td>
@@ -11923,20 +11960,6 @@ function rpComputeVolatility(race, order){
   return {level:'STABLE',reason:''};
 }
 
-// Model win% (Bradley-Terry) vs market-implied win% (from price, overround-adjusted) — flags
-// when the crowd disagrees with the model by enough to be signal, not noise (|diff|>=8pp).
-function rpComputeMarketEdge(runner, allScores, allRunners){
-  if(!runner.price||runner.price<=1) return null;
-  const impliedRaw=allRunners.map(r=>r.price&&r.price>1?1/r.price:0);
-  const sumImplied=impliedRaw.reduce((a,b)=>a+b,0);
-  if(sumImplied<=0) return null;
-  const marketPct=(1/runner.price)/sumImplied*100;
-  const modelPct=calcCompetitiveProb(runner.score||0,allScores,1);
-  const diff=modelPct-marketPct;
-  if(diff>=8) return {type:'value',diff,modelPct,marketPct};
-  if(diff<=-8) return {type:'market',diff,modelPct,marketPct};
-  return {type:'neutral',diff,modelPct,marketPct};
-}
 
 function rpJsonProbForN(runner,N){
   if(!runner.probs) return null;
@@ -11977,7 +12000,6 @@ function renderPredictTab(runners, race, vk){
     const cdp=pred.cdpOf[row.runner.name];
     const mom=pred.momOf[row.runner.name];
     const wx=pred.wxOf[row.runner.name];
-    const mkt=rpComputeMarketEdge(row.runner,allScores,runners);
     const jsonN=rpJsonProbForN(row.runner,N);
     const posCol=row.pos===1?'#d97706':row.pos===2?'#9ca3af':row.pos===3?'#b45309':'#6b7280';
     const momCol=mom.label==='HOT'?'#dc2626':mom.label==='COLD'?'#2563eb':'#6b7280';
@@ -11990,12 +12012,10 @@ function renderPredictTab(runners, race, vk){
           <span style="background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-size:10px;color:${cdp>=3?'#15803d':cdp<=1?'#dc2626':'var(--muted)'}">CDP ${cdp}/4</span>
           <span style="background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-size:10px;color:${momCol}">${mom.icon||''} ${mom.label}</span>
           ${wx?`<span style="background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-size:10px;color:var(--muted)">🌦️ ${wx.flag}</span>`:''}
-          ${mkt&&mkt.type==='value'?`<span title="Model ${mkt.modelPct}% vs market-implied ${mkt.marketPct.toFixed(1)}%" style="background:rgba(21,128,61,.08);border:1px solid rgba(21,128,61,.3);border-radius:20px;padding:2px 9px;font-size:10px;color:#15803d">💰 VALUE +${mkt.diff.toFixed(0)}pp</span>`:''}
-          ${mkt&&mkt.type==='market'?`<span title="Model ${mkt.modelPct}% vs market-implied ${mkt.marketPct.toFixed(1)}%" style="background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-size:10px;color:var(--muted)">📉 Market keener ${mkt.diff.toFixed(0)}pp</span>`:''}
         </div>
         <div style="margin-top:5px;font-size:10px;color:var(--muted)">
           Win (Bradley-Terry): ${calcCompetitiveProb(row.runner.score||0,allScores,1)}% ·
-          Top ${N}: ${calcCompetitiveProb(row.runner.score||0,allScores,N)}%${jsonN!=null?` · Engine probs.json top ${N}: ${jsonN}%`:''}${mkt?` · Market-implied win: ${mkt.marketPct.toFixed(1)}%`:''}
+          Top ${N}: ${calcCompetitiveProb(row.runner.score||0,allScores,N)}%${jsonN!=null?` · Engine probs.json top ${N}: ${jsonN}%`:''}
         </div>
       </div>
     </div>`;
@@ -13611,7 +13631,7 @@ function renderTrends(){
     const date=race.date||'';
 
     // Find the top predicted pick (highest predicted_score)
-    const validRunners=race.results.filter(r=>r.finish_pos&&!r.non_runner&&!r.pull_out);
+    const validRunners=race.results.filter(r=>r.finish_pos&&!r.non_runner&&!r.pull_out&&r.predicted_score!=null);
     if(!validRunners.length) return;
     const topPick=validRunners.reduce((best,r)=>(r.predicted_score||0)>(best.predicted_score||0)?r:best,validRunners[0]);
     if(!topPick||!topPick.finish_pos) return;
@@ -14593,7 +14613,7 @@ window.toggleTheme=function(){
   // dark text sitting on a cream/sand surface (e.g. the Log bet button) must stay dark
   function onKeptBg(el){for(let e=el,i=0;e&&i<6;e=e.parentElement,i++){const b=parse(getComputedStyle(e).backgroundColor);if(b&&b.a>.5)return keep(b);}return false;}
   function fix(el){
-    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.hf')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
+    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.elab')||el.closest('.sop')||el.closest('.hf')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
     const cs=getComputedStyle(el);
     // background
     const bg=parse(cs.backgroundColor);
@@ -14661,7 +14681,7 @@ window.toggleTheme=function(){
   const html=document.documentElement;
   const nav=document.getElementById('phNav'), more=document.getElementById('phMore');
   if(!nav||!more) return;
-  const ICON={tabRaces:'🏇',tabPicks:'🎯',tabGolden:'⭐',tabLedger:'💷',tabPerf:'📊',tabM:'🐎',tabTracked:'👁',tabEye:'🔭'};
+  const ICON={tabRaces:'🏇',tabPicks:'🎯',tabGolden:'⭐',tabLedger:'💷',tabPerf:'📊',tabM:'🐎',tabTracked:'👁',tabEye:'🔭',tabLab:'📐',tabSecond:'🤝'};
   const label=b=>b.textContent.replace(/[^A-Za-z0-9&%' ]/g,'').replace(/\s+/g,' ').trim();
   const shown=b=>getComputedStyle(b).display!=='none';
   function build(){
@@ -14844,7 +14864,7 @@ window.phRunnerActs=function(r,race,vk,ri){
 /* ---------- More: tiles + search + glossary + install ---------- */
 const TILE={tabPerf:['📊','Prixm · ☘ Emerald · Vanta results, calendars'],tabTracks:['🗺','Track layouts, draw heat, today\'s fit'],tabEye:['🔭','Eye-catchers the data likes'],
   tabTopFinish:['🏆','Top pick story + 💎 value play'],tabTrends:['📈','Jockey / trainer form'],tabCombos:['🤝','Horse × jockey × trainer'],tabWatchback:['👁‍🗨','How the losers were beaten'],
-  tabTracked:['👁','Watchlist horses'],tabPicks:['🎯','Prixm picks of the day — full detail'],tabGolden:['⭐','Golden · Silver · Bronze record'],tabM:['🐎','Race replay with silks'],tabLedger:['💷','Money tracker'],tabRaces:['🏇','Today\'s races']};
+  tabTracked:['👁','Watchlist horses'],tabPicks:['🎯','Prixm picks of the day — full detail'],tabGolden:['⭐','Golden · Silver · Bronze record'],tabM:['🐎','Race replay with silks'],tabLedger:['💷','Money tracker'],tabSecond:['🤝','2nd opinion, best 2 a day, trends'],tabLab:['📐','Our picks against the Betfair price'],tabRaces:['🏇','Today\'s races']};
 window.phBuildMore=function(rest){
   const lbl=b=>b.textContent.replace(/[^A-Za-z0-9&%' ]/g,'').replace(/\s+/g,' ').trim();
   return `<div class="phm-search" onclick="phSearch()">🔍 Search horse, track, jockey…</div>
@@ -14886,7 +14906,7 @@ const html=document.documentElement;
 const isPh=()=>window.matchMedia&&matchMedia('(max-width:700px)').matches;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cname=c=>(c||'').replace(/\s*\((?:FR|IRE|GB|AW)\)/gi,'').toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
-const TITLES={emerald:'Performance',vanta:'Performance',races:'Today',performance:'Performance',combos:'Combos',trends:'Trends',golden:'Golden',tracks:'Tracks',topfinish:'Top Finish',watchback:'Watchback',tracked:'Tracked',picks:'Prixm Picks',eye:'Model',ledger:'Ledger',m:'MT Replay'};
+const TITLES={second:'2nd Opinion',emerald:'Performance',vanta:'Performance',races:'Today',performance:'Performance',combos:'Combos',trends:'Trends',golden:'Golden',tracks:'Tracks',topfinish:'Top Finish',watchback:'Watchback',tracked:'Tracked',picks:'Prixm Picks',eye:'Model',ledger:'Ledger',m:'MT Replay',lab:'Edge Lab'};
 function setTitle(tab){const t=document.getElementById('phTitleT'),s=document.getElementById('phTitleS');if(!t)return;
   t.textContent=TITLES[tab]||'Prixm';
   if(s)s.textContent=window.D&&D.date?new Date(D.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';
@@ -14897,7 +14917,7 @@ function measure(){const h=document.querySelector('.hdr'),q=document.getElementB
 window.addEventListener('resize',measure);
 // wrap global navigation so the app bar / race screen follow it
 const _sw=window.switchTab;window.switchTab=function(tab){const r=_sw.apply(this,arguments);html.classList.toggle('ph-race',tab==='races'&&!!st.openRace&&document.getElementById('detailView').style.display!=='none');setTitle(tab);return r;};
-const ID2TAB={tabRaces:'races',tabPerf:'performance',tabCombos:'combos',tabTrends:'trends',tabGolden:'golden',tabTracks:'tracks',tabTopFinish:'topfinish',tabWatchback:'watchback',tabTracked:'tracked',tabPicks:'picks',tabEye:'eye',tabLedger:'ledger',tabM:'m'};
+const ID2TAB={tabRaces:'races',tabPerf:'performance',tabCombos:'combos',tabTrends:'trends',tabGolden:'golden',tabTracks:'tracks',tabTopFinish:'topfinish',tabWatchback:'watchback',tabTracked:'tracked',tabPicks:'picks',tabEye:'eye',tabLab:'lab',tabSecond:'second',tabLedger:'ledger',tabM:'m'};
 const _or=window.openRace;window.openRace=async function(vk,ri,fromHistory){
   const was=st.openRace,dir=was&&was.vk===vk?(ri<was.ri?'l':'r'):'r';
   html.classList.add('ph-race');const r=await _or.apply(this,arguments);
@@ -14958,7 +14978,7 @@ window.phPcalDay=function(eng,date){
   if(eng==='emerald'||eng==='vanta'){
     const h=eng==='emerald'?window._emeraldHistory:window._vantaHistory;
     ((h&&h.races)||[]).filter(r=>r.date===date).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).forEach(r=>{
-      const rs=r.results||[];if(rs.length<2)return;const t=rs.reduce((a,b)=>((b.predicted_score??-1)>(a.predicted_score??-1)?b:a));
+      const rs=r.results||[];if(rs.length<2)return;const t=rs.reduce((a,b)=>((b.predicted_score??-1)>(a.predicted_score??-1)?b:a));if(t.predicted_score==null)return;
       const w=rs.find(x=>x.finish_pos===1)||{};const fs=r.field_size||rs.filter(x=>!x.non_runner).length;
       rows.push({t:r.time,c:r.venue,h:t.name,fp:t.non_runner?'NR':t.finish_pos,pl:pl(fs),sp:t.sp,w:w.name,wsp:w.sp});});
   }else{
@@ -15100,7 +15120,7 @@ function build(){
     const rs=[...(race.runners||[])].sort((a,b)=>(b.score||0)-(a.score||0));
     rs.forEach((x,i)=>{const h=by[(x.name||'').trim().toLowerCase()];if(!h||h.today)return;
       h.today={vk,ri,venue:race.course||v.course||vk,time:race.time,race:race.race_name||race.name||'',going:race.going||'',dist:race.distance||race.distance_round||'',field:rs.length,rank:i+1,score:x.score,
-        gap:Math.round(((i===0&&rs.length>1)?x.score-rs[1].score:x.score-rs[0].score)*10)/10,price:x.price?+x.price:null,jockey:x.jockey,trainer:x.trainer,silk:x.silk_url,age:x.age,lbs:x.lbs,rpr:x.rpr,ofr:x.ofr,
+        gap:Math.round(((i===0&&rs.length>1)?x.score-rs[1].score:x.score-rs[0].score)*10)/10,jockey:x.jockey,trainer:x.trainer,silk:x.silk_url,age:x.age,lbs:x.lbs,rpr:x.rpr,ofr:x.ofr,
         hcap:!!(race.handicap||/handicap/i.test(race.race_name||''))};});}));
   const H=Object.values(by);H.forEach(h=>h.runs.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)));
   CACHE={key,H};return H;
@@ -15167,7 +15187,7 @@ function drawDet(){
     ${t?`<div class="sec"><div class="sh">Running today <b>${t.rank===1?'★ PRIXM TOP PICK':'#'+t.rank+' of '+t.field+' on score'}</b></div>
       <div class="todayc"><div class="tt"><small>${esc(cap(t.venue))}</small>${esc(t.time)}</div>
         <div class="tr"><div>${esc(t.race)}</div><div class="rn">${[t.dist,t.going,t.field+' runners',t.hcap?'handicap':'',[t.jockey,t.trainer].filter(Boolean).join(' / '),t.age?t.age+'yo':'',t.lbs?Math.floor(t.lbs/14)+'st'+t.lbs%14+'lb':''].filter(Boolean).map(esc).join(' · ')}</div></div>
-        <div class="tstats"><div><div class="l">Score</div><div class="v">${t.score!=null?t.score:'—'}</div></div><div><div class="l">Rank</div><div class="v">${t.rank}/${t.field}</div></div><div><div class="l">${t.rank===1?'Gap':'Behind'}</div><div class="v">${t.rank===1&&t.gap>0?'+':''}${t.gap}</div></div><div><div class="l">Price</div><div class="v">${t.price?t.price.toFixed(2):'—'}</div></div><div><div class="l">RPR / OR</div><div class="v">${t.rpr||'—'}/${t.ofr||'—'}</div></div></div></div>
+        <div class="tstats"><div><div class="l">Score</div><div class="v">${t.score!=null?t.score:'—'}</div></div><div><div class="l">Rank</div><div class="v">${t.rank}/${t.field}</div></div><div><div class="l">${t.rank===1?'Gap':'Behind'}</div><div class="v">${t.rank===1&&t.gap>0?'+':''}${t.gap}</div></div><div><div class="l">RPR / OR</div><div class="v">${t.rpr||'—'}/${t.ofr||'—'}</div></div></div></div>
       <div class="acts" style="margin-top:10px"><button class="btn pri" data-a="race">Open race →</button>${typeof VIEW_ONLY!=='undefined'&&VIEW_ONLY?'':'<button class="btn" data-a="bet">＋ Log bet</button>'}</div></div>`
      :`<div class="sec"><div class="sh">Next run</div><div style="color:var(--t-muted)">Not declared on today's card.${R.find(r=>!r.nr)?` Last ran ${(d=>d===0?'today':d===1?'yesterday':d+' days ago')(days(R.find(r=>!r.nr).date,T))} at ${esc(cap(R.find(r=>!r.nr).venue))}.`:''}</div></div>`}
     <div class="sec"><div class="sh">Since you tracked it <b>${s.since.length} run${s.since.length!==1?'s':''}</b></div>
@@ -15309,16 +15329,16 @@ window.eyeOpen=function(vk,ri,name){
 };
 
 function eyeCard(R,x){
-  const e=x.eye,p=x.price?+x.price:null,val=p&&p>100/e.pm*1.05,id=idOf(R.vk,R.ri,x.name),rank=R.sorted.indexOf(x)+1||'?';
+  const e=x.eye,id=idOf(R.vk,R.ri,x.name),rank=R.sorted.indexOf(x)+1||'?';
   return `<div class="eye${HL===id?' hl':''}" id="${id}"><div class="eh"><div class="tm"><small>${esc(cap(R.course))}</small>${esc(R.race.time)}</div>
     <div>${x.silk_url?`<img class="silk" src="${esc(x.silk_url)}" alt="" onerror="this.style.visibility='hidden'">`:''}<span class="nm">${esc(x.name)}</span>
       <div class="mut">${[R.race.distance,R.race.going,R.sorted.length+' runners',R.race.handicap?'hcap':'',[x.jockey,x.trainer].filter(Boolean).join(' / ')].filter(Boolean).map(esc).join(' · ')}</div></div>
     <button class="lnk" onclick="switchTab('races');openRace('${String(R.vk).replace(/'/g,"\\'")}',${R.ri}).catch(()=>{})">Open race →</button></div>
    <div class="cmp"><span>Engine rank</span><div class="b"><i style="width:${Math.min(100,e.pr*2.5)}%;background:var(--muted)"></i></div><b>${Math.round(e.pr)}%</b>
      <span style="color:var(--e)">🔭 Data chance</span><div class="b"><i style="width:${Math.min(100,e.pm*2.5)}%;background:var(--e)"></i></div><b style="color:var(--e)">${Math.round(e.pm)}%</b></div>
-   <div class="facts"><div><span class="l">Engine</span><b>#${rank} of ${R.sorted.length} · score ${x.score}</b></div><div><span class="l">Data vs rank</span><b>${(e.pm/Math.max(e.pr,.1)).toFixed(1)}× its rank's chance</b></div><div><span class="l">Fair odds</span><b>${fair(e.pm)}</b></div><div><span class="l">Card price</span><b>${p?p.toFixed(2):'—'}</b></div></div>
+   <div class="facts"><div><span class="l">Engine</span><b>#${rank} of ${R.sorted.length} · score ${x.score}</b></div><div><span class="l">Data vs rank</span><b>${(e.pm/Math.max(e.pr,.1)).toFixed(1)}× its rank's chance</b></div><div><span class="l">Fair odds</span><b>${fair(e.pm)}</b></div></div>
    <div class="rs">${(e.pos||[]).map(r=>`<span class="tg g" title="Runners with this won ${r[1]}× what their engine rank normally wins (${r[2]} logged)">✓ ${esc(r[0])}<small>×${(+r[1]).toFixed(2)}</small></span>`).join('')}${(e.neg||[]).map(r=>`<span class="tg x" title="${r[1]}× expectation (${r[2]} logged)">✗ ${esc(r[0])}<small>×${(+r[1]).toFixed(2)}</small></span>`).join('')}</div>
-   <div class="val${val?' yes':''}">${p?(val?`✓ Value: price ${p.toFixed(2)} is above fair ${fair(e.pm)} — check the live price before betting.`:`No value at ${p.toFixed(2)} — fair is ${fair(e.pm)}. Only worth it at ${(100/e.pm*1.05).toFixed(2)}+.`):`No price yet — fair odds ${fair(e.pm)}.`}</div></div>`;
+   <div class="val">Fair odds ${fair(e.pm)} — only worth it at ${(100/e.pm*1.05).toFixed(2)}+.</div></div>`;
 }
 
 function track(){
@@ -15565,7 +15585,7 @@ function enrich(p,race,date){
     if(!p.verifResult&&(p.category==='NAP'||p.category==='WIN')&&runner&&!race._hist){try{p.verifResult=runVerificationPass(p,race,runner);}catch(e){}}
     const scores=race.runners.map(r=>r.score||0),fs=p.fieldSize||race.runners.length,pt=getPlaceLimit(fs);
     p.pwin=calcCompetitiveProb(p.score,scores,1);p.placeTerms=pt;p.pplace=pt>1?calcCompetitiveProb(p.score,scores,pt):p.pwin;
-    p.rivals=[...race.runners].sort((a,b)=>b.score-a.score).slice(0,5).map(r=>({name:r.name,score:r.score,silk:r.silk_url,jockey:r.jockey,price:r.price,pwin:calcCompetitiveProb(r.score,scores,1)}));
+    p.rivals=[...race.runners].sort((a,b)=>b.score-a.score).slice(0,5).map(r=>({name:r.name,score:r.score,silk:r.silk_url,jockey:r.jockey,pwin:calcCompetitiveProb(r.score,scores,1)}));
   }
   p.edgeParts=edgeParts(p,race);
   p.res=getPickResult(p,window._resultsHistory,date)||null;
@@ -15657,7 +15677,7 @@ function detHTML(p){
   const cdp=(p.cdp&&p.cdp.cards||[]).map(c=>{const col=c.status==='proven'?'var(--p-win)':c.status==='untested'?'var(--p-gold)':'var(--p-lose)';
     return`<div class="cd" style="border-top:2px solid ${col}"><div class="i">${c.icon}</div><div class="t">${esc(c.label)}</div><div class="s" style="color:${col}">${esc(c.statusLabel)}</div><div class="x">${c.pct}% of max</div></div>`;}).join('');
   const top=p.rivals&&p.rivals[0];
-  const riv=(p.rivals||[]).map((r,i)=>`<tr class="${r.name===p.horse?'me':''}"><td>${i+1}</td><td>${r.silk?`<img src="${esc(r.silk)}" alt="" onerror="this.style.visibility='hidden'">`:''}${esc(r.name)}</td><td>${esc(r.jockey||'')}</td><td class="r">${r.score}</td><td class="r">${i===0?'—':'−'+(top.score-r.score).toFixed(1)}</td><td class="r">${r.pwin}%</td><td class="r">${r.price?esc(r.price):'—'}</td></tr>`).join('');
+  const riv=(p.rivals||[]).map((r,i)=>`<tr class="${r.name===p.horse?'me':''}"><td>${i+1}</td><td>${r.silk?`<img src="${esc(r.silk)}" alt="" onerror="this.style.visibility='hidden'">`:''}${esc(r.name)}</td><td>${esc(r.jockey||'')}</td><td class="r">${r.score}</td><td class="r">${i===0?'—':'−'+(top.score-r.score).toFixed(1)}</td><td class="r">${r.pwin}%</td></tr>`).join('');
   const cx=[];
   if(live){if(getGoldenFlags(race))cx.push(['⭐ GOLDEN','non-hcap · gap ≥18 · score ≥74']);else if(getSilverFlags(race))cx.push(['🥈 SILVER','non-hcap · gap 10–12 · turf']);else if(getBronzeFlags(race))cx.push(['🥉 BRONZE','non-hcap · gap 8–10 · good/GF']);
     if(getPrimeFlags(race))cx.push(['🎯 Prime','non-hcap · ≤5 runners · gap ≥12 (≈58% win)']);}
@@ -15692,7 +15712,7 @@ function detHTML(p){
        <div class="hn">${esc(p.horse)}</div>
        <div class="hm">${esc(p.time)} ${esc(tc(p.venue))}${p.raceName||(race&&race.race_name)?' · '+esc(p.raceName||race.race_name):''}</div>
        ${meta2?`<div class="hm">${meta2}</div>`:''}<div class="hm">${meta3}</div></div>
-     <div class="hr"><span class="betc" style="color:${betCol(br.type)};font-size:13px;padding:5px 12px">${esc(br.type)}</span><div class="big" style="margin-top:8px">${rn.price?esc(rn.price):'—'}</div><div class="rm">card price</div></div></div>
+     <div class="hr"><span class="betc" style="color:${betCol(br.type)};font-size:13px;padding:5px 12px">${esc(br.type)}</span></div></div>
    <div class="stats">
      <div class="st"><div class="l">Score</div><div class="v">${p.score}</div><div class="s">${p.scorePct}% of ${MAX_SCORE}</div></div>
      <div class="st"><div class="l">Gap to 2nd</div><div class="v">+${p.gap}</div><div class="s">${p.gap>=12?'clear':p.gap>=5?'competitive':'tight'}</div></div>
@@ -15713,7 +15733,7 @@ function detHTML(p){
    ${canAct&&!VIEW_ONLY&&window.lgStoryPanel&&p.venueKey!=null?window.lgStoryPanel(p.venueKey,p.raceIdx,p.horse):''}
    <div class="two"><div class="sec"><div class="sh">Factor breakdown<span>${bdT.toFixed(1)} / ${MAX_SCORE}</span></div>${fac}</div>
      <div class="sec"><div class="sh">CDP — proven form<span>${p.cdpProven}/4 proven</span></div><div class="cdp">${cdp}</div>
-       ${riv?`<div class="sh" style="margin-top:16px">The race<span>top 5 by score</span></div><table class="riv"><tr><th>#</th><th>Horse</th><th>Jockey</th><th class="r">Score</th><th class="r">Gap</th><th class="r">Win</th><th class="r">Price</th></tr>${riv}</table>`:''}</div></div>
+       ${riv?`<div class="sh" style="margin-top:16px">The race<span>top 5 by score</span></div><table class="riv"><tr><th>#</th><th>Horse</th><th>Jockey</th><th class="r">Score</th><th class="r">Gap</th><th class="r">Win</th></tr>${riv}</table>`:''}</div></div>
    ${cx.length?`<div class="sec"><div class="sh">Context<span>display only</span></div><div class="ctx">${cx.map(x=>`<div class="cx"${x[2]?' style="flex-basis:100%"':''}><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}</div>`).join('')}</div></div>`:''}
    ${resH}
    ${canAct?`<div class="acts"><button class="btn pri" data-a="race">Open race ›</button><button class="btn" data-a="stats">📊 Stats</button>${VIEW_ONLY?'':'<button class="btn" data-a="bet">＋ Log bet</button>'}</div>`:''}`;}
@@ -15740,6 +15760,190 @@ function bind(root){
     else if(a==='stats'&&typeof hsOpen==='function')hsOpen(p.horse,p.venueKey,p.raceIdx);
     else if(a==='bet'&&window.lgOpen)window.lgOpen(p.venueKey,p.raceIdx,p.horse);});}
 window.renderPicksTab=render;
+})();
+</script>
+
+<script>
+/* ==================== 📐 EDGE LAB TAB (do we beat the market?) ====================
+   Tab tabLab / switchTab('lab') / #labView → window.renderEdgeLab(). Approved mockup 2026-12-23 (binned after build).
+   Data = window._edgeLab (edge_lab.js, scripts/edge_lab_build.py, rebuilt by Fetch Results; private, hidden in VIEW_ONLY).
+   Daily 2 = paper test of a fixed "max 2 bets a day" rule. Pure reads: never changes scores, picks, segments or stakes. */
+(function(){
+'use strict';
+const CSS=`
+.elab{--l-bg:#fff;--l-card:#fafaf8;--l-line:#e5e0d8;--l-tx:#111827;--l-mu:#5b6270;--l-acc:#9a7b4f;--l-dim:#c9c2b4;--l-ok:#15803d;--l-no:#b91c1c;color:var(--l-tx);font:13px/1.55 'DM Mono',ui-monospace,monospace}
+html[data-theme="nothing"] .elab{--l-bg:#0a0a0a;--l-card:#111;--l-line:#262626;--l-tx:#f5f2eb;--l-mu:#a39d91;--l-acc:#c8b89a;--l-dim:#5c5649;--l-ok:#9fd6ae;--l-no:#e59a8c}
+.elab h1,.elab h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:0;color:var(--l-tx)}.elab h1{font-size:46px;line-height:1}.elab h2{font-size:23px;margin-bottom:2px}
+.elab .el-lead{max-width:80ch;margin:8px 0 20px;color:var(--l-mu)}.elab b{font-weight:600;color:var(--l-tx)}
+.elab .el-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}.elab .el-c{background:var(--l-card);border:1px solid var(--l-line);padding:18px 20px;min-width:0;margin-bottom:14px}.elab .el-g .el-c{margin:0}
+.elab .el-s{color:var(--l-mu);font-size:12px;margin-bottom:12px}.elab .el-b{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;align-items:center;margin:9px 0}.elab .el-b>b{text-align:right}
+.elab .el-b i{display:block;height:14px;background:var(--l-dim);border-radius:0 4px 4px 0;min-width:2px}.elab .el-b.hi i{background:var(--l-acc)}
+.elab .el-z{position:relative;height:14px}.elab .el-z i{position:absolute;top:0}.elab .el-z i.n{border-radius:4px 0 0 4px}.elab .el-z u{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--l-mu)}
+.elab .el-say{border-top:1px solid var(--l-line);margin-top:14px;padding-top:12px}
+.elab .el-ch{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}.elab .el-ch button{background:none;border:1px solid var(--l-line);color:var(--l-mu);font:inherit;font-size:12px;padding:6px 12px;cursor:pointer}.elab .el-ch button[aria-pressed=true]{background:var(--l-tx);color:var(--l-bg)}.elab .el-ch button:focus-visible{outline:2px solid var(--l-acc);outline-offset:2px}
+.elab .el-t{overflow-x:auto}.elab table{width:100%;border-collapse:collapse;color:var(--l-tx);background:none}.elab .el-w{min-width:980px}.elab th,.elab td{padding:8px;border-bottom:1px solid var(--l-line);text-align:right;white-space:nowrap;background:none;color:inherit;font-size:12.5px;text-transform:none;letter-spacing:0}.elab th{color:var(--l-mu);font-weight:400;font-size:11px;vertical-align:bottom}.elab th:first-child,.elab td:first-child{text-align:left;white-space:normal}.elab .el-w td:first-child{min-width:210px}
+.elab .el-v{display:inline-block;border:1px solid var(--l-line);padding:2px 9px;font-size:11px}.elab .el-v.yes{border-color:var(--l-ok)}.elab .el-v.no{color:var(--l-mu)}.elab .el-v.early{border-style:dashed}
+.elab .el-how{color:var(--l-mu);max-width:98ch}.elab svg{display:block}.elab .el-tip{position:fixed;display:none;background:var(--l-bg);color:var(--l-tx);border:1px solid var(--l-dim);padding:8px 11px;font-size:12px;pointer-events:none;max-width:320px;z-index:9999}
+@media(max-width:760px){.elab .el-x{display:none}.elab .el-g{grid-template-columns:minmax(0,1fr)}.elab .el-b{grid-template-columns:104px minmax(0,1fr) 58px}.elab .el-c{padding:14px}}
+`;
+let grp='All';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NM={prixm:'UK (Prixm)',emerald:'Ireland (☘ Emerald)',vanta:'France (Vanta)'},V={yes:'✓ Beats the price',no:'✕ No edge',early:'… Too early'};
+const s=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d),pct=x=>x==null?'—':s(x)+'%';
+const bar=(l,v,mx,hi)=>`<div class="el-b ${hi?'hi':''}"><span>${l}</span><div><i style="width:${Math.max(0,v)/mx*100}%"></i></div><b>${v.toFixed(1)}%</b></div>`;
+function dot(a){if(a.won==null)return'';
+  const d=a.won-a.expected,W=190,R=24,X=v=>W/2+Math.max(-R,Math.min(R,v))/R*(W/2-6),lo=d-1.96*a.se,hi=d+1.96*a.se;
+  return `<svg width="${W}" height="22" data-tip="${esc(a.label)}: won ${a.won}%, price expected ${a.expected}%. Likely true gap: ${s(lo)} to ${s(hi)} points."><rect width="${W}" height="22" fill="transparent"/><line x1="${W/2}" x2="${W/2}" y1="0" y2="22" style="stroke:var(--l-dim)"/><line x1="${X(lo)}" x2="${X(hi)}" y1="11" y2="11" stroke-width="2" style="stroke:var(--l-mu)"/><circle cx="${X(d)}" cy="11" r="5" stroke-width="2" style="fill:var(--l-acc);stroke:var(--l-card)"/></svg>`;}
+// today's candidates for Daily 2: same buckets as race_story_build.bucket_key()
+function today(DL){
+  if(!window.D||!D.venues)return[];let ps=[];try{ps=getPrixmPicks(getTop10Picks(D));}catch(e){return[];}
+  return ps.map(p=>{const v=D.venues[p.venueKey],race=v&&v.races[p.raceIdx];if(!race)return null;
+    const S=race.runners.filter(r=>!r.non_runner).map(r=>r.score||0).sort((a,b)=>b-a),sc=S[0],gap=Math.round((S[0]-(S[1]||0))*10)/10,c=sc/MAX_SCORE;
+    const k=`${c>=.64?'TOP':c>=.55?'STRONG':c>=.47?'SOLID':'MOD'}|${gap>=18?'18+':gap>=10?'10-18':gap>=5?'5-10':'<5'}|${race.handicap?'H':'NH'}`,ch=DL.chance[k]||DL.base;
+    return{h:p.horse,c:race.course||v.course,t:race.time,sc,gap,ch,min:DL.value/ch};}).filter(x=>x&&x.gap>=DL.gap).sort((a,b)=>b.sc-a.sc||(a.h<b.h?-1:1));}
+function daily(DL){
+  if(!DL)return'';const T=today(DL),B=DL.before,L=DL.live,n=L.n||0;
+  return `<section class="el-c"><h2>Daily ${DL.max}: paper test</h2><div class="el-s">Up to ${DL.max} bets a day, and none when nothing qualifies. Rule fixed on ${esc(DL.from)}: Prixm picks, gap ${DL.gap}+, Betfair price at or above the minimum, highest score first.</div>
+   <div class="el-g"><div><b>Today's candidates, in order</b>${T.length?`<div class="el-t"><table><thead><tr><th>Horse</th><th class="el-x">Score</th><th class="el-x">Gap</th><th>This type<br>wins</th><th>Minimum<br>Betfair price</th></tr></thead><tbody>${T.map(x=>`<tr><td><b>${esc(x.h)}</b><br><span class="el-s">${esc(x.t)} ${esc(x.c)}</span></td><td class="el-x">${x.sc}</td><td class="el-x">${x.gap}</td><td>${Math.round(x.ch*100)}%</td><td><b>${x.min.toFixed(2)}</b></td></tr>`).join('')}</tbody></table></div><p class="el-s" style="margin-top:8px">Go down the list and take the first ${DL.max} whose Betfair price is at or above the minimum. If none is, no bet today. “This type wins” covers all similar picks; the ones that pass the price check have won less often (${B.won??'—'}%), because a bigger price is usually a warning.</p>`:'<p class="el-s">Nothing qualifies on this card. No bet.</p>'}</div>
+   <div><b>Record at Betfair SP, 1u each</b><div class="el-t"><table><thead><tr><th></th><th>Bets</th><th>Won</th><th>Price<br>expected</th><th>Return</th></tr></thead><tbody>
+     <tr><td>Live since ${esc(DL.from)}</td><td>${n}</td><td>${L.won!=null?L.won+'%':'—'}</td><td>${L.expected!=null?L.expected+'%':'—'}</td><td>${L.roi_bsp!=null?pct(L.roi_bsp):n?s(DL.live_pl,2)+'u':'—'}</td></tr>
+     <tr><td>Before (how the rule was found)</td><td>${B.n}</td><td>${B.won??'—'}%</td><td>${B.expected??'—'}%</td><td>${pct(B.roi_bsp)}</td></tr></tbody></table></div>
+     <p class="el-s" style="margin-top:8px">Only the live row is a fair test: the rule was chosen by looking at the row below it. Longest losing run so far: ${DL.worst_run} bets. Judge it after 100 live bets, not before.</p>
+     <details><summary style="cursor:pointer">Last ${DL.rows.length} bets</summary><div class="el-t"><table><thead><tr><th>Bet</th><th>Min</th><th>Morning</th><th>Betfair SP</th><th>Finished</th><th>P/L</th></tr></thead><tbody>${DL.rows.map(r=>`<tr><td>${esc(r.d.slice(5))} ${esc(r.h)}</td><td>${r.min.toFixed(2)}</td><td>${r.am.toFixed(2)}</td><td>${r.bsp.toFixed(2)}</td><td>${r.pos||'—'}</td><td>${s(r.pl,2)}u</td></tr>`).join('')}</tbody></table></div></details></div></div></section>`;}
+function render(){
+  const w=document.getElementById('labContent');if(!w)return;
+  if(!document.getElementById('labTabCss')){const e=document.createElement('style');e.id='labTabCss';e.textContent=CSS;document.head.appendChild(e);}
+  const L=window._edgeLab;if(VIEW_ONLY){w.innerHTML='';return;}
+  if(!L){w.innerHTML='<div class="elab"><h1>Edge Lab</h1><p class="el-lead">No data yet. It is built at the end of Fetch Results.</p></div>';return;}
+  const A=L.angles,P=A.find(a=>a.key==='p_all'),ms=L.models.filter(m=>m.both!=null),m=ms[0];
+  const wh=P&&P.roi_bsp!=null?[['Bookmaker SP',P.roi_sp],['Betfair, morning',P.roi_am],['Betfair SP',P.roi_bsp]]:[],neg=Math.max(0,...wh.map(x=>-x[1])),pos=Math.max(0,...wh.map(x=>x[1])),span=(neg+pos)*1.05||1,z0=neg/span*100;
+  const G=['All',...new Set(A.map(a=>a.group))],o={yes:0,early:1,no:2},inG=A.filter(a=>grp==='All'||a.group===grp),rows=inG.filter(a=>a.n>=20).sort((a,b)=>o[a.verdict]-o[b.verdict]||(b.z||0)-(a.z||0)),hid=inG.length-rows.length;
+  w.innerHTML=`<div class="elab"><h1>Do we beat the market?</h1>
+  <p class="el-lead"><b>${L.yes} of ${L.tested} groups</b> with 100+ priced picks beat the Betfair price so far. With this many groups, one passing by luck is normal, so treat a pass as a lead to follow, not proof.</p>
+  ${daily(L.daily)}
+  <div class="el-g"><section class="el-c"><h2>What our score adds to the price</h2><div class="el-s">How much of the results each one explains, ${m?m.tested.toLocaleString():0} later UK races the test had not seen</div>
+   ${m?bar('Morning price',m.morning,m.both*1.05)+bar('Our score',m.score,m.both*1.05,1)+bar('Both together',m.both,m.both*1.05):''}
+   <div class="el-say">${m?(m.gain>=.3?`The score adds ${m.gain.toFixed(2)} points to the price.`:`The score adds ${Math.max(0,m.gain).toFixed(2)} points. The price already knows what it knows.`):'Not enough priced races yet.'}${ms.slice(1).map(x=>`<br>${NM[x.engine]}: adds ${s(x.gain,2)} points`).join('')}</div></section>
+  <section class="el-c"><h2>Same picks, three places to bet</h2><div class="el-s">Return on 1u on each of ${P?P.n.toLocaleString():0} Prixm picks, after ${L.commission*100}% Betfair commission</div>
+   ${wh.map(([l,v],i)=>`<div class="el-b ${i?'hi':''}"><span>${l}</span><div class="el-z"><i class="${v<0?'n':''}" style="left:${v<0?z0+v/span*100:z0}%;width:${Math.abs(v)/span*100}%"></i><u style="left:${z0}%"></u></div><b>${pct(v)}</b></div>`).join('')}
+   <div class="el-say">${wh.length?`Margin of error on the Betfair figure: about ±${(P.pm*1.96).toFixed(0)} points.`:''}</div></section></div>
+  <section class="el-c"><h2>Every group, tested the same way</h2><div class="el-s">Dot = wins above (right) or below (left) what the Betfair price expected. Line = where the true figure likely sits. A line crossing the centre means it could be luck.</div>
+   <div class="el-ch">${G.map(g=>`<button aria-pressed="${g===grp}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+   <div class="el-t"><table class="el-w"><thead><tr><th>Group</th><th>Picks</th><th>Won</th><th>Price<br>expected</th><th style="text-align:center">Wins against the price</th><th>Return<br>at SP</th><th>Return at<br>Betfair SP</th><th>Return,<br>place bet</th><th>Price<br>shortened</th><th>Verdict</th></tr></thead><tbody>
+   ${rows.map(a=>`<tr><td>${esc(a.label)}</td><td>${a.n.toLocaleString()}</td><td>${a.won}%</td><td>${a.expected}%</td><td>${dot(a)}</td><td>${pct(a.roi_sp)}</td><td>${pct(a.roi_bsp)}</td><td>${pct(a.roi_place)}</td><td>${a.shortened==null?'—':Math.round(a.shortened)+'%'}</td><td><span class="el-v ${a.verdict}">${V[a.verdict]}</span></td></tr>`).join('')}</tbody></table></div>
+   ${hid?`<p class="el-s" style="margin-top:8px">${hid} groups with under 20 priced picks are hidden.</p>`:''}</section>
+  <p class="el-how"><b>Beats the price</b>: 100+ picks, more wins than the price expected by a clear margin, and in both halves of the period. <b>No edge</b>: 300+ picks and nothing there. <b>Too early</b>: everything else. <b>Price shortened</b>: how often Betfair SP was lower than the morning price; above 50% means the market moved our way. Display only. Rebuilt ${esc(L.built.replace('T',' '))}.</p><div class="el-tip"></div></div>`;
+  if(!w._on){w._on=1;
+    w.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){grp=b.dataset.g;render();const n=[...w.querySelectorAll('[data-g]')].find(x=>x.dataset.g===grp);n&&n.focus({preventScroll:true});}});
+    w.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'),tip=w.querySelector('.el-tip');if(!tip)return;tip.style.display=t?'block':'none';if(t){tip.textContent=t.dataset.tip;tip.style.left=Math.min(e.clientX+14,innerWidth-335)+'px';tip.style.top=e.clientY+16+'px';}});}
+}
+window.renderEdgeLab=render;
+})();
+</script>
+
+<script>
+/* ==================== SECOND OPINION TAB (10-year model + daily shortlist + yard records + trends) ====================
+   Tab tabSecond / switchTab('second') / #secondView → window.renderSecondTab(). Approved mockup 2026-12-24 (binned after build).
+   Data (private, gitignored, hidden in VIEW_ONLY): window._soCard (second_opinion.js, every Fetch Racecard) · _soTrends (trends.js) and
+   _soLog (second_opinion_log.js), every Fetch Results. Engine: engine/second_opinion.py + engine/trend_engine.py; races[key][horse] = {p: chance %, r: rank, t: trend keys, k: field ranks, f: records}; the published card carries none of it.
+   Pure reads: never changes scores, picks, segments or stakes. */
+(function(){
+'use strict';
+const CSS=`
+.sop{--o-card:#fff;--o-card2:#faf8f3;--o-line:#e7e3da;--o-line2:#cfc9bb;--o-ink:#1d1b17;--o-sand:#8a6d3b;--o-mut:#6b665c;--o-so:#0f766e;--o-win:#1f7a45;--o-lose:#b83a25;--o-place:#2f62b8;--o-track:#ece8de;--o-on:#fff;color:var(--o-ink);font:13px/1.5 'DM Mono',ui-monospace,monospace}
+html[data-theme="nothing"] .sop{--o-card:#111;--o-card2:#171717;--o-line:#232323;--o-line2:#343434;--o-ink:#f5f2eb;--o-sand:#c8b89a;--o-mut:#98928a;--o-so:#6fc7c0;--o-win:#9fd6ae;--o-lose:#e59a8c;--o-place:#93b4e8;--o-track:#242424;--o-on:#0a0a0a}
+.sop *{box-sizing:border-box}.sop button{font:inherit;color:inherit;background:none;border:1px solid var(--o-line2);cursor:pointer;border-radius:0}.sop button:focus-visible,.sop input:focus-visible{outline:2px solid var(--o-so);outline-offset:2px}
+.sop h1,.sop h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;margin:0;line-height:1;color:var(--o-ink)}.sop h1{font-size:48px}.sop h2{font-size:26px;margin:28px 0 10px}
+.sop .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sop .gr{flex:1}.sop .mut{color:var(--o-mut)}.sop .sm{font-size:11.5px}.sop .note{color:var(--o-mut);max-width:84ch;margin:10px 0}
+.sop .tabs{border-bottom:1px solid var(--o-line);margin:18px 0;gap:0}.sop .tabs button{padding:9px 14px;border:0;border-bottom:2px solid transparent;color:var(--o-mut)}.sop .tabs .on{color:var(--o-ink);border-color:var(--o-so)}
+.sop .chips button{padding:6px 11px;color:var(--o-mut)}.sop .chips button.on{background:var(--o-ink);color:var(--o-on);border-color:var(--o-ink)}
+.sop .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sop .card{background:var(--o-card);border:1px solid var(--o-line);padding:18px;min-width:0}.sop .card.pick{border-top:3px solid var(--o-so)}.sop .card.l{padding:4px 14px}.sop .card.t{padding:4px 8px;overflow-x:auto}
+.sop .id{display:flex;gap:13px;align-items:center;margin-top:12px}.sop .id img{width:44px;height:44px;object-fit:contain}.sop .nm{font-family:'Bebas Neue',Impact,sans-serif;font-size:32px;line-height:1}
+.sop .tag{display:inline-block;font-size:11px;padding:2px 8px;border:1px solid var(--o-line2);white-space:nowrap}.sop .tag.a{color:var(--o-so);border-color:var(--o-so)}.sop .tag.d{color:var(--o-lose);border-color:var(--o-lose)}.sop .tag.W{background:var(--o-win);color:var(--o-on);border-color:var(--o-win)}.sop .tag.P{background:var(--o-place);color:var(--o-on);border-color:var(--o-place)}.sop .tag.L{color:var(--o-lose);border-color:var(--o-lose)}
+.sop .st{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--o-line);margin:15px 0}.sop .st>div{padding:9px 11px;border-right:1px solid var(--o-line)}.sop .st>div:last-child{border:0}.sop .st b{display:block;font:400 28px/1 'Bebas Neue',Impact,sans-serif}.sop small{color:var(--o-mut);font-size:11px}
+.sop .lab{font-size:11px;color:var(--o-mut);margin:14px 0 6px}.sop .f{display:grid;grid-template-columns:1fr 86px 48px 118px;gap:8px;padding:6px 0;border-top:1px solid var(--o-line);align-items:baseline}.sop .f span:nth-child(n+2){text-align:right}.sop .up{color:var(--o-win)}.sop .dn{color:var(--o-lose)}
+.sop table{width:100%;border-collapse:collapse;background:none;color:var(--o-ink)}.sop th{font-weight:400;font-size:11px;color:var(--o-mut);text-align:left;padding:7px 9px;border-bottom:1px solid var(--o-line2);background:none}.sop td{padding:9px;border-bottom:1px solid var(--o-line)}.sop tr.c{cursor:pointer}.sop tr.c:hover td{background:var(--o-card2)}.sop .n{text-align:right}
+.sop .bar{height:9px;background:var(--o-track);min-width:110px;display:block}.sop .bar i{display:block;height:100%;border-radius:0 3px 3px 0}.sop .v{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+.sop .ban{padding:14px 17px;border:1px solid var(--o-line2);border-left:3px solid var(--o-so);background:var(--o-card);margin:14px 0}.sop .ban.no{border-left-color:var(--o-lose)}
+.sop .yr{display:flex;align-items:flex-end;gap:10px;height:210px;position:relative;border-bottom:1px solid var(--o-line2);margin-top:26px}.sop .yr>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;min-width:0}.sop .yr i{display:block;background:var(--o-so);border-radius:4px 4px 0 0;width:min(44px,80%);margin:3px auto 0}.sop .yr i.few{opacity:.35}.sop .yr>div>span{position:relative;z-index:1;background:var(--o-card);align-self:center;padding:0 4px}
+.sop .yr>.nl{height:0;display:block;position:absolute;left:0;right:0;border-top:1px dashed var(--o-sand)}.sop .yr>.nl span{position:absolute;right:0;top:-19px;font-size:11px;color:var(--o-sand)}.sop .yr,.sop .yx{padding-right:82px}.sop .yx{display:flex;gap:10px}.sop .yx div{flex:1;text-align:center;padding-top:6px;font-size:12px;min-width:0}
+.sop .back{padding:7px 12px}.sop .ic{display:inline-block;width:88px;text-align:center;font-size:11px;padding:2px 0;border:1px solid var(--o-line2)}.sop .ic.g{color:var(--o-win);border-color:var(--o-win)}.sop .ic.r{color:var(--o-so);border-color:var(--o-so)}.sop .ic.f{color:var(--o-sand);border-color:var(--o-sand);display:inline-block}.sop .ic.p{color:var(--o-lose);border-color:var(--o-lose)}
+.sop .kp{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--o-line);margin:4px 0 18px}.sop .kp>div{padding:13px 16px;border-right:1px solid var(--o-line)}.sop .kp>div:last-child{border:0}.sop .kp b{display:block;font:400 34px/1 'Bebas Neue',Impact,sans-serif}
+.sop .sk{display:flex;align-items:flex-end;gap:2px;height:30px;width:110px;border-bottom:1px solid var(--o-line2);position:relative}.sop .sk i{flex:1;background:var(--o-so)}.sop .sk i.lo{background:var(--o-line2)}.sop .sk u{position:absolute;left:0;right:0;border-top:1px dashed var(--o-sand)}
+.sop button.tr{display:grid;grid-template-columns:96px 1fr 112px;gap:14px;align-items:center;padding:11px 4px;width:100%;text-align:left;border-width:1px 0 0;border-color:var(--o-line)}.sop button.tr:hover{background:var(--o-card2)}.sop button.tr b{font-weight:500}.sop .l>button.tr:first-child{border-top:0}
+.sop input{font:inherit;color:inherit;background:var(--o-card);border:1px solid var(--o-line2);padding:7px 11px;min-width:230px;border-radius:0}.sop .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.sop .steps .card{padding:14px}.sop .steps b{display:block;margin-bottom:4px}
+@media(max-width:760px){.sop h1{display:none}.sop .two,.sop .steps{grid-template-columns:minmax(0,1fr)}.sop .f{grid-template-columns:1fr auto 44px}.sop .f span{white-space:nowrap}.sop .f span:first-child{white-space:normal}.sop .f span:nth-child(4){grid-column:1/-1;text-align:left;margin-top:-6px}.sop .st b{font-size:23px}.sop .st>div{padding:8px 7px}.sop .hp{display:none}.sop .yr,.sop .yx{gap:4px;padding-right:0}.sop .yr>.nl span{display:none}.sop .yr>div>span{font-size:11px;padding:0}.sop .yx div{font-size:10.5px}.sop .bar{min-width:24px}.sop td,.sop th{padding:9px 6px}.sop .tabs,.sop .chips{overflow-x:auto;flex-wrap:nowrap}.sop .chips button{white-space:nowrap;flex:none}.sop .chips input{flex:none;width:200px;min-width:0}.sop .tabs button{white-space:nowrap;padding:9px}.sop .kp{grid-template-columns:1fr 1fr}.sop .kp>div:nth-child(2){border-right:0}.sop .kp>div:nth-child(-n+2){border-bottom:1px solid var(--o-line)}.sop button.tr{grid-template-columns:1fr 84px}.sop button.tr .ic{grid-column:1/-1;justify-self:start}.sop .sk{width:84px}.sop input{width:100%}}
+`;
+let S={tab:'day',day:null,race:null,yd:null,win:null,f:'now',open:null,who:'',sf:'',q:''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cn=c=>String(c||'').toLowerCase().replace(/(^|[ (-])\w/g,m=>m.toUpperCase()).replace(/\(aw\)/i,'(AW)'),ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
+const dn=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),key=s=>String(s||'').toLowerCase().replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]/g,'');
+const card=()=>typeof D!=='undefined'&&D&&D.venues?D:null,SC=()=>{const c=window._soCard,d=card();return c&&d&&c.date===d.date?c:null;},T=()=>window._soTrends||null;
+let _rm=null,_rk='';function result(date,name){const H=window._allHistory&&window._allHistory.races||[],k=date+'|'+H.length;if(_rk!==k){_rk=k;_rm=new Map();for(const r of H)if(r.date===date)for(const x of r.results||[])_rm.set(key(x.name),x);}const x=_rm.get(key(name));return x&&!x.non_runner&&(x.finish_pos||x.pull_out||_rm.size)?{pos:x.finish_pos,w:x.finish_pos===1}:null;}
+const res=p=>!p.nr&&p.w===0&&p.pl==null&&p.pos?`<span class="tag">finished ${ord(p.pos)}</span>`:p.nr?'<span class="tag">non-runner</span>':p.w==null?'':p.w?'<span class="tag W">WON</span>':p.pl?`<span class="tag P">PLACED ${p.pos||''}</span>`:`<span class="tag L">LOST${p.pos?' · '+p.pos:''}</span>`;
+function races(){const c=card(),s=SC(),out=[];if(!c||!s)return out;for(const vk in c.venues)(c.venues[vk].races||[]).forEach((r,ri)=>{const k=(r.course||vk)+'|'+r.time;if(s.races[k])out.push({k,vk,ri,r,x:s.races[k]});});return out.sort((a,b)=>a.r.time<b.r.time?-1:a.r.time>b.r.time?1:0);}
+function days(){const L=window._soLog||{},o=[],s=SC();if(s)o.push({d:s.date,picks:s.picks.map(p=>{const r=result(s.date,p.n);return r?{...p,pos:r.pos,w:+r.w}:p;}),now:1});const seen=new Set(o.map(x=>x.d));for(const x of [...(L.live||[]).slice().reverse(),...(L.bt||[]).slice().reverse()])if(!seen.has(x.d)){seen.add(x.d);o.push(x);}return o.slice(0,15);}
+/* ---------- facts + trends on a runner ---------- */
+const facts=f=>(f||[]).map(([l,w,n,bw,bn])=>{const p=w/n,b=bw/Math.max(bn,1),z=(w-n*b)/Math.sqrt(Math.max(n*b*(1-b),.01)),big=n>=30&&Math.abs(z)>=1.3,nr=Math.round(100*b)+'%';return`<div class="f"><span>${esc(l)}</span><span class="mut">${w} / ${n}</span><span>${Math.round(100*p)}%</span><span class="sm ${big?(z>0?'up':'dn'):'mut'}">${n<30?'few runs':big?(z>0?'▲ above ':'▼ below ')+nr:'normal '+nr}</span></div>`;}).join('');
+let _ti=null,_tf=null;const tix=()=>{const t=T();if(_tf!==t){_tf=t;_ti=new Map();(t&&t.live||[]).forEach((x,i)=>{const a=x.id.split('#'),k=a[0]+'|'+a.slice(2).join('#');_ti.has(k)?_ti.get(k).push(i):_ti.set(k,[i]);});}return _ti;};
+const rtr=x=>x&&T()?x.t.flatMap(k=>tix().get(k)||[]):[];
+const ranks=k=>k&&k.length?`<div class="lab">Where it ranks in this field on what the model uses most</div><div class="row" style="gap:6px">${k.map(([l,r,n])=>`<span class="tag ${r===1?'a':r>n/2+.5?'d':''}">${esc(l)} ${ord(r)} of ${n}</span>`).join('')}</div>`:'';
+function detail(x){if(!x)return'';const t=rtr(x);return ranks(x.k)+(t.length?'<div class="lab">Trends on this runner</div>'+t.map(i=>trow(i)).join(''):'')+(x.f&&x.f.length?'<div class="lab">Yard, jockey and horse records (wins / runs, against their normal rate)</div>'+facts(x.f):'');}
+const lineOf=x=>{const s=x.y.reduce((a,q)=>[a[0]+q[0],a[1]+q[1]],[0,0]),p=q=>q[1]?Math.round(100*q[0]/q[1]):0,a=x.y.slice(-(x.rc||2)).reduce((a,q)=>[a[0]+q[0],a[1]+q[1]],[0,0]),b=[s[0]-a[0],s[1]-a[1]];return x.s==='r'||x.s==='f'?`${p(a)}% in the last 2 years (${a[0]}/${a[1]}), ${p(b)}% before (${b[0]}/${b[1]})`:`${p(s)}% from ${s[1]} runs, normal ${Math.round(x.n)}%. ${x.s==='g'?'Above':'Below'} normal in ${x.s==='g'?x.u:x.t-x.u} of ${x.t} years`;};
+const ST={g:'▲ Steady',r:'↗ Rising',f:'↘ Fading',p:'▼ Poor'};
+function what(x){const c=T().courses||{},k=x.k;if(/ourse/.test(k)){const n=c[x.b]||x.b;return`at ${n}${/\(AW\)$/.test(n)?'':` (${x.a})`}`;}if(k==='Jockey used')return`with ${x.b} riding (${x.a})`;if(/eason/.test(k))return`${x.a}, ${x.b}`;if(k==='Run number'||k==='Sire')return`${x.b==='debut'?'debut runners':x.b+(k==='Sire'?' runners':' horses')} (${x.a})`;return`${x.b} (${x.a})`;}
+function spark(x){const v=x.y.map(q=>q[1]>=4?100*q[0]/q[1]:null),m=Math.max(...v.map(q=>q||0),x.n*1.3,1);return`<span class="sk" aria-hidden="true">${v.map(q=>`<i class="${q!=null&&q>x.n?'':'lo'}" style="height:${q==null?0:Math.max(q/m*100,4)}%"></i>`).join('')}<u style="bottom:${x.n/m*100}%"></u></span>`;}
+const yrs=Y=>Y.map((q,i)=>[(T()?T().y0:2017)+i,...q]).filter(q=>q[2]);
+function chart(Y,base){const mx=Math.max(base*1.2,...Y.map(y=>100*y[1]/y[2]),20)*1.12;return`<div class="yr">${Y.map(([y,w,n])=>{const p=100*w/n;return`<div title="${y}: ${w} wins from ${n} runs"><span>${Math.round(p)}%</span><i class="${n<10?'few':''}" style="height:${p/mx*100}%"></i></div>`;}).join('')}<div class="nl" style="bottom:${base/mx*100}%"><span>normal ${Math.round(base)}%</span></div></div><div class="yx">${Y.map(([y,w,n])=>`<div><span class="hp">${String(y).slice(0,2)}</span>${String(y).slice(2)}<span class="mut hp"><br>${w}/${n}</span></div>`).join('')}</div>`;}
+function trow(i,x){x=x||T().live[i];return`<button class="tr" ${i==null?'':`data-so="open" data-v="${i}" aria-expanded="${S.open===i}"`}><span class="ic ${x.s}">${ST[x.s]}</span><span><b>${esc(x.w)}</b> ${esc(what(x))}${x.new?' <span class="tag a">new</span>':''}<br><span class="mut sm">${lineOf(x)}</span></span>${spark(x)}</button>${i!=null&&S.open===i?`<div style="padding:0 4px 18px">${chart(yrs(x.y),x.n)}</div>`:''}`;}
+/* ---------- daily shortlist ---------- */
+function pickCard(p,now){const rc=now?races().find(q=>(q.r.course||q.vk)===p.c&&q.r.time===p.t):null,x=rc&&rc.x[p.n];return`<div class="card pick"><div class="row"><span class="mut">${esc(p.t)} ${esc(cn(p.c))}${p.dist?' · '+esc(p.dist):''}${p.going?' · '+esc(p.going):''}</span><span class="gr"></span>${res(p)}</div>
+ <div class="id">${p.silk?`<img src="${esc(p.silk)}" alt="" onerror="this.style.visibility='hidden'">`:''}<div><div class="nm">${esc(p.n)}</div><div class="mut sm">${esc(p.j||'')} · ${esc(p.tr||'')}</div></div></div>
+ <div class="st"><div><b style="color:var(--o-so)">${Math.round(p.p)}%</b><small>model chance</small></div><div><b>${p.s}</b><small>Prixm score</small></div><div><b>${p.gap}</b><small>gap</small></div><div>${p.bsp?`<b>${p.bsp.toFixed(2)}</b><small>Betfair SP</small>`:`<b>${(100/p.p).toFixed(2)}</b><small>fair price</small>`}</div></div>
+ <span class="tag a">✓ Both have it on top</span>${detail(x)}
+ ${rc||T()&&T().yards[p.yd]?`<div class="row" style="margin-top:14px">${rc?`<button class="back" data-so="race" data-v="${esc(rc.k)}">Compare the race</button><button class="back" data-so="card" data-v="${esc(rc.vk)}|${rc.ri}">Open racecard</button>`:''}${T()&&T().yards[p.yd]?`<button class="back" data-so="yard" data-v="${esc(p.yd)}">Yard record</button>`:''}</div>`:''}</div>`;}
+function vDay(){const L=days();if(!L.length)return'<p class="note">No data for this card yet. It is worked out at the end of Fetch Racecard.</p>';const d=L.find(x=>x.d===S.day)||L[0],P=d.picks.slice().sort((a,b)=>(a.t+a.c<b.t+b.c?-1:1)),B=P.filter(p=>p.b).sort((a,b)=>b.p-a.p),R=P.filter(p=>!p.b),G=window._soLog&&window._soLog.stats||{},live=G.live||{},bt=G.bt||{},w=d.now&&d.d===new Date().toLocaleDateString('en-CA')?"Today's":dn(d.d)+':';
+ const row=(l,s,m)=>s?`<tr class="${m?'mut':''}"><td>${l}</td><td class="n">${s.n}</td><td class="n">${s.won}%</td><td class="n">${s.placed==null?'':s.placed+'%'}</td><td class="n">${s.roi>0?'+':''}${s.roi}% ±${s.se}</td><td class="n">${s.run}</td></tr>`:'';
+ return`${SC()?'':`<p class="note">The loaded card has no second opinion yet: run Fetch Racecard. Earlier days are below.</p>`}<div class="row chips">${L.map(x=>`<button class="${x===d?'on':''}" data-so="day" data-v="${x.d}">${dn(x.d)}</button>`).join('')}</div>
+ <h2>${B.length?`${w} ${B.length===1?'one':'two'}`:'No bet'}</h2>
+ ${B.length?`<div class="two">${B.map(p=>pickCard(p,d.now)).join('')}</div>`:`<div class="card">${P.length?"None of the Prixm picks is also the model's number one. Nothing to back.":'No Prixm picks on this card.'}</div>`}
+ ${R.length?`<h2>Other Prixm picks</h2><div class="card t"><table><thead><tr><th>Race</th><th>Prixm pick</th><th class="n">Chance</th><th>Model says</th><th>Result</th></tr></thead><tbody>${R.map(p=>`<tr ${d.now?`class="c" data-so="race" data-v="${esc(p.c+'|'+p.t)}"`:''}><td class="mut">${esc(p.t)} ${esc(cn(p.c))}</td><td>${esc(p.n)}</td><td class="n">${Math.round(p.p)}%</td><td>${p.r===1?'<span class="tag a">✓ agrees</span> <span class="mut hp">lower chance than the two above</span>':`<span class="tag d">✕ has it ${ord(p.r)}</span> <span class="mut">prefers ${esc(p.f)} (${Math.round(p.fp)}%)</span>`}</td><td>${res(p)}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <h2>Record</h2><div class="card t"><table><thead><tr><th>Best 2 a day</th><th class="n">Bets</th><th class="n">Won</th><th class="n">Placed</th><th class="n">Return</th><th class="n">Worst losing run</th></tr></thead><tbody>${live.both?row('<b>Live</b>, both agree',live.both)+row('Live, highest edge',live.edge,1):`<tr><td colspan="6" class="mut">Live record starts ${dn((window._soLog||{}).liveFrom||'2026-12-26')}.</td></tr>`}${row('Past races, both agree',bt.both)}${row('Past races, highest edge',bt.edge,1)}</tbody></table></div>
+ <p class="note">Paper only, 1 point a bet at Betfair starting price after 2% commission. Past races = April to December 2026, with a model trained on earlier years. The rule was picked from about 40 tried, so expect the live return to be lower. Placed counts races that had a place market.</p>`;}
+/* ---------- race view ---------- */
+function vRace(){const L=races();if(!L.length)return'<p class="note">No UK races with a second opinion on the loaded card. It is worked out at the end of Fetch Racecard.</p>';const q=L.find(x=>x.k===S.race)||L[0],r=q.r,A=r.runners.filter(z=>q.x[z.name]).map(z=>({...z,so:q.x[z.name]})),O=A.slice().sort((a,b)=>(b.score||0)-(a.score||0)||(a.name<b.name?-1:1)),top=O[0],m=A.find(z=>z.so.r===1)||top,ok=m===top,mp=Math.max(40,...A.map(z=>z.so.p)),pk=new Set(SC().picks.map(p=>p.n)),X=(window._soLog||{}).exam||{},rs=O.map(z=>result(SC().date,z.name)),any=rs.some(z=>z);
+ return`<div class="row chips">${L.map(x=>`<button class="${x===q?'on':''}" data-so="race" data-v="${esc(x.k)}">${esc(x.r.time)} ${esc(cn(x.r.course||x.vk))}</button>`).join('')}</div>
+ <div class="row"><h2>${esc(r.time)} ${esc(cn(r.course||q.vk))}</h2><span class="gr"></span><button class="back" data-so="card" data-v="${esc(q.vk)}|${q.ri}">Open racecard</button></div><div class="mut">${esc(r.race_name||r.name||'')}${r.distance?' · '+esc(r.distance):''}${r.going?' · '+esc(r.going):''} · ${A.length} runners</div>
+ <div class="ban ${ok?'':'no'}">${ok?`<b>✓ Second opinion agrees.</b> Both have ${esc(top.name)} on top.${X.agree?` When that happens our top pick wins ${Math.round(X.agree)}%.`:''}`:`<b>✕ Second opinion disagrees.</b> Prixm has ${esc(top.name)} on top, the model prefers ${esc(m.name)}.${X.disagree?` When that happens our top pick wins ${Math.round(X.disagree)}%.`:''}`}</div>
+ <div class="card t"><table><thead><tr><th>Horse</th><th>Prixm score</th><th>Model chance</th>${any?'<th>Result</th>':''}</tr></thead><tbody>${O.map((z,i)=>`<tr><td>${esc(z.name)}${pk.has(z.name)?' <span class="tag">Prixm pick</span>':''}${z===m?' <span class="tag a">model 1st</span>':''}</td><td><div class="v"><span>${z.score??''}</span><span class="bar"><i style="width:${(z.score||0)/118*100}%;background:var(--o-sand)"></i></span></div></td><td><div class="v"><span>${z.so.p<1?'<1':Math.round(z.so.p)}%</span><span class="bar"><i style="width:${z.so.p/mp*100}%;background:var(--o-so)"></i></span></div></td>${any?`<td>${rs[i]?(rs[i].w?'<span class="tag W">WON</span>':rs[i].pos||'<span class="mut">did not finish</span>'):''}</td>`:''}</tr>`).join('')}</tbody></table></div>
+ <div class="two" style="margin-top:16px">${(ok?[top]:[top,m]).map(z=>`<div class="card"><div class="nm">${esc(z.name)}</div><div class="mut sm">${z===top?'Prixm top score':'Model first choice'} · ${esc(z.trainer||'')}</div>${detail(q.x[z.name])}</div>`).join('')}</div>`;}
+/* ---------- yard record ---------- */
+const SO=['All-weather','Turf flat','Jumps'],MO=['Jan-Feb','Mar-Apr','May-Jun','Jul-Aug','Sep-Oct','Nov-Dec'],OR=['all runners','debut','2nd run','3rd run','4th run','5th run','handicap debut','back within 7 days','after 61-120 days off','after 120+ days off'];
+const okey=k=>{const[x,y]=k.split('|');return SO.includes(x)?200+SO.indexOf(x)*10+MO.indexOf(y):(x==='flat'?0:100)+OR.indexOf(y);},kn=k=>{const[x,y]=k.split('|');return SO.includes(x)?`${x}, ${y}`:`${y[0].toUpperCase()+y.slice(1)} (${x})`;},isY=x=>!/^(Jockey (season|course|overall)|Sire)$/.test(x.k);
+function vYard(){const t=T();if(!t)return'<p class="note">No records yet. They are built at the end of Fetch Results.</p>';const N=Object.keys(t.yards),n=t.yards[S.yd]?S.yd:t.yards['William Haggas']?'William Haggas':N[0],R=t.yards[n],ks=Object.keys(R).filter(k=>okey(k)%100>=0).sort((a,b)=>okey(a)-okey(b)),now=MO[Math.floor(new Date().getMonth()/2)],rn=x=>R[x][1].reduce((a,q)=>a+q[1],0),k=R[S.win]?S.win:ks.filter(x=>x.endsWith('|'+now)).sort((a,b)=>rn(b)-rn(a))[0]||ks[0],[nm,V]=R[k],Y=yrs(V),w=Y.reduce((a,y)=>a+y[1],0),c=Y.reduce((a,y)=>a+y[2],0),M=t.live.map((x,i)=>[x,i]).filter(([x])=>x.w===n&&isY(x)).sort((a,b)=>b[0].z-a[0].z);
+ return`<div class="row"><input list="soYl" data-soin="yard" placeholder="Search any yard" aria-label="Search any yard"><datalist id="soYl">${N.slice().sort().map(x=>`<option>${esc(x)}</option>`).join('')}</datalist><span class="mut sm">${N.length.toLocaleString('en-GB')} yards, UK racing since ${t.y0}, up to ${dn(t.asof)}</span></div>
+ <h2>${esc(n)}</h2><div class="row chips" style="gap:6px">${ks.map(x=>`<button class="${x===k?'on':''}" data-so="win" data-v="${esc(x)}">${esc(kn(x))}</button>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><b>${w} win${w===1?'':'s'} from ${c} runs (${Math.round(100*w/c)}%)</b> <span class="mut">Win % each year, UK. Faded bar = under 10 runs. Dashed line = what this yard normally does with runners like these (${Math.round(nm)}%).</span>${chart(Y,nm)}</div>
+ <h2>Trends found for this yard</h2><div class="card l">${M.length?M.map(([x,i])=>trow(i)).join(''):'<p class="mut">None right now.</p>'}</div>`;}
+/* ---------- trends ---------- */
+function vTrend(){const t=T();if(!t)return'<p class="note">No trends yet. They are found at the end of Fetch Results.</p>';const f=S.f,c=card(),nx=MO[(Math.floor((c?+c.date.slice(5,7)-1:new Date().getMonth())/2)+1)%6],L=t.live,nw=L.filter(x=>x.new).length,all=t.test['ALL|g'],P=[['now','On this card'],['next','Coming up: '+nx],['all','All trends'],['week','Changed this week'],['chk','Do they come true?']];let h='';
+ const isJ=x=>/^Jockey (season|course|overall)$/.test(x.k),isw=x=>!S.who||(S.who==='s'?x.k==='Sire':S.who==='j'?isJ(x):isY(x));
+ if(f==='now'){const O=races().flatMap(q=>q.r.runners.map(r=>[q,r,rtr(q.x[r.name])]).filter(z=>z[2].length)),pk=new Set((SC()||{picks:[]}).picks.map(p=>p.n));h=SC()?`<p class="note">${dn(SC().date)}: ${O.length} runners have at least one live trend. The rest show nothing.</p>`+O.map(([q,r,I])=>{const z=result(SC().date,r.name);return`<div class="card" style="margin-bottom:10px;padding:14px"><div class="row"><b>${esc(q.r.time)} ${esc(cn(q.r.course||q.vk))}</b><span>${esc(r.name)}</span>${pk.has(r.name)?'<span class="tag">Prixm pick</span>':''}<span class="gr"></span><span class="mut">${z?(z.w?'won':z.pos?'finished '+ord(z.pos):'did not finish'):''}</span></div>${I.map(i=>trow(i)).join('')}</div>`;}).join(''):'<p class="note">The loaded card has no second opinion yet: run Fetch Racecard.</p>';}
+ if(f==='next'||f==='all'){const q=S.q.toLowerCase(),R=L.map((x,i)=>[x,i]).filter(([x])=>isw(x)&&(!S.sf||x.s===S.sf)&&(f==='all'||/eason/.test(x.k)&&x.b===nx)&&(!q||(x.w+' '+what(x)).toLowerCase().includes(q))).sort((a,b)=>b[0].z-a[0].z);
+  h=`<p class="note">${f==='next'?`Yards and jockeys whose ${nx} stands out from their own normal, ready before it starts.`:'Strongest first. Click a row for the yearly chart.'}</p><div class="row chips">${[['','Everyone'],['y','Yards'],['j','Jockeys'],['s','Sires']].filter(z=>f==='all'||z[0]!=='s').map(([k,l])=>`<button class="${S.who===k?'on':''}" data-so="who" data-v="${k}">${l}</button>`).join('')}<span style="width:8px"></span>${[['','Any'],...Object.entries(ST)].map(([k,l])=>`<button class="${S.sf===k?'on':''}" data-so="sf" data-v="${k}">${l}</button>`).join('')}<input data-soin="q" placeholder="Name or course" aria-label="Name or course" value="${esc(S.q)}"></div><div class="card l" style="margin-top:12px">${R.slice(0,60).map(([x,i])=>trow(i)).join('')||'<p class="mut">Nothing matches.</p>'}</div><p class="note">${R.length>60?`60 of ${R.length} shown. Use the filters to narrow it.`:R.length+' trends'}</p>`;}
+ if(f==='week')h=`<p class="note">Compared with ${dn(t.since)}.</p><div class="two"><div><h2>New (${nw})</h2><div class="card l">${L.map((x,i)=>x.new?trow(i):'').join('')||'<p class="mut">None.</p>'}</div></div><div><h2>Dropped (${t.ended.length})</h2><div class="card l">${t.ended.map(x=>trow(null,x)).join('')||'<p class="mut">None.</p>'}</div></div></div>`;
+ if(f==='chk'){const KN={ALL:'All together','Season':'Yard: time of year','Run number':'Yard: debut to 5th run','Course':'Yard: at a course','Break':'Yard: days off','Handicap debut':'Yard: handicap debut','Jockey used':'Yard + jockey','Overall':'Yard: all runners','Jockey season':'Jockey: time of year','Jockey course':'Jockey: at a course','Jockey overall':'Jockey: all rides','Sire':'Sire: 1st and 2nd run'},cell=(k,s)=>{const v=t.test[k+'|'+s];if(!v)return'<td class="n mut">–</td>';const p=Math.round(100*(v[0]-1));return k!=='ALL'&&!v[2]?'<td class="n mut">off</td>':`<td class="n ${p>0?'up':'dn'}">${p>0?'+':''}${p}%</td>`;},sp=s=>{const v=t.test['ALL|'+s],p=v?Math.round(100*(v[3]-1)):0;return(p>0?'+':'')+p+'%';};
+  h=`<p class="note">Every trend is found using earlier years only, then checked on the next year, ${t.tested[0]} to ${t.tested[1]}. The numbers show wins against the normal rate in that next year. Kinds that don't come true switch themselves off, and switch back on if they start working.</p><div class="card t"><table><thead><tr><th>Kind of trend</th><th class="n">Steady</th><th class="n">Rising</th><th class="n">Fading</th><th class="n">Poor</th></tr></thead><tbody>${Object.entries(KN).map(([k,l])=>`<tr><td>${k==='ALL'?`<b>${l}</b>`:l}</td>${['g','r','f','p'].map(s=>cell(k,s)).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Against the starting price, before bookmaker margin: steady ${sp('g')}, rising ${sp('r')}, fading ${sp('f')}, poor ${sp('p')}. The price already knows nearly all of it, so trends help the analysis but are not a bet on their own.</p>
+  <h2>What the engine does after every results fetch</h2><div class="steps">${[['1 Collect',"Adds the day's UK and Irish results: yard, jockey, sire, course, run number."],['2 Calculate','Updates each yearly record and its own normal rate.'],['3 Detect','Compares the years and marks steady, rising, fading or poor.'],['4 Point out','Tags runners on the next card. Lists what is new, dropped and coming up.'],['5 Check itself','Scores old trends on new results. Weak kinds switch off.']].map(([a,b])=>`<div class="card"><b>${a}</b><span class="mut sm">${b}</span></div>`).join('')}</div>`;}
+ return`<div class="kp"><div><b>${t.npat.toLocaleString('en-GB')}</b><small>records followed, since ${t.y0}</small></div><div><b>${L.length.toLocaleString('en-GB')}</b><small>live trends, up to ${dn(t.asof)}</small></div><div><b>${nw} / ${t.ended.length}</b><small>new / dropped this week</small></div><div><b>${all?(all[0]>=1?'+':'')+Math.round(100*(all[0]-1))+'%':''}</b><small>wins the year after a "steady" flag</small></div></div><div class="row chips">${P.map(([k,l])=>`<button class="${k===f?'on':''}" data-so="f" data-v="${k}">${l}</button>`).join('')}</div>${h}`;}
+/* ---------- wiring ---------- */
+const V={day:vDay,race:vRace,yard:vYard,trend:vTrend};
+function draw(top){const w=document.getElementById('secondContent');if(!w||typeof VIEW_ONLY!=='undefined'&&VIEW_ONLY)return;if(!document.getElementById('secondTabCss')){const s=document.createElement('style');s.id='secondTabCss';s.textContent=CSS;document.head.appendChild(s);}
+ w.innerHTML=`<div class="sop"><h1>Second opinion</h1><p class="note">Prixm scores the race. The 10-year model then gives every UK horse its own win chance from racing since 2017, without looking at prices.</p><div class="row tabs">${[['day','Daily shortlist'],['race','Race view'],['yard','Yard record'],['trend','Trends']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-so="tab" data-v="${k}">${l}</button>`).join('')}</div>${V[S.tab]()}</div>`;w.querySelectorAll('.chips').forEach(c=>{const o=c.querySelector('.on');if(o&&c.scrollWidth>c.clientWidth)c.scrollLeft=o.offsetLeft-c.offsetLeft-20;});if(top)window.scrollTo(0,0);}
+const ACT={tab:v=>({tab:v,open:null}),day:v=>({day:v}),race:v=>({tab:'race',race:v,open:null}),yard:v=>({tab:'yard',yd:v,win:null,open:null}),win:v=>({win:v}),f:v=>({f:v,open:null}),who:v=>({who:v,open:null}),sf:v=>({sf:v,open:null}),open:v=>({open:S.open===+v?null:+v})};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#secondContent [data-so]');if(!b)return;const a=b.dataset.so,v=b.dataset.v;if(a==='card'){const i=v.lastIndexOf('|');switchTab('races');openRace(v.slice(0,i),+v.slice(i+1));return;}Object.assign(S,ACT[a](v));draw(a==='race'||a==='yard'||a==='tab');});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.soin;if(!k)return;const v=e.target.value.trim();if(k==='q')Object.assign(S,{q:v,open:null});else{const N=T()?Object.keys(T().yards):[],l=v.toLowerCase(),n=v&&(N.find(x=>x.toLowerCase()===l)||N.find(x=>x.toLowerCase().includes(l)));if(!n)return;Object.assign(S,{yd:n,win:null,open:null});}draw();});
+window.renderSecondTab=()=>draw();window.soGo=o=>{Object.assign(S,o);draw();};
 })();
 </script>
 
