@@ -1661,7 +1661,7 @@ html[data-theme="nothing"] svg text[fill="#6b7280"],html[data-theme="nothing"] s
   html[data-theme] .ph-swipe{display:block;text-align:center;font-size:10px;color:var(--muted);padding:14px 0 4px}
   /* bigger text (A A in the quick bar) */
   html.ph-big[data-theme] #landingView,html.ph-big[data-theme] #detailView,html.ph-big[data-theme] #perfView,html.ph-big[data-theme] #goldenView,html.ph-big[data-theme] #tracksView,
-  html.ph-big[data-theme] #combosView,html.ph-big[data-theme] #trendsView,html.ph-big[data-theme] #topFinishView,html.ph-big[data-theme] #watchbackView,html.ph-big[data-theme] #trackedView,html.ph-big[data-theme] #picksView,html.ph-big[data-theme] #eyeView,html.ph-big[data-theme] #labView,html.ph-big[data-theme] #secondView{zoom:1.12}
+  html.ph-big[data-theme] #combosView,html.ph-big[data-theme] #trendsView,html.ph-big[data-theme] #topFinishView,html.ph-big[data-theme] #watchbackView,html.ph-big[data-theme] #trackedView,html.ph-big[data-theme] #picksView,html.ph-big[data-theme] #eyeView,html.ph-big[data-theme] #labView,html.ph-big[data-theme] #secondView,html.ph-big[data-theme] #jockeyView{zoom:1.12}
   /* More sheet → tiles + search */
   html[data-theme] #phMore{display:block!important;max-height:78vh;overflow-y:auto;background:var(--bg)!important;padding:12px 12px 16px}
   html[data-theme] .phm-cap{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 2px 6px}
@@ -1864,6 +1864,7 @@ html[data-theme] .landing .race-cards.hf-one{display:block!important;background:
   <button class="tab-btn" id="tabTracked" onclick="switchTab('tracked')" title="Your tracked horses — notes, today's runs, full logged history">Tracked</button>
   <button class="tab-btn" id="tabEye" onclick="switchTab('eye')" title="🔭 Model — data chance, eye-catchers, model vs engine (display only)">Model</button>
   <button class="tab-btn vo-hide" id="tabSecond" onclick="switchTab('second')" title="Second Opinion: a 10-year model checks our picks, best 2 a day, yard records and trends">2nd Opinion</button>
+  <button class="tab-btn vo-hide" id="tabJockeys" onclick="switchTab('jockeys')" title="Jockeys: every UK and Irish ride since 2015, today's rides, trainers, tracks, riding style and Cross Lab">Jockeys</button>
   <button class="tab-btn vo-hide" id="tabLab" onclick="switchTab('lab')" title="Edge Lab: our picks against the Betfair price, and the Daily 2 paper test">Edge Lab</button>
   <button class="tab-btn vo-hide" id="tabLedger" onclick="switchTab('ledger')">Ledger</button>
   <button class="tab-btn" id="tabM" onclick="switchTab('m')" title="🐎 Race track animation">MT</button>
@@ -1918,6 +1919,7 @@ window.addEventListener('load',f);window.addEventListener('resize',f);setTimeout
 <div id="mView" style="display:none;padding:20px 28px;max-width:1300px;margin:0 auto"><div id="mContent">Loading...</div></div>
 <div id="picksView" style="display:none;padding:20px 28px;max-width:1360px;margin:0 auto"><div id="picksContent">Loading...</div></div>
 <div id="trackedView" style="display:none;padding:20px 28px;max-width:1360px;margin:0 auto"><div id="trackedContent">Loading...</div></div>
+<div id="jockeyView" style="display:none;padding:20px 28px;max-width:1500px;margin:0 auto"><div id="jockeyContent"></div></div>
 <div id="secondView" style="display:none;padding:20px 28px;max-width:1320px;margin:0 auto"><div id="secondContent"></div></div>
 <div id="labView" style="display:none;padding:20px 28px;max-width:1320px;margin:0 auto"><div id="labContent"></div></div>
 <div id="eyeView" style="display:none;padding:20px 28px;max-width:1240px;margin:0 auto"><div id="eyeContent">Loading...</div></div>
@@ -2678,6 +2680,7 @@ function switchTab(tab){
   document.getElementById('tabEye').classList.toggle('active',tab==='eye');
   document.getElementById('tabLab').classList.toggle('active',tab==='lab');
   document.getElementById('tabSecond').classList.toggle('active',tab==='second');
+  document.getElementById('tabJockeys').classList.toggle('active',tab==='jockeys');
   document.getElementById('landingView').style.display=tab==='races'?'block':'none';
   document.getElementById('detailView').style.display='none';
   document.getElementById('perfView').style.display=tab==='performance'?'block':'none';
@@ -2694,6 +2697,7 @@ function switchTab(tab){
   document.getElementById('eyeView').style.display=tab==='eye'?'block':'none';
   document.getElementById('labView').style.display=tab==='lab'&&!VIEW_ONLY?'block':'none';
   document.getElementById('secondView').style.display=tab==='second'&&!VIEW_ONLY?'block':'none';
+  document.getElementById('jockeyView').style.display=tab==='jockeys'&&!VIEW_ONLY?'block':'none';
   if(tab==='performance') renderPerformance();
   if(tab==='combos') renderCombos();
   if(tab==='trends') renderTrends();
@@ -2707,6 +2711,7 @@ function switchTab(tab){
   if(tab==='eye') window.renderEyeTab&&window.renderEyeTab();
   if(tab==='lab') window.renderEdgeLab&&window.renderEdgeLab();
   if(tab==='second') window.renderSecondTab&&window.renderSecondTab();
+  if(tab==='jockeys') window.renderJockeyTab&&window.renderJockeyTab();
   if(tab==='m') window.renderMTab&&window.renderMTab();
   else if(window.MTSim) MTSim.stop();
 }
@@ -7879,6 +7884,18 @@ function showGuide(){
       </ul>
     </div>
 
+    <div class="guide-section" style="border-left-color:#5aa2ff">
+      <h3><span class="gi">🏅</span> Jockeys: every ride since 2015</h3>
+      <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
+        <li><b>Wins vs expected</b> is the main number: actual wins against what the starting prices said, bookmaker margin taken out. +10% = 10% more wins than the prices said.</li>
+        <li><b>Rides on the card</b>: each UK and Irish ride with the jockey's record for that track, distance, going, trainer and horse, using earlier results only.</li>
+        <li><b>Who with</b>: "With others" is the same trainer with every other jockey. <b>Riding style</b> is set against all jockeys on the same style.</li>
+        <li><b>Cross Lab</b>: any two factors, plus a third as a filter. Click a square to see its rides. It also says how many squares luck alone would flag.</li>
+        <li>Under 20 rides is faded. Colour needs 50+ rides and a gap bigger than luck. Most crosses are luck: use them as context, not as bets.</li>
+        <li>Updated by every Fetch Results and Fetch Racecard. Display only: never changes scores, picks, segments or Ledger stakes. Private: hidden on the public site.</li>
+      </ul>
+    </div>
+
     <!-- LAYOUT NOTES -->
     <div class="guide-section" style="border-left-color:#9ca3af">
       <h3><span class="gi">🧩</span> Layout notes</h3>
@@ -11188,12 +11205,14 @@ function getCourseSpecialistBadge(r, race){
 
 /* ==================== CONNECTION CHANGE DETECTOR ==================== */
 // Detects jockey/trainer changes: compares today vs last race only
+// same person, other spelling: "Kieran ONeill" (results before mid-May 2026) = "Kieran O'Neill", "Mr Alan O'Sullivan" = "Alan O'Sullivan"
+function connKey(s){const C=connKey.c||(connKey.c=new Map()),k=s||'';let v=C.get(k);if(v===undefined)C.set(k,v=k.trim().toLowerCase().replace(/^(mr|mrs|miss|ms|dr|sir)\.?\s+/,'').replace(/['’.\s-]/g,''));return v}
 function detectConnectionChange(runner){
   const hist=window._allHistory||window._resultsHistory; // horse/venue-level: both engines (UK + Irish)
   if(!hist||!hist.races||!hist.races.length) return null;
   const horseName=(runner.name||'').trim().toLowerCase();
-  const todayJockey=(runner.jockey||'').trim().toLowerCase();
-  const todayTrainer=(runner.trainer||'').trim().toLowerCase();
+  const todayJockey=connKey(runner.jockey);
+  const todayTrainer=connKey(runner.trainer);
   if(!horseName) return null;
   // Find this horse's most recent logged result
   let lastRun=null;
@@ -11207,9 +11226,9 @@ function detectConnectionChange(runner){
   });
   if(!lastRun) return null;
   const changes={jockey:null,trainer:null};
-  if(lastRun.jockey&&lastRun.jockey.toLowerCase()!==todayJockey)
+  if(lastRun.jockey&&connKey(lastRun.jockey)!==todayJockey)
     changes.jockey={from:lastRun.jockey,to:runner.jockey||'?'};
-  if(lastRun.trainer&&lastRun.trainer.toLowerCase()!==todayTrainer)
+  if(lastRun.trainer&&connKey(lastRun.trainer)!==todayTrainer)
     changes.trainer={from:lastRun.trainer,to:runner.trainer||'?'};
   if(!changes.jockey&&!changes.trainer) return null;
   return changes;
@@ -11219,7 +11238,7 @@ function detectConnectionChange(runner){
 function getConnectionStats(name,type){
   const hist=window._allHistory||window._resultsHistory; // horse/venue-level: both engines (UK + Irish)
   if(!hist||!hist.races) return {runs:0,wins:0,places:0,winPct:0,placePct:0};
-  const n=(name||'').trim().toLowerCase();
+  const n=connKey(name);
   if(!n) return {runs:0,wins:0,places:0,winPct:0,placePct:0};
   let runs=0,wins=0,places=0;
   hist.races.forEach(race=>{
@@ -11227,7 +11246,7 @@ function getConnectionStats(name,type){
     const pl=fs<=4?1:fs<=7?2:fs<=15?3:4;
     race.results.forEach(r=>{
       if(r.non_runner||r.pull_out||!r.finish_pos) return;
-      const val=type==='jockey'?(r.jockey||'').trim().toLowerCase():(r.trainer||'').trim().toLowerCase();
+      const val=connKey(type==='jockey'?r.jockey:r.trainer);
       if(val===n){
         runs++;
         if(r.finish_pos===1) wins++;
@@ -14613,7 +14632,7 @@ window.toggleTheme=function(){
   // dark text sitting on a cream/sand surface (e.g. the Log bet button) must stay dark
   function onKeptBg(el){for(let e=el,i=0;e&&i<6;e=e.parentElement,i++){const b=parse(getComputedStyle(e).backgroundColor);if(b&&b.a>.5)return keep(b);}return false;}
   function fix(el){
-    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.elab')||el.closest('.sop')||el.closest('.hf')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
+    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.elab')||el.closest('.sop')||el.closest('.jkt')||el.closest('.hf')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
     const cs=getComputedStyle(el);
     // background
     const bg=parse(cs.backgroundColor);
@@ -14681,7 +14700,7 @@ window.toggleTheme=function(){
   const html=document.documentElement;
   const nav=document.getElementById('phNav'), more=document.getElementById('phMore');
   if(!nav||!more) return;
-  const ICON={tabRaces:'🏇',tabPicks:'🎯',tabGolden:'⭐',tabLedger:'💷',tabPerf:'📊',tabM:'🐎',tabTracked:'👁',tabEye:'🔭',tabLab:'📐',tabSecond:'🤝'};
+  const ICON={tabRaces:'🏇',tabPicks:'🎯',tabGolden:'⭐',tabLedger:'💷',tabPerf:'📊',tabM:'🐎',tabTracked:'👁',tabEye:'🔭',tabLab:'📐',tabSecond:'🤝',tabJockeys:'🏅'};
   const label=b=>b.textContent.replace(/[^A-Za-z0-9&%' ]/g,'').replace(/\s+/g,' ').trim();
   const shown=b=>getComputedStyle(b).display!=='none';
   function build(){
@@ -14864,7 +14883,7 @@ window.phRunnerActs=function(r,race,vk,ri){
 /* ---------- More: tiles + search + glossary + install ---------- */
 const TILE={tabPerf:['📊','Prixm · ☘ Emerald · Vanta results, calendars'],tabTracks:['🗺','Track layouts, draw heat, today\'s fit'],tabEye:['🔭','Eye-catchers the data likes'],
   tabTopFinish:['🏆','Top pick story + 💎 value play'],tabTrends:['📈','Jockey / trainer form'],tabCombos:['🤝','Horse × jockey × trainer'],tabWatchback:['👁‍🗨','How the losers were beaten'],
-  tabTracked:['👁','Watchlist horses'],tabPicks:['🎯','Prixm picks of the day — full detail'],tabGolden:['⭐','Golden · Silver · Bronze record'],tabM:['🐎','Race replay with silks'],tabLedger:['💷','Money tracker'],tabSecond:['🤝','2nd opinion, best 2 a day, trends'],tabLab:['📐','Our picks against the Betfair price'],tabRaces:['🏇','Today\'s races']};
+  tabTracked:['👁','Watchlist horses'],tabPicks:['🎯','Prixm picks of the day — full detail'],tabGolden:['⭐','Golden · Silver · Bronze record'],tabM:['🐎','Race replay with silks'],tabLedger:['💷','Money tracker'],tabSecond:['🤝','2nd opinion, best 2 a day, trends'],tabJockeys:['🏅','Every ride since 2015, any cross'],tabLab:['📐','Our picks against the Betfair price'],tabRaces:['🏇','Today\'s races']};
 window.phBuildMore=function(rest){
   const lbl=b=>b.textContent.replace(/[^A-Za-z0-9&%' ]/g,'').replace(/\s+/g,' ').trim();
   return `<div class="phm-search" onclick="phSearch()">🔍 Search horse, track, jockey…</div>
@@ -14906,7 +14925,7 @@ const html=document.documentElement;
 const isPh=()=>window.matchMedia&&matchMedia('(max-width:700px)').matches;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cname=c=>(c||'').replace(/\s*\((?:FR|IRE|GB|AW)\)/gi,'').toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
-const TITLES={second:'2nd Opinion',emerald:'Performance',vanta:'Performance',races:'Today',performance:'Performance',combos:'Combos',trends:'Trends',golden:'Golden',tracks:'Tracks',topfinish:'Top Finish',watchback:'Watchback',tracked:'Tracked',picks:'Prixm Picks',eye:'Model',ledger:'Ledger',m:'MT Replay',lab:'Edge Lab'};
+const TITLES={second:'2nd Opinion',jockeys:'Jockeys',emerald:'Performance',vanta:'Performance',races:'Today',performance:'Performance',combos:'Combos',trends:'Trends',golden:'Golden',tracks:'Tracks',topfinish:'Top Finish',watchback:'Watchback',tracked:'Tracked',picks:'Prixm Picks',eye:'Model',ledger:'Ledger',m:'MT Replay',lab:'Edge Lab'};
 function setTitle(tab){const t=document.getElementById('phTitleT'),s=document.getElementById('phTitleS');if(!t)return;
   t.textContent=TITLES[tab]||'Prixm';
   if(s)s.textContent=window.D&&D.date?new Date(D.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';
@@ -14917,7 +14936,7 @@ function measure(){const h=document.querySelector('.hdr'),q=document.getElementB
 window.addEventListener('resize',measure);
 // wrap global navigation so the app bar / race screen follow it
 const _sw=window.switchTab;window.switchTab=function(tab){const r=_sw.apply(this,arguments);html.classList.toggle('ph-race',tab==='races'&&!!st.openRace&&document.getElementById('detailView').style.display!=='none');setTitle(tab);return r;};
-const ID2TAB={tabRaces:'races',tabPerf:'performance',tabCombos:'combos',tabTrends:'trends',tabGolden:'golden',tabTracks:'tracks',tabTopFinish:'topfinish',tabWatchback:'watchback',tabTracked:'tracked',tabPicks:'picks',tabEye:'eye',tabLab:'lab',tabSecond:'second',tabLedger:'ledger',tabM:'m'};
+const ID2TAB={tabRaces:'races',tabPerf:'performance',tabCombos:'combos',tabTrends:'trends',tabGolden:'golden',tabTracks:'tracks',tabTopFinish:'topfinish',tabWatchback:'watchback',tabTracked:'tracked',tabPicks:'picks',tabEye:'eye',tabLab:'lab',tabSecond:'second',tabJockeys:'jockeys',tabLedger:'ledger',tabM:'m'};
 const _or=window.openRace;window.openRace=async function(vk,ri,fromHistory){
   const was=st.openRace,dir=was&&was.vk===vk?(ri<was.ri?'l':'r'):'r';
   html.classList.add('ph-race');const r=await _or.apply(this,arguments);
@@ -15944,6 +15963,267 @@ const ACT={tab:v=>({tab:v,open:null}),day:v=>({day:v}),race:v=>({tab:'race',race
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#secondContent [data-so]');if(!b)return;const a=b.dataset.so,v=b.dataset.v;if(a==='card'){const i=v.lastIndexOf('|');switchTab('races');openRace(v.slice(0,i),+v.slice(i+1));return;}Object.assign(S,ACT[a](v));draw(a==='race'||a==='yard'||a==='tab');});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.soin;if(!k)return;const v=e.target.value.trim();if(k==='q')Object.assign(S,{q:v,open:null});else{const N=T()?Object.keys(T().yards):[],l=v.toLowerCase(),n=v&&(N.find(x=>x.toLowerCase()===l)||N.find(x=>x.toLowerCase().includes(l)));if(!n)return;Object.assign(S,{yd:n,win:null,open:null});}draw();});
 window.renderSecondTab=()=>draw();window.soGo=o=>{Object.assign(S,o);draw();};
+})();
+</script>
+
+<script>
+/* ==================== JOCKEYS TAB (every UK and Irish ride since 2015) ====================
+   Tab tabJockeys / switchTab('jockeys') / #jockeyView → window.renderJockeyTab(). Approved mockup mockups/jockey_tab_mockup.html (2026-12-25).
+   Data (private, gitignored, hidden in VIEW_ONLY): jockey_data/index.js + card.js on first open, then one file per jockey when that jockey is picked.
+   Engine: engine/jockey_lab.py (Fetch Results + Fetch Racecard). A new factor = one line in DIM: tables, Cross Lab, Compare and the search follow.
+   "Vs expected" = wins against what the starting prices said, margin out. Pure reads: never changes scores, picks, segments or stakes. */
+(function(){
+'use strict';
+const CSS=`
+.jkt{--bg:#f0ede8;--card:#fff;--card2:#faf8f3;--line:#e7e3da;--line2:#cfc9bb;--ink:#1d1b17;--mut:#6b665c;--acc:#8a6d3b;--good:#0a8264;--bad:#c24e1f;--goodT:#086a52;--badT:#a83f14;--zero:#ece8de;--exp:#2563eb;--g:10,130,100;--b:194,78,31;--on:#fff;--ff:'Segoe UI',system-ui,sans-serif;--fd:'Segoe UI',system-ui,sans-serif;--dw:700;--dls:0;--r:8px}
+html[data-theme="nothing"] .jkt{--bg:#0a0a0a;--card:#111;--card2:#171717;--line:#232323;--line2:#3a3a3a;--ink:#f5f2eb;--mut:#a09a91;--acc:#c8b89a;--good:#2f9e83;--bad:#d9693b;--goodT:#6fcfb6;--badT:#f0946c;--zero:#242424;--exp:#5aa2ff;--g:47,158,131;--b:217,105,59;--on:#0a0a0a;--ff:'DM Mono',ui-monospace,monospace;--fd:'Bebas Neue','DM Mono',sans-serif;--dw:400;--dls:.03em;--r:2px;color-scheme:dark}
+.jkt *{box-sizing:border-box}
+.jkt{color:var(--ink);font:13px/1.45 var(--ff)}
+.jkt button,.jkt select,.jkt input{font:inherit;color:inherit}
+.jkt button{cursor:pointer}
+.jkt :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.jkt .btn{background:none;border:1px solid var(--line2);border-radius:var(--r);padding:5px 11px}
+.jkt .btn:hover{border-color:var(--ink)}
+.jkt .btn.on{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.jkt .wrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;padding:0 0 40px}
+.jkt .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.jkt h1,.jkt h2{font-family:var(--fd);font-weight:var(--dw);letter-spacing:var(--dls);margin:0}
+.jkt h1{font-size:34px;line-height:1.05}
+.jkt h2{font-size:19px}
+.jkt .note{color:var(--mut);font-size:12px;margin:3px 0 10px;max-width:80ch}
+.jkt .mut{color:var(--mut)}
+.jkt .filters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px}
+.jkt .seg{display:flex;flex-wrap:wrap;gap:4px}
+.jkt .side{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);display:flex;flex-direction:column;padding:12px}
+.jkt .side input,.jkt .in{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:var(--r);padding:7px 9px}
+.jkt .in{width:auto;max-width:100%}
+.jkt .side .seg{margin:8px 0}
+.jkt .side .btn{padding:3px 8px;font-size:12px}
+.jkt .jl{overflow:auto;margin:0 -12px;padding:0 6px}
+.jkt .jl h3{font-size:12px;font-weight:500;color:var(--mut);margin:10px 6px 4px}
+.jkt .jr{display:grid;grid-template-columns:1fr auto;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-radius:var(--r);padding:6px}
+.jkt .jr:hover{background:var(--card2)}
+.jkt .jr.on{background:var(--card2);box-shadow:inset 0 0 0 1px var(--line2)}
+.jkt .jr small{color:var(--mut)}
+.jkt .jr small:last-child,.jkt .jr span+span{text-align:right}
+.jkt .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.jkt .kp div{background:var(--card);padding:10px 12px}
+.jkt .kp b{display:block;font:var(--dw) 25px/1.1 var(--fd)}
+.jkt .kp small{color:var(--mut);font-size:12px}
+.jkt .tabs{scrollbar-width:none;display:flex;gap:2px;overflow:auto;border-bottom:1px solid var(--line2);margin:16px 0}
+.jkt .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;color:var(--mut);white-space:nowrap}
+.jkt .tabs button.on{color:var(--ink);border-color:var(--acc)}
+.jkt .tabs button:hover{color:var(--ink)}
+.jkt .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jkt .full{grid-column:1/-1}
+.jkt .sc{overflow-x:auto}
+.jkt table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.jkt th{font-weight:500;color:var(--mut);font-size:12px;text-align:right;padding:4px 7px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.jkt th button{background:none;border:0;padding:0;color:inherit}
+.jkt th button:hover,.jkt th.s button{color:var(--ink)}
+.jkt th.s button:after{content:' ↓'}
+.jkt td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.jkt th:first-child,.jkt td:first-child,.jkt .l{text-align:left!important}
+.jkt tr.c{cursor:pointer}
+.jkt tr.c:hover td{background:var(--card2)}
+.jkt tr.thin td{color:var(--mut)}
+.jkt td:first-child{max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.jkt .dv{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}
+.jkt .dv svg{flex:none}
+.jkt .dv span{min-width:42px}
+.jkt .G{color:var(--goodT)}
+.jkt .B{color:var(--badT)}
+.jkt .tag{display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:var(--r);padding:0 5px;margin-left:6px}
+.jkt .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.jkt .fact{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;text-align:left}
+.jkt .fact:hover{background:var(--card2)}
+.jkt .fact small{display:block;color:var(--mut)}
+.jkt .ride{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 20px}
+.jkt .ride+.ride{margin-top:12px}
+.jkt .ride h2 small{color:var(--mut);font-size:.75em}
+.jkt .ctx{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.jkt .ctx button{background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-align:left;padding:8px 10px}
+.jkt .ctx button:hover{background:var(--card2)}
+.jkt .ctx small{display:block;color:var(--mut)}
+.jkt .ctx b{font-weight:500}
+.jkt .hm td,.jkt .hm th{border:0;text-align:center;padding:0}
+.jkt .hm th{padding:4px 3px;white-space:normal;vertical-align:bottom;line-height:1.2}
+.jkt .hm th:first-child{max-width:170px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.jkt .hm button{display:block;width:100%;min-width:50px;height:38px;border:0;background:var(--zero);padding:0;line-height:1.2}
+.jkt .hm{border-collapse:separate;border-spacing:2px}
+.jkt .hm button small{display:block;font-size:10.5px;opacity:.85}
+.jkt .hm button.thin{background:none!important;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}
+.jkt .hm button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.jkt .hm button.k{box-shadow:inset 0 0 0 2px var(--ink)}
+.jkt .key{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mut);font-size:12px;margin-top:8px}
+.jkt .key i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px}
+.jkt .lab{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+.jkt .lab label{font-size:12px;color:var(--mut)}
+.jkt .lab select,.jkt .lab input{display:block;color:var(--ink);margin-top:3px}
+.jkt dialog{border:1px solid var(--line2);background:var(--card);color:var(--ink);width:min(1000px,94vw);max-height:86vh;padding:18px;border-radius:var(--r)}
+.jkt dialog::backdrop{background:rgba(0,0,0,.6)}
+.jkt dialog .x{float:right}
+.jkt .jk-tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--on);padding:5px 9px;font-size:12px;border-radius:var(--r);display:none;z-index:9;white-space:pre-line}
+.jkt svg text{fill:var(--mut);font:11px var(--ff)}
+.jkt .pick{display:none}
+@media(max-width:900px){.jkt .wrap{grid-template-columns:minmax(0,1fr);padding:12px 12px 50px;gap:10px}
+.jkt .side{display:none}
+.jkt .pick{display:block;margin-bottom:10px;width:100%}
+.jkt .grid,.jkt .facts,.jkt .ride{grid-template-columns:minmax(0,1fr)}
+.jkt .kp{grid-template-columns:repeat(2,1fr)}
+.jkt .kp div:last-child:nth-child(odd){grid-column:1/-1}
+.jkt .ctx{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jkt .lab label{flex:1 1 40%}
+.jkt .lab select,.jkt .lab input{width:100%}
+.jkt #main .card>.seg:not(:last-child){flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+.jkt #main .card>.seg .btn{white-space:nowrap}
+.jkt .btn{min-height:36px}
+.jkt .card{padding:13px 11px}
+.jkt td:first-child{max-width:140px}
+.jkt td,.jkt th{padding:6px 5px}
+.jkt .dv svg{width:44px}
+.jkt .hm th:first-child{max-width:105px}
+}
+.jkt th,.jkt td{background:none;color:inherit;text-transform:none;letter-spacing:0}.jkt th{color:var(--mut)}.jkt tr.thin td{color:var(--mut)}.jkt tr.c:hover td{background:var(--card2)}
+.jkt button,.jkt input,.jkt select{font-family:inherit;line-height:1.45}.jkt .btn{color:var(--ink)}.jkt .btn.on{color:var(--on)}.jkt .side .jr{color:var(--ink)}
+.jkt .side{top:calc(var(--stickyTop,0px) + 60px);max-height:calc(100vh - var(--stickyTop,0px) - 76px)}
+@media(max-width:900px){.jkt .side.open{display:flex;position:static;max-height:60vh}.jkt .wrap{padding:0 0 40px}}
+`;
+const ROOT=()=>document.getElementById('jockeyContent'),$=s=>ROOT().querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={j:null,per:2,code:0,tab:'over',q:'',ls:'w',sort:{},all:{},cr:'trk',cc:'tr',cf:'',cv:'',met:'x',b:null,bd:'going',lq:'',lr:'all',lp:0,show:false,scan:null,open:false};
+let IX=null,T0=0,BY={};const RD={},WAIT={};
+const cardOK=()=>{const c=window._jkCard;return c&&typeof D!=='undefined'&&D&&c.date===D.date?c:null},cardOf=j=>{const c=cardOK();return c&&c.rides[j]||null};
+const script=(src,ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)};
+const PD=[30,365,1095,99999],PN=['30 days','12 months','3 years','Since 2015'],CN=['All','Flat','Jumps'],_=0;
+const day0=Date.UTC(2015,0,1),dt=d=>new Date(day0+d*864e5),MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),fd=d=>{const x=dt(d);return x.getUTCDate()+' '+MON[x.getUTCMonth()]+' '+String(x.getUTCFullYear()).slice(2)};
+const decode=R=>{let a=0;R.d=R.d.map(x=>a+=x);const D=R.d.map(dt);R.mo=D.map(x=>x.getUTCMonth());R.yr=D.map(x=>x.getUTCFullYear());return R};
+/* one jockey's file: fetched the first time that jockey is opened, then kept */
+function need(j,then){if(RD[j])return true;if(WAIT[j]){WAIT[j].push(then);return false}WAIT[j]=[then];const end=()=>{const w=WAIT[j];delete WAIT[j];w.forEach(f=>f())};
+ script(`jockey_data/j_${encodeURIComponent(j)}.js?v=${IX.v||T0}`,()=>{RD[j]=(window._jkR||{})[j]?decode(window._jkR[j]):{err:1};if(window._jkR)delete window._jkR[j];end()},()=>{RD[j]={err:1};end()});return false}
+const TY=['All-weather','Turf flat','Hurdle','Chase','Bumper'],GO=[null,'Standard (AW)','Good to firm','Good','Good to soft','Soft','Heavy'],LV=['Ireland, no class','Group/Grade 1','Group/Grade 2-3','Listed','Class 1-1','Class 2','Class 3','Class 4','Class 5','Class 6'],SY=[null,'Led','Prominent','Midfield','Held up'],QY=[null,'First ride on the horse','Kept the ride','Back on after a break'];
+LV[4]='Class 1, other';
+const TR=['5f-6f','7f-1m','1m1f-1m3f','1m4f-1m6f','1m7f+','Jumps under 2m2f','Jumps 2m2f-2m7f','Jumps 3m+'];
+const trip=(R,i)=>{const f=R.f[i]/2;if(!f)return null;return R.k[i]>1?(f<18?5:f<23.5?6:7):f<6.9?0:f<8.9?1:f<11.9?2:f<14.9?3:4};
+const PB=['Odds-on','Evens to 2/1','9/4 to 4/1','9/2 to 8/1','17/2 to 16/1','Bigger than 16/1'],pb=s=>!s?null:s<200?0:s<=300?1:s<=500?2:s<=900?3:s<=1700?4:5;
+const DIM={trk:['Track',(R,i)=>R.S.crs[R.c[i]]],type:['Race type',(R,i)=>R.k[i],TY],going:['Going',(R,i)=>R.g[i]||null,GO],trip:['Distance',trip,TR],cls:['Class',(R,i)=>R.l[i]||(R.ir[i]?0:null),LV],hc:['Handicap',(R,i)=>R.h[i],['Not a handicap','Handicap']],field:['Field size',(R,i)=>R.n[i]<5?0:R.n[i]<8?1:R.n[i]<12?2:R.n[i]<16?3:4,['2-4 runners','5-7 runners','8-11 runners','12-15 runners','16+ runners']],draw:['Stall',(R,i)=>R.k[i]>1||!R.w[i]||R.n[i]<6||R.w[i]>R.n[i]?null:Math.min(2,Math.floor((R.w[i]-1)/R.n[i]*3)),['Low stalls','Middle stalls','High stalls']],
+tr:['Trainer',(R,i)=>R.S.tr[R.tr[i]]],own:['Owner',(R,i)=>R.S.own[R.ow[i]]],hor:['Horse',(R,i)=>R.S.hor[R.hr[i]]],
+qy:['Ride status',(R,i)=>R.q[i]||null,QY],from:['Took over from',(R,i)=>R.x[i]>=0&&R.S.jk[R.x[i]]?R.S.jk[R.x[i]]:null],sty:['Riding style',(R,i)=>R.y[i]||null,SY],price:['Price',(R,i)=>pb(R.s[i]),PB],fav:['Market position',(R,i)=>!R.r[i]?null:Math.min(R.r[i],5)-1,['Favourite','2nd favourite','3rd favourite','4th favourite','5th+ favourite']],
+rest:['Days since last run',(R,i)=>{const u=R.u[i];return u<0?0:u<8?1:u<31?2:u<91?3:4},['Horse debut','Off 7 days or less','Off 8-30 days','Off 31-90 days','Off over 90 days']],age:['Horse age',(R,i)=>R.a[i]>1?Math.min(R.a[i],10)-2:null,['2yo','3yo','4yo','5yo','6yo','7yo','8yo','9yo','10yo+']],month:['Month',(R,i)=>R.mo[i],MON],year:['Season',(R,i)=>R.yr[i]],eng:['Our score rank',(R,i)=>R.z[i]?Math.min(R.z[i],4)-1:null,['Our top pick','Our 2nd','Our 3rd','Our 4th or lower']]};
+const nm=(d,k)=>DIM[d][2]?DIM[d][2][k]:k;
+let memo={};
+const idx=(j,per=S.per,code=S.code)=>{const k=j+'|'+per+'|'+code;if(memo[k])return memo[k];const R=RD[j],o=[];for(let i=0;i<R.d.length;i++)if(R.d[i]<T0&&R.d[i]>=T0-PD[per]&&(!code||(code===2)===(R.k[i]>1)))o.push(i);return memo[k]=o};
+const places=(R,i)=>R.p[i]>0&&R.p[i]<=(R.n[i]<5?1:R.n[i]<8?2:R.n[i]<16?3:4);
+const pay=(R,i)=>R.s[i]/((R.dh||[]).includes(i)?200:100)-1;          // dead heat pays half the odds
+function ag(R,I){let n=I.length,w=0,a=0,e=0,v=0,pl=0,pr=0;for(const i of I){const W=R.p[i]===1;if(W)w++;if(places(R,i))pl++;if(R.s[i])pr+=W?pay(R,i):-1;if(R.e[i]>=0){const x=R.e[i]/1000;e+=x;v+=x*(1-x);if(W)a++}}return{n,w,a,e,v,pl,pr,x:e>=.5?a/e-1:null,z:v>0?(a-e)/Math.sqrt(v):0}}
+const blk=b=>({n:b[0],w:b[1],a:b[2],e:b[3],pl:b[4],pr:b[5],x:b[3]>=.5?b[2]/b[3]-1:null,z:b[3]?(b[2]-b[3])/Math.sqrt(b[3]*.87):0});
+const sig=a=>a.n>=50&&Math.abs(a.z)>=2?(a.z>0?1:-1):0;
+const pc=(a,b)=>b?Math.round(a/b*100)+'%':'',xs=x=>x==null?'':(Math.round(x*100)>0?'+':Math.round(x*100)<0?'−':'')+Math.abs(Math.round(x*100))+'%',mo=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(Math.abs(x)<10?1:0),cl=a=>sig(a)>0?'G':sig(a)<0?'B':'';
+const tag=a=>sig(a)?`<span class="tag ${cl(a)}">${sig(a)>0?'Strong':'Weak'}</span>`:'';
+const bar=(x,thin)=>{if(x==null)return'';const L=Math.min(1,Math.abs(x)/.6)*28;return`<svg width="48" height="12" viewBox="0 0 60 12" aria-hidden="true"><rect x="29.5" width="1" height="12" fill="var(--line2)"/><rect x="${x>=0?31:29-L}" y="2" width="${Math.max(1,L)}" height="8" rx="1.5" fill="var(--${x>=0?'good':'bad'})" opacity="${thin?.35:1}"/></svg>`};
+const dv=a=>`<span class="dv ${cl(a)}">${bar(a.x,a.n<20)}<span>${xs(a.x)}</span></span>`;
+const tipA=a=>`${a.a} wins, price said ${a.e.toFixed(1)}`;
+function grp(j,I,d){const R=RD[j],f=DIM[d][1],m=new Map();for(const i of I){const k=f(R,i);if(k==null)continue;const x=m.get(k);x?x.push(i):m.set(k,[i])}return[...m].map(([k,I])=>({k,I,...ag(R,I)}))}
+// click-through registry: every row, cell and fact opens the rides behind it
+let REG=[];const reg=(t,I,j=S.j)=>REG.push([t,I,j])-1;
+function table(d,o={}){const j=o.j??S.j,I=o.I||idx(j),id=o.id||d;let g=grp(j,I,d);if(o.not)g=g.filter(r=>!o.not(r.k));const fixed=!!DIM[d][2]||d==='year',s=S.sort[id]||(fixed?'':'n');
+ g.sort(s===''?(a,b)=>a.k-b.k:s==='x'?(a,b)=>(b.n>=20)-(a.n>=20)||(b.x??-9)-(a.x??-9):s==='wp'?(a,b)=>(b.n>=20)-(a.n>=20)||b.w/b.n-a.w/a.n:(a,b)=>b[s]-a[s]);
+ const N=g.length,lim=S.all[id]?60:o.top||10;if(!fixed)g=g.slice(0,lim);if(!g.length)return'<p class="note">No rides for this filter.</p>';
+ const H=(k,l,t)=>`<th class="${s===k?'s':''}" title="${t||''}"><button data-a="sort" data-v="${id}|${k}">${l}</button></th>`,ex=o.extra;
+ return`<div class="sc"><table><thead><tr><th>${DIM[d][0]}</th>${H('n','Rides')}${H('w','Wins')}${H('wp','Win')}${H('pl','Placed')}${H('x','Vs expected','Wins compared with what the prices said')}${ex?`<th title="${ex[2]}">${ex[0]}</th>`:''}${H('pr','Profit','Points, 1 on each ride at SP')}</tr></thead><tbody>${g.map(r=>`<tr class="c ${r.n<20?'thin':''}" tabindex="0" data-a="open" data-v="${reg(DIM[d][0]+': '+nm(d,r.k),r.I,j)}" data-t="${tipA(r)}"><td title="${esc(nm(d,r.k))}">${esc(nm(d,r.k))}</td><td>${r.n}</td><td>${r.w}</td><td>${pc(r.w,r.n)}</td><td>${pc(r.pl,r.n)}</td><td>${dv(r)}</td>${ex?`<td>${ex[1](r)}</td>`:''}<td>${mo(r.pr)}</td></tr>`).join('')}</tbody></table></div>${!fixed&&N>(o.top||10)?`<button class="btn" style="margin-top:8px" data-a="more" data-v="${id}">${S.all[id]?'Show fewer':`Show more (${Math.min(N,60)})`}</button>`:''}`}
+const card=(t,n,b,c='')=>`<section class="card ${c}"><h2>${t}</h2>${n?`<p class="note">${n}</p>`:'<div style="height:8px"></div>'}${b}</section>`;
+function streak(R,I){let cur=0,best=0,run=0,y={};for(const i of I){if(R.p[i]===1)run=0;else{run++;best=Math.max(best,run);y[R.yr[i]]=Math.max(y[R.yr[i]]||0,run)}}cur=run;const v=Object.values(y).sort((a,b)=>a-b);return{cur,best,mid:v.length?v[Math.floor(v.length/2)]:0}}
+function head(){const L=BY[S.j],R=RD[S.j],I=idx(S.j),a=ag(R,I),st=streak(R,I);
+ const k=(b,s,c='',t='')=>`<div title="${t}"><b class="${c}">${b}</b><small>${s}</small></div>`;
+ return`<section class="card"><h1>${esc(L[1])}</h1><p class="note" style="margin-bottom:0">${PN[S.per]}, ${CN[S.code]==='All'?'all codes':CN[S.code].toLowerCase()}, UK and Ireland, results up to ${fd(T0-1)}.</p><div class="kp">${k(a.n,'rides')}${k(a.w,'wins')}${k(pc(a.w,a.n)||'0%','won')}${k(pc(a.pl,a.n)||'0%','placed')}${k(xs(a.x)||'n/a',`wins vs expected (${a.a} vs ${a.e.toFixed(0)})`,cl(a),'Expected = what the starting prices said, bookmaker margin removed')}${k(mo(a.pr),'points profit at SP')}${st?k(st.cur,`losing run now (longest ${st.best}, usual worst in a season ${st.mid})`):''}</div></section>`}
+const LSORT={w:['Wins',a=>a.w],f:['Form',a=>a.x??-9],v:['Value',a=>a.x??-9]};
+function side(){const q=S.q.toLowerCase(),c=S.code,rows=IX.list.map(L=>({L,a:blk(L[2][S.ls==='f'?0:S.per][c]),t:(cardOf(L[0])||{t:[]}).t.length})).filter(r=>r.a.n>0&&(!q||r.L[1].toLowerCase().includes(q))&&(S.ls!=='t'||r.t));
+ const mn=S.ls==='f'?20:S.ls==='v'?50:0;rows.sort((x,y)=>S.ls==='w'||S.ls==='t'?y.a.w-x.a.w:(y.a.n>=mn)-(x.a.n>=mn)||LSORT[S.ls][1](y.a)-LSORT[S.ls][1](x.a));
+ const row=r=>`<button class="jr ${r.L[0]===S.j?'on':''}" data-a="j" data-v="${r.L[0]}"><span>${esc(r.L[1])}</span><span>${r.a.w}/${r.a.n}</span><small>${r.t?`${r.t} ride${r.t>1?'s':''} on the card`:''}</small><small class="${cl(r.a)}">${r.a.n>=20?xs(r.a.x):''}</small></button>`;
+ $('.side').className='card side'+(S.open?' open':'');
+ $('.side').innerHTML=`<input id="jkq" placeholder="Search ${IX.list.length} jockeys" value="${esc(S.q)}" aria-label="Search jockeys"><div class="seg">${Object.entries({w:'Wins',f:'Hot now',v:'Value',...(cardOK()&&Object.keys(cardOK().rides).length?{t:'On the card'}:{})}).map(([k,l])=>`<button class="btn ${S.ls===k?'on':''}" data-a="ls" data-v="${k}">${l}</button>`).join('')}</div><p class="note" style="margin:0 0 6px">${S.ls==='f'?'Last 30 days, 20+ rides first':S.ls==='v'?PN[S.per]+', 50+ rides first':PN[S.per]}. Wins/rides, then wins vs expected.</p><div class="jl">${rows.slice(0,150).map(row).join('')||'<p class="note" style="margin:6px">None match.</p>'}${rows.length>150?`<p class="note" style="margin:6px">First 150 of ${rows.length}. Search for the rest.</p>`:''}</div>`}
+/* charts */
+let PT=null;
+function rolling(){const R=RD[S.j],all=idx(S.j,3),I=idx(S.j);if(I.length<30)return'<p class="note">Too few rides in this period for a form line.</p>';const src=S.code?all:idx(S.j,3),st=src.indexOf(I[0]),W=S.per===0?50:100,pt=[];let step=Math.max(1,Math.floor(I.length/240));for(let p=Math.max(st,W-1);p<src.length;p+=step){let w=0,e=0,m=0;for(let q=p-W+1;q<=p;q++){const i=src[q];if(R.e[i]>=0){m++;e+=R.e[i]/1000;if(R.p[i]===1)w++}}pt.push([R.d[src[p]],w/m*100,e/m*100])}if(pt.length<2)return'<p class="note">Too few rides for a form line.</p>';
+ const w=innerWidth<900?400:900,h=230,mx=Math.ceil(Math.max(...pt.map(p=>Math.max(p[1],p[2])))/10)*10,x0=pt[0][0],x1=pt[pt.length-1][0]||x0+1,X=d=>34+(d-x0)/(x1-x0||1)*(w-124),Y=v=>12+(1-v/mx)*(h-40),ln=k=>pt.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('');
+ let g='';for(let v=0;v<=mx;v+=10)g+=`<line x1="34" x2="${w-90}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="28" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;const nk=w<500?2:4;for(let k=0;k<=nk;k++){const d=Math.round(x0+(x1-x0)*k/nk);g+=`<text x="${X(d)}" y="${h-6}" text-anchor="${k?k===nk?'end':'middle':'start'}">${fd(d)}</text>`}
+ const l=pt[pt.length-1];let ya=Y(l[1]),yb=Y(l[2]);if(Math.abs(ya-yb)<14){const m=(ya+yb)/2,s=ya<=yb?1:-1;ya=m-7*s;yb=m+7*s}
+ let up='',dn='';for(let i=1;i<pt.length;i++){const[a,b]=[pt[i-1],pt[i]],da=a[1]-a[2],db=b[1]-b[2],q=(x0,w0,e0,x1,w1,e1)=>`M${x0.toFixed(1)} ${w0.toFixed(1)}L${x1.toFixed(1)} ${w1.toFixed(1)}L${x1.toFixed(1)} ${e1.toFixed(1)}L${x0.toFixed(1)} ${e0.toFixed(1)}Z`,xa=X(a[0]),xb=X(b[0]);if(da*db<0){const t=da/(da-db),xm=xa+(xb-xa)*t,ym=Y(a[1]+(b[1]-a[1])*t),l=q(xa,Y(a[1]),Y(a[2]),xm,ym,ym),k=q(xm,ym,ym,xb,Y(b[1]),Y(b[2]));if(da>0){up+=l;dn+=k}else{dn+=l;up+=k}}else{const z=q(xa,Y(a[1]),Y(a[2]),xb,Y(b[1]),Y(b[2]));if(da+db>=0)up+=z;else dn+=z}}
+ PT={pt,X,Y,w,W};return`<svg id="roll" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Rolling win rate against expected">${g}<path d="${up}" fill="var(--good)" opacity=".5"/><path d="${dn}" fill="var(--bad)" opacity=".5"/><path d="${ln(2)}" fill="none" stroke="var(--exp)" stroke-width="2"/><path d="${ln(1)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><text x="${w-84}" y="${ya+4}" style="fill:var(--ink)">Won ${l[1].toFixed(0)}%</text><text x="${w-84}" y="${yb+4}">Expected ${l[2].toFixed(0)}%</text><line id="xh" y1="12" y2="${h-28}" stroke="var(--ink)" stroke-width="1" visibility="hidden"/></svg><div class="key"><span><i style="background:var(--ink)"></i>Win % over last ${W} rides</span><span><i style="background:var(--exp)"></i>What the prices said</span><span><i style="background:var(--good)"></i>Winning more than expected</span><span><i style="background:var(--bad)"></i>Winning less</span></div>`}
+function cum(){const R=RD[S.j],I=idx(S.j).filter(i=>R.s[i]);if(I.length<20)return'';let t=0;const v=I.map(i=>[R.d[i],t+=R.p[i]===1?pay(R,i):-1]),w=innerWidth<900?400:900,h=200,lo=Math.min(0,...v.map(a=>a[1])),hi=Math.max(0,...v.map(a=>a[1])),X=i=>50+i/(v.length-1)*(w-130),Y=a=>10+(hi-a)/(hi-lo||1)*(h-36),st=Math.max(1,Math.floor(v.length/400)),q=v.map((a,i)=>[i,a[1]]).filter((a,i)=>i%st===0||i===v.length-1);
+ return`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Running profit at SP"><line x1="50" x2="${w-80}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)"/><text x="44" y="${Y(0)+4}" text-anchor="end">0</text><text x="44" y="${Y(lo)+4}" text-anchor="end">${lo<-5?Math.round(lo):''}</text><path d="${q.map((a,i)=>(i?'L':'M')+X(a[0]).toFixed(1)+' '+Y(a[1]).toFixed(1)).join('')}" fill="none" stroke="var(--acc)" stroke-width="2"/><text x="${w-74}" y="${Y(t)+4}" style="fill:var(--ink)">${mo(t)} pts</text><text x="50" y="${h-4}">${fd(v[0][0])}</text><text x="${w-80}" y="${h-4}" text-anchor="end">${fd(v[v.length-1][0])}</text></svg>`}
+/* heatmap */
+const METR={x:'Wins vs expected',w:'Win %',p:'Placed %',n:'Rides'};
+function cell(a,I,t,j=S.j,best=1){if(!a||!a.n)return'<td></td>';const m=S.met,thin=a.n<20,val=m==='x'?xs(a.x)||'&nbsp;':m==='w'?pc(a.w,a.n):m==='p'?pc(a.pl,a.n):a.n;let bg='';if(m==='x'&&a.x!=null){const o=Math.min(1,Math.abs(a.x)/.6);bg=`rgba(var(--${a.x>=0?'g':'b'}),${(.08+o*.62).toFixed(2)})`}else if(m!=='x'){const r=m==='w'?a.w/a.n/.35:m==='p'?a.pl/a.n/.7:a.n/best;bg=`rgba(var(--g),${(.05+Math.min(1,r)*.6).toFixed(2)})`}
+ return`<td><button class="${thin?'thin':''} ${sig(a)?'k':''}" style="background:${bg}" data-a="open" data-v="${reg(t,I,j)}" data-t="${esc(t)}\n${a.n} rides, ${a.w} wins\n${tipA(a)}">${val}<small>${m==='n'?a.w+' won':a.n}</small></button></td>`}
+const hkey=()=>`<div class="key">${S.met==='x'?'<span><i style="background:var(--good)"></i>More wins than expected</span><span><i style="background:var(--bad)"></i>Fewer</span>':''}<span><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>Bigger than luck (50+ rides)</span><span><i style="box-shadow:inset 0 0 0 1px var(--line2)"></i>Under 20 rides, no colour</span><span>${S.met==='n'?'Small number = wins':'Small number = rides'}</span></div>`;
+function cross(I,r,c,nr=14,nc=9){const j=S.j,R=RD[j],G=(d,m)=>{let g=grp(j,I,d);if(DIM[d][2]||d==='year')return g.sort((a,b)=>a.k-b.k).slice(d==='year'?-12:0);return g.sort((a,b)=>b.n-a.n).slice(0,m)};
+ const A=G(r,nr),B=G(c,nc),cm=new Map();for(const y of B)for(const i of y.I)cm.set(i,y.k);let best=1;const M=A.map(a=>{const m=new Map();for(const i of a.I){const k=cm.get(i);if(k===undefined)continue;m.has(k)?m.get(k).push(i):m.set(k,[i])}return[a,B.map(b=>{const Q=m.get(b.k);if(!Q)return null;best=Math.max(best,Q.length);return[ag(R,Q),Q]})]});
+ let big=0,hit=0;M.forEach(m=>m[1].forEach(q=>{if(q&&q[0].n>=50){big++;if(sig(q[0]))hit++}}));
+ return{big,hit,html:`<div class="sc"><table class="hm"><thead><tr><th></th>${B.map(b=>`<th>${esc(nm(c,b.k))}</th>`).join('')}</tr></thead><tbody>${M.map(([a,q])=>`<tr><th class="l" title="${esc(nm(r,a.k))}">${esc(nm(r,a.k))}</th>${q.map((z,n)=>z?cell(z[0],z[1],nm(r,a.k)+' × '+nm(c,B[n].k),j,best):'<td></td>').join('')}</tr>`).join('')}</tbody></table></div>${hkey()}`}}
+const own=(a,m)=>{const e=a.e*m;return{...a,x:e>=.5?a.a/e-1:null,z:a.v>0?(a.a-e)/Math.sqrt(a.v*m):0,e}},norm=(R,I)=>{const a=ag(R,I);return(a.a+5)/(a.e+5)};
+const halves=(R,I,m=1)=>{const h=I.length>>1,a=own(ag(R,I.slice(0,h)),m),b=own(ag(R,I.slice(h)),m);return[a,b,a.x!=null&&b.x!=null&&Math.sign(a.x)===Math.sign(b.x)]};
+const factRow=(t,s,a,I,j)=>`<button class="fact" data-a="open" data-v="${reg(t,I,j)}"><span>${esc(t)}<small>${s}</small></span><span class="${a.x>=0?'G':'B'}">${xs(a.x)}</span></button>`;
+function singles(){const R=RD[S.j],I=idx(S.j),nr=norm(R,I),o=[];let tot=0;for(const d of Object.keys(DIM)){if(['year','hor','month','sty'].includes(d))continue;for(const g of grp(S.j,I,d).map(g=>own(g,nr)))if(g.n>=50){tot++;if(sig(g))o.push([d,g])}}o.sort((a,b)=>Math.abs(b[1].z)-Math.abs(a[1].z));
+ const L=s=>o.filter(x=>sig(x[1])===s).slice(0,6).map(([d,g])=>factRow(`${DIM[d][0]}: ${nm(d,g.k)}`,`${g.w} wins from ${g.n}, own normal is ${g.e.toFixed(0)}. ${halves(R,g.I,nr)[2]?'Both halves of the period agree':'Halves of the period disagree'}`,g,g.I)).join('')||'<p class="note">Nothing clear.</p>';
+ return card('What stands out',`Set against this jockey\'s own normal in the period, price allowed for. ${tot} facts have 50+ rides: luck alone would flag about ${Math.max(1,Math.round(tot*.046))}, and ${o.length} ${o.length===1?'is':'are'} flagged. Click one to see the rides.`,`<div class="facts"><div>${L(1)}</div><div>${L(-1)}</div></div>`,'full')}
+const V={
+over(){const I=idx(S.j,Math.max(S.per,2)),keep=S.met;S.met='x';const h=cross(I,'year','month',12,12).html;S.met=keep;return`<div class="grid">${singles()}${card('Form line','Green gap = winning more than the prices said. Orange gap = winning less.',rolling(),'full')}${card('Season by season','Calendar years.',table('year',{I:idx(S.j,3)}))}${card('Jockey against our scores','Rides on UK and Irish cards we scored, since spring 2026.',table('eng'))}${card('Month by month','Wins vs expected. '+(S.per<2?'Shows 3 years, because shorter periods are too thin.':''),h,'full')}</div>`},
+today(){const H0=RD[S.j],c=cardOK(),R=cardOf(S.j);if(!c)return card('Rides on the card','','<p>Jockey records for this card are not ready. They are made by Fetch Racecard.</p>');if(!R)return card('Rides on the card','UK and Irish racing only.',`<p>${esc(BY[S.j][1])} has no rides on the ${fd(c.day)} card.</p>`);
+ const T=R.nm.map((n,i)=>[i,n,R.sc[i]]),cut=c.day,res=i=>{for(let h=H0.d.length-1;h>=0&&H0.d[h]>=cut;h--)if(H0.d[h]===cut&&H0.S.hor[H0.hr[h]]===R.S.hor[R.hr[i]])return h;return-1},any=T.some(([i])=>res(i)>=0);
+ return`<div class="filters"><span class="mut">Card of ${fd(cut)}. Records use earlier results only.</span>${any?`<button class="btn" data-a="show">${S.show?'Hide results':'Show results'}</button>`:''}</div>`+T.map(([i,name,sc])=>{const code=R.k[i]>1?2:1,H=idx(S.j,S.per,code).filter(h=>H0.d[h]<cut),same=(...ds)=>H.filter(h=>ds.every(d=>DIM[d][1](H0,h)===DIM[d][1](R,i))),horse=idx(S.j,3,0).filter(h=>H0.d[h]<cut&&H0.S.hor[H0.hr[h]]===R.S.hor[R.hr[i]]),w=S.show?res(i):-1;
+  const C=[['Track','trk'],['Distance','trip'],['Going','going'],['Trainer','tr'],['Trainer at this track','tr','trk'],['Track and distance','trk','trip'],['Class','cls'],['Ride status','qy']].filter(c=>c.slice(1).every(d=>DIM[d][1](R,i)!=null)).map(c=>{const Q=same(...c.slice(1));return[c[0],c.slice(1).map(d=>nm(d,DIM[d][1](R,i))).join(', '),Q,ag(H0,Q)]});C.push(['This horse, since 2015',R.S.hor[R.hr[i]],horse,ag(H0,horse)]);
+  const up=C.filter(c=>sig(c[3])>0),dn=C.filter(c=>sig(c[3])<0),say=[up.length&&`<span class="G">For: ${up.map(c=>c[0].toLowerCase()).join(', ')}.</span>`,dn.length&&`<span class="B">Against: ${dn.map(c=>c[0].toLowerCase()).join(', ')}.</span>`].filter(Boolean).join(' ')||'Nothing stands out either way.';
+  const out=w>=0?`<p><b>${H0.p[w]===1?'Won':H0.p[w]?`Finished ${H0.p[w]} of ${H0.n[w]}`:'Did not finish'}</b>${H0.s[w]?`, SP ${(H0.s[w]/100).toFixed(2)}`:''}</p>`:'';
+  return`<section class="card ride"><div><h2>${esc(R.S.hor[R.hr[i]])}</h2><p style="margin:4px 0">${String(Math.floor(R.t[i]/60)).padStart(2,'0')}:${String(R.t[i]%60).padStart(2,'0')} ${esc(R.S.crs[R.c[i]])}<br>${esc(R.S.tr[R.tr[i]])}</p><p class="note">${esc(name)}<br>${R.n[i]} runners${R.z[i]?`<br>Our score ${sc}, rank ${R.z[i]}`:''}${R.x[i]>=0&&R.S.jk[R.x[i]]?`<br>Takes over from ${esc(R.S.jk[R.x[i]])}`:''}</p>${out}<button class="btn" data-a="race" data-v="${esc(R.S.crs[R.c[i]])}|${R.t[i]}">Open race</button></div><div><p style="margin:0 0 8px">${say}</p><div class="ctx">${C.filter(c=>c[3].n).map(c=>`<button data-a="open" data-v="${reg(c[0]+': '+c[1],c[2])}" style="${c[3].n<20?'color:var(--mut)':''}"><small>${c[0]}: ${esc(c[1])}</small><b class="${cl(c[3])}">${c[3].w} from ${c[3].n}</b>${c[3].n>=20?` <span class="${cl(c[3])}">${xs(c[3].x)}</span>`:''}</button>`).join('')}</div></div></section>`}).join('')},
+where(){return`<div class="grid">${[['trk','Click any row to see the rides.'],['trip','Flat and jumps trips kept apart.'],['going','Official going on the day.'],['cls','Class of race.'],['type',''],['field',''],['draw','Flat, 6+ runners. Position within the field, not stall number.'],['hc',''],['rest','How long the horse had been off.'],['age','']].map(([d,n])=>card(DIM[d][0],n,table(d,{top:12}))).join('')}</div>`},
+who(){const oth=r=>{const T=IX.trainers[r.k];if(!T)return'';const b=T[S.per][S.code],n=b[0]-r.n,e=b[3]-r.e,a=b[2]-r.a;return n>=50&&e>1?`${xs(a/e-1)}`:''};
+ return`<div class="grid">${card('Trainers','"With others" is the same trainer in the same period with every other jockey. A gap between the two columns is the useful part.',table('tr',{top:15,extra:['With others',oth,'Wins vs expected for this trainer with all other jockeys, 50+ runs']}),'full')}${card('New ride or kept ride','First time on the horse, kept from its last run, or back after someone else rode.',table('qy'))}${card('Took over from','Whose seat they took. Shown when another jockey rode the horse last time.',table('from',{top:8}))}${card('Owners','',table('own',{top:10}))}${card('Horses','Most ridden first.',table('hor',{top:10}))}</div>`},
+style(){const R=RD[S.j],I=idx(S.j).filter(i=>R.y[i]&&R.e[i]>=0),B=IX.style[S.per][S.code],bn=B.reduce((a,b)=>a+b[0],0);const rows=[1,2,3,4].map(s=>{const Q=I.filter(i=>R.y[i]===s),a=ag(R,Q),b=B[s-1],bx=b[1]/b[2]-1;return{s,Q,a,b,sh:Q.length/(I.length||1),bs:b[0]/bn,bx,own:a.x==null?null:(1+a.x)/(1+bx)-1}});
+ const mxs=Math.max(...rows.map(r=>Math.max(r.sh,r.bs)),.01),cf=idx(S.j).filter(i=>(R.p[i]===1||R.p[i]===2)&&R.b[i]>=0&&R.b[i]<=50),cw=cf.filter(i=>R.p[i]===1),n=cf.length,z=n?(cw.length-n/2)/Math.sqrt(n/4):0;
+ const keep=S.met;S.met='x';const h1=cross(I,'sty','trip',4,8).html,h2=cross(I,'trk','sty',12,4).html;S.met=keep;
+ return`<div class="grid">${card('Where they sit in a race','Read from the in-running comments. Leaders win more whoever rides, so each style is set against all jockeys on the same style.',`<div class="sc"><table><thead><tr><th>Style</th><th>Rides</th><th class="l">Share of rides (thin line = all jockeys)</th><th>Win</th><th>All jockeys</th><th>Vs all jockeys, price allowed for</th></tr></thead><tbody>${rows.map(r=>`<tr class="c" tabindex="0" data-a="open" data-v="${reg('Style: '+SY[r.s],r.Q)}"><td>${SY[r.s]}</td><td>${r.a.n}</td><td class="l"><svg width="230" height="16" aria-hidden="true"><rect y="3" width="${(r.sh/mxs*170).toFixed(1)}" height="10" rx="2" fill="var(--acc)"/><rect x="${(r.bs/mxs*170).toFixed(1)}" width="2" height="16" fill="var(--ink)"/><text x="182" y="12">${pc(r.a.n,I.length)}</text></svg></td><td>${pc(r.a.w,r.a.n)}</td><td>${pc(r.b[1],r.b[0])}</td><td>${r.a.n>=20?`<span class="dv">${bar(r.own)}<span>${xs(r.own)}</span></span>`:''}</td></tr>`).join('')}</tbody></table></div>`,'full')}
+ ${card('Close finishes','First or second, half a length or less between them. An even split is 50%.',n?`<div class="kp" style="margin:0"><div><b>${cw.length} of ${n}</b><small>won</small></div><div><b class="${n>=50&&Math.abs(z)>=2?z>0?'G':'B':''}">${pc(cw.length,n)}</b><small>${n<20?'too few to judge':n>=50&&Math.abs(z)>=2?'more than luck':'within normal luck'}</small></div></div><button class="btn" style="margin-top:10px" data-a="open" data-v="${reg('Close finishes',cf)}">See these rides</button>`:'<p class="note">None in this period.</p>')}${card('Style by distance','Wins vs expected from the price.',h1)}${card('Style by track','Leaders usually beat the price in hindsight, so compare across tracks, not across styles.',h2,'full')}</div>`},
+market(){return`<div class="grid">${card('Running profit','1 point on every ride at SP. Backing any jockey blind normally loses, because the bookmaker margin is in the price.',cum(),'full')}${card('Market position','',table('fav'))}${card('Price','',table('price'))}${card('On our picks','Scored cards since spring 2026. Shows if our top picks do better with this jockey up.',table('eng'))}${(()=>{const R=RD[S.j],I=idx(S.j).filter(i=>R.z[i]===1);return card('Our top pick, by price','Same rides, split by starting price.',I.length?table('price',{I,id:'ep'}):'<p class="note">No scored rides in this period.</p>')})()}</div>`},
+lab(){const R=RD[S.j];let I=idx(S.j);const opt=(v,no)=>Object.keys(DIM).filter(d=>d!==no).map(d=>`<option value="${d}" ${d===v?'selected':''}>${DIM[d][0]}</option>`).join('');let vals='';if(S.cf){const g=grp(S.j,I,S.cf).sort(DIM[S.cf][2]?(a,b)=>a.k-b.k:(a,b)=>b.n-a.n).slice(0,60);if(!g.some(x=>String(x.k)===S.cv))S.cv=String((g[0]||{}).k);vals=`<label>Is<select class="in" data-in="cv">${g.map(x=>`<option value="${esc(x.k)}" ${String(x.k)===S.cv?'selected':''}>${esc(nm(S.cf,x.k))} (${x.n})</option>`).join('')}</select></label>`;I=I.filter(i=>String(DIM[S.cf][1](R,i))===S.cv)}
+ const X=cross(I,S.cr,S.cc),pre=[['trk','tr'],['trip','going'],['tr','qy'],['trk','sty'],['price','cls'],['tr','month'],['field','sty']];
+ return card('Cross Lab','Pick any two factors, then narrow with a third. Click a square to see its rides.',`<div class="seg">${pre.map(p=>`<button class="btn ${S.cr===p[0]&&S.cc===p[1]?'on':''}" data-a="pre" data-v="${p}">${DIM[p[0]][0]} × ${DIM[p[1]][0].toLowerCase()}</button>`).join('')}</div><div class="lab"><label>Rows<select class="in" data-in="cr">${opt(S.cr,S.cc)}</select></label><label>Columns<select class="in" data-in="cc">${opt(S.cc,S.cr)}</select></label><label>Only when<select class="in" data-in="cf"><option value="">No filter</option>${opt(S.cf)}</select></label>${vals}<label>Show<select class="in" data-in="met">${Object.entries(METR).map(([k,l])=>`<option value="${k}" ${S.met===k?'selected':''}>${l}</option>`).join('')}</select></label></div>${X.html}<p class="note" style="margin-top:10px">${X.big?`${X.big} squares have 50+ rides. Luck alone would outline about ${Math.max(1,Math.round(X.big*.046))}, and ${X.hit} ${X.hit===1?'is':'are'} outlined.`:'No square has 50+ rides, so nothing here can be called strong or weak.'}</p>`)+`<div style="height:14px"></div>`+card('Search every cross','Checks all pairs of factors and keeps those with 50+ rides, a big gap from this jockey\'s own normal, and both halves of the period agreeing. Riding style is left out, because leading flatters everyone in hindsight.',scanHTML())},
+cmp(){const j=S.j;if(!BY[S.b]||S.b===j)S.b=(IX.list.find(L=>L[0]!==j&&(blk(L[2][1][2]).n>blk(L[2][1][1]).n)===(blk(BY[j][2][1][2]).n>blk(BY[j][2][1][1]).n))||IX.list.find(L=>L[0]!==j))[0];const b=S.b,N={[j]:BY[j][1],[b]:BY[b][1]};if(!need(b,main))return'<p class="note">Loading...</p>';if(RD[b].err)return'<p>That jockey file could not be read.</p>';const A=ag(RD[j],idx(j)),B=ag(RD[b],idx(b)),d=S.bd,g1=grp(j,idx(j),d),g2=new Map(grp(b,idx(b),d).map(x=>[x.k,x]));let g=DIM[d][2]?[...new Set([...g1.map(x=>x.k),...g2.keys()])].sort((a,b)=>a-b):g1.filter(x=>g2.has(x.k)).sort((a,b)=>Math.min(b.n,g2.get(b.k).n)-Math.min(a.n,g2.get(a.k).n)).slice(0,14).map(x=>x.k);const m1=new Map(g1.map(x=>[x.k,x]));
+ const sa=streak(RD[j],idx(j)),sb=streak(RD[b],idx(b)),rows=[['Rides',x=>x.n],['Wins',x=>x.w],['Won',x=>pc(x.w,x.n)],['Placed',x=>pc(x.pl,x.n)],['Wins vs expected',x=>dv(x)],['Profit at SP',x=>mo(x.pr)]],c=(x,k,J)=>x?`<td class="${x.n<20?'mut':''}">${x.n}</td><td class="${x.n<20?'mut':''}">${pc(x.w,x.n)}</td><td>${dv(x)}</td>`:'<td></td><td></td><td></td>';
+ return card(`${esc(N[j])} and ${esc(N[b])}`,'Any two jockeys, same period and code for both.',`<div class="lab"><label>Compare with<select class="in" data-in="b">${[...IX.list].sort((x,y)=>x[1].localeCompare(y[1])).map(L=>L[0]===j?'':`<option value="${L[0]}" ${L[0]===b?'selected':''}>${esc(L[1])}</option>`).join('')}</select></label><label>Split by<select class="in" data-in="bd">${Object.keys(DIM).map(k=>`<option value="${k}" ${k===d?'selected':''}>${DIM[k][0]}</option>`).join('')}</select></label></div><div class="sc"><table><thead><tr><th></th><th>${esc(N[j])}</th><th>${esc(N[b])}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1](A)}</td><td>${r[1](B)}</td></tr>`).join('')}<tr><td>Longest losing run</td><td>${sa.best}</td><td>${sb.best}</td></tr></tbody></table></div><h2 style="margin:20px 0 6px">By ${DIM[d][0].toLowerCase()}</h2>${g.length?`<div class="sc"><table><thead><tr><th></th><th colspan="3">${esc(N[j])}</th><th colspan="3">${esc(N[b])}</th></tr><tr><th></th><th>Rides</th><th>Win</th><th>Vs expected</th><th>Rides</th><th>Win</th><th>Vs expected</th></tr></thead><tbody>${g.map(k=>`<tr><td>${esc(nm(d,k))}</td>${c(m1.get(k))}${c(g2.get(k))}</tr>`).join('')}</tbody></table></div>`:'<p class="note">Nothing in common for this split.</p>'}`)},
+log(){const R=RD[S.j],q=S.lq.toLowerCase();let I=idx(S.j).filter(i=>(S.lr==='all'||S.lr==='w'&&R.p[i]===1||S.lr==='p'&&places(R,i)||S.lr==='f'&&R.r[i]===1&&R.p[i]!==1)&&(!q||[R.S.hor[R.hr[i]],R.S.tr[R.tr[i]],R.S.crs[R.c[i]],R.S.own[R.ow[i]]].some(x=>x.toLowerCase().includes(q)))).reverse();const a=ag(R,I);
+ return card('Ride log',`${I.length} rides, ${a.w} wins, ${xs(a.x)||'n/a'} vs expected.`,`<div class="lab"><label>Search<input class="in" id="jklq" placeholder="Horse, trainer, track, owner" value="${esc(S.lq)}"></label><div class="seg">${[['all','All'],['w','Won'],['p','Placed'],['f','Beaten favourites']].map(([k,l])=>`<button class="btn ${S.lr===k?'on':''}" data-a="lr" data-v="${k}">${l}</button>`).join('')}</div></div>${rlog(S.j,I.slice(S.lp*50,S.lp*50+50))}<div class="seg" style="margin-top:10px;align-items:center"><button class="btn" data-a="lp" data-v="-1" ${S.lp?'':'disabled'}>Newer</button><span class="mut">Page ${S.lp+1} of ${Math.max(1,Math.ceil(I.length/50))}</span><button class="btn" data-a="lp" data-v="1" ${(S.lp+1)*50<I.length?'':'disabled'}>Older</button></div>`)}};
+function rlog(j,I){const R=RD[j];return`<div class="sc"><table><thead><tr><th>Horse</th><th>Date</th><th class="l">Track</th><th class="l">Race</th><th class="l">Trainer</th><th>SP</th><th>Finish</th><th class="l">Style</th><th>Our rank</th></tr></thead><tbody>${I.map(i=>{const f=R.f[i]/2,m=Math.floor(f/8),r=f%8;return`<tr><td>${esc(R.S.hor[R.hr[i]])}</td><td>${fd(R.d[i])}</td><td class="l">${esc(R.S.crs[R.c[i]])}</td><td class="l">${TY[R.k[i]]} ${f?(m?m+'m':'')+(r?(''+r).replace('.5','½').replace(/^0½/,'½')+'f':''):''}${GO[R.g[i]]?', '+GO[R.g[i]].toLowerCase().replace(' (aw)',''):''}</td><td class="l">${esc(R.S.tr[R.tr[i]])}</td><td>${R.s[i]?(R.s[i]/100).toFixed(2):''}</td><td class="${R.p[i]===1?'G':''}">${R.p[i]?R.p[i]===1?'Won':R.p[i]+' of '+R.n[i]:'DNF'}</td><td class="l">${SY[R.y[i]]||''}</td><td>${R.z[i]||''}</td></tr>`}).join('')}</tbody></table></div>`}
+function scan(){const j=S.j,R=RD[j],I=idx(j),nr=norm(R,I),D=Object.keys(DIM).filter(d=>!['hor','year','month','from','sty'].includes(d)),K=D.map(d=>I.map(i=>DIM[d][1](R,i)));let t=0;const o=[],skip=new Set(['price|fav','trk|type','going|type','trip|type','tr|own','type|trip','type|going']);
+ for(let a=0;a<D.length;a++)for(let b=a+1;b<D.length;b++){if(skip.has(D[a]+'|'+D[b])||skip.has(D[b]+'|'+D[a]))continue;const m=new Map();for(let n=0;n<I.length;n++){const x=K[a][n],y=K[b][n];if(x==null||y==null)continue;const k=x+'\u0001'+y;m.has(k)?m.get(k).push(I[n]):m.set(k,[I[n]])}for(const[k,Q]of m){if(Q.length<50)continue;t++;const g=own(ag(R,Q),nr);if(Math.abs(g.z)<2.6)continue;const h=halves(R,Q,nr);if(!h[2])continue;const[x,y]=k.split('\u0001');o.push({t:`${nm(D[a],x)} × ${nm(D[b],y)}`,g,Q,h})}}
+ o.sort((a,b)=>Math.abs(b.g.z)-Math.abs(a.g.z));return{key:j+'|'+S.per+'|'+S.code,t,o}}
+function scanHTML(){const c=S.scan;if(!c||c.key!==S.j+'|'+S.per+'|'+S.code)return'<button class="btn" data-a="scan">Search now</button>';const L=s=>{const seen=new Map();return c.o.filter(x=>Math.sign(x.g.z)===s).filter(x=>{const k=x.t.split(' × ');if(k.some(p=>(seen.get(p)||0)>=2))return false;k.forEach(p=>seen.set(p,(seen.get(p)||0)+1));return true}).slice(0,8).map(x=>factRow(x.t,`${x.g.w} wins from ${x.g.n}. Earlier half ${xs(x.h[0].x)}, later half ${xs(x.h[1].x)}`,x.g,x.Q)).join('')||'<p class="note">None found.</p>'};
+ return`<p class="note">${c.t.toLocaleString()} crosses checked, ${c.o.length} kept. Luck alone would keep about ${Math.max(1,Math.round(c.t*.0093*.95))}. ${c.o.length<=c.t*.0093*1.5?'That is close to luck, so treat these as ideas to watch, not facts.':'More than luck explains, but many overlap and some are still chance.'} The same factor is listed twice at most.</p><div class="facts"><div>${L(1)}</div><div>${L(-1)}</div></div>`}
+const TABS=[['over','Overview'],['today','Rides on the card'],['where','Where and when'],['who','Who with'],['style','Riding style'],['market','Market'],['lab','Cross Lab'],['cmp','Compare'],['log','Ride log']];
+const seg=(L,k)=>`<div class="seg">${L.map((l,i)=>`<button class="btn ${S[k]===i?'on':''}" data-a="${k}" data-v="${i}">${l}</button>`).join('')}</div>`;
+function main(){REG=[];const M=$('.jk-main'),top=`<button class="btn pick" data-a="list">${S.open?'Close list':'Change jockey: '+esc(BY[S.j][1])}</button><div class="filters">${seg(PN,'per')}${seg(CN,'code')}</div>`;
+ if(!need(S.j,draw)){M.innerHTML=top+`<section class="card"><h1>${esc(BY[S.j][1])}</h1><p class="note">Loading rides...</p></section>`;return}
+ if(RD[S.j].err){M.innerHTML=top+'<p>This jockey file could not be read. Run Fetch Results again.</p>';return}
+ const sl=($('.tabs')||{}).scrollLeft||0;
+ M.innerHTML=top+`${head()}<div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('')}</div>${idx(S.j).length||S.tab==='today'?V[S.tab]():'<p>No rides for this period and code.</p>'}<p class="note" style="margin-top:22px">Expected wins come from the starting price with the bookmaker margin taken out. Coloured numbers need 50+ rides and a gap bigger than luck usually makes. A jockey's record also reflects the horses they are given. Display only: nothing here changes scores, picks or stakes.</p>`;
+ const t=$('.tabs');if(t){t.scrollLeft=sl;const b=t.querySelector('.on');if(b&&(b.offsetLeft+b.offsetWidth>t.scrollLeft+t.clientWidth||b.offsetLeft<t.scrollLeft))t.scrollLeft=b.offsetLeft-20}}
+const draw=()=>{const y=($('.jl')||{}).scrollTop;side();if($('.jl'))$('.jl').scrollTop=y;main()};
+const ACT={j(v){S.j=v;S.lp=0;S.cv='';S.open=false;try{localStorage.jkLast=v}catch(e){}},list(){S.open=!S.open},per(v){S.per=+v;S.lp=0},code(v){S.code=+v;S.lp=0},ls(v){S.ls=v},tab(v){S.tab=v},sort(v){const[a,b]=v.split('|');S.sort[a]=b},more(v){S.all[v]=!S.all[v]},show(){S.show=!S.show},pre(v){[S.cr,S.cc]=v.split(',')},scan(){S.scan=scan()},lr(v){S.lr=v;S.lp=0},lp(v){S.lp+=+v}};
+function openD(v){const[t,I,j]=REG[v],R=RD[j],a=ag(R,I),h=halves(R,I),L=[...I].reverse();$('dialog').innerHTML=`<button class="btn x" data-a="close">Close</button><h2>${esc(t)}</h2><p class="note">${esc(BY[j][1])}: ${a.w} wins from ${a.n} rides (${pc(a.w,a.n)}), price said ${a.e.toFixed(1)}. Profit at SP ${mo(a.pr)}. ${tag(a)}${a.n>=20?` Earlier half ${xs(h[0].x)}, later half ${xs(h[1].x)}.`:' Too few rides to judge.'}</p>${rlog(j,L.slice(0,100))}${L.length>100?`<p class="note">Latest 100 of ${L.length} shown.</p>`:''}`;$('dialog').showModal();$('dialog').scrollTop=0}
+function race(v){const[c,t]=v.split('|'),n=s=>s.toLowerCase().replace(/chelmsford city/,'chelmsford').replace(/\((ire|gb)\)/g,'').replace(/[^a-z]/g,''),mins=s=>{const m=/(\d+):(\d+)/.exec(s||'');return m?(+m[1]+(+m[1]<10?12:0))*60+ +m[2]:0};for(const[k,V]of Object.entries(D.venues)){const r=(V.races||[]).findIndex(r=>n(r.course||V.course||k).replace(/aw$/,'')===n(c).replace(/aw$/,'')&&mins(r.time)===+t);if(r>=0){switchTab('races');openRace(k,r);return}}}
+function wire(w){
+ w.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.target.close();const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;if(a==='open')return openD(+v);if(a==='close')return $('dialog').close();if(a==='race')return race(v);ACT[a](v);const y=scrollY;draw();scrollTo(0,a==='j'&&innerWidth<900?0:y)});
+ w.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-a]'))openD(+e.target.dataset.v)});
+ w.addEventListener('change',e=>{const k=e.target.dataset.in;if(!k)return;S[k]=e.target.value;if(k==='cf')S.cv='';draw()});
+ w.addEventListener('input',e=>{const f=(id,k,fn)=>{if(e.target.id!==id)return;S[k]=e.target.value;if(k==='lq')S.lp=0;const p=e.target.selectionStart;fn();const n=document.getElementById(id);n.focus();n.setSelectionRange(p,p)};f('jkq','q',side);f('jklq','lq',main)});
+ w.addEventListener('mousemove',e=>{const T=$('.jk-tip'),s=e.target.closest('#roll'),b=e.target.closest('[data-t]');let t='';if(s&&PT){const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*PT.w;let m=PT.pt[0];for(const p of PT.pt)if(Math.abs(PT.X(p[0])-x)<Math.abs(PT.X(m[0])-x))m=p;const l=$('#xh');l.setAttribute('x1',PT.X(m[0]));l.setAttribute('x2',PT.X(m[0]));l.setAttribute('visibility','visible');t=`${fd(m[0])}\nWon ${m[1].toFixed(0)}% of last ${PT.W}\nExpected ${m[2].toFixed(0)}%`}else if(b)t=b.dataset.t;if(!T)return;T.style.display=t?'block':'none';if(t){T.textContent=t;T.style.left=Math.min(e.clientX+14,innerWidth-T.offsetWidth-8)+'px';T.style.top=Math.min(e.clientY+14,innerHeight-T.offsetHeight-8)+'px'}});
+ w.addEventListener('mouseleave',()=>{const T=$('.jk-tip');if(T)T.style.display='none'})}
+let state=0;                                   // 0 not asked, 1 loading, 2 ready, 3 no files
+function show(){const w=ROOT();if(!w||typeof VIEW_ONLY!=='undefined'&&VIEW_ONLY)return;
+ if(!document.getElementById('jockeyTabCss')){const s=document.createElement('style');s.id='jockeyTabCss';s.textContent=CSS;document.head.appendChild(s);wire(w)}
+ if(state===2){draw();return}
+ if(state!==1){state=1;w.innerHTML='<div class="jkt"><p class="note">Loading jockeys...</p></div>';const v=Date.now();
+  script('jockey_data/card.js?v='+v,idx0,idx0);function idx0(){script('jockey_data/index.js?v='+v,()=>{IX=window._jkIndex;T0=IX.t0;BY={};IX.list.forEach(L=>BY[L[0]]=L);let l='';try{l=localStorage.jkLast}catch(e){}S.j=BY[l]?l:(IX.list.find(L=>cardOf(L[0]))||IX.list[0])[0];state=2;w.innerHTML='<div class="jkt"><div class="wrap"><aside class="card side"></aside><div class="jk-main"></div></div><dialog></dialog><div class="jk-tip"></div></div>';draw()},()=>{state=3;w.innerHTML='<div class="jkt"><p>No jockey records yet. Run Fetch Results once: the first build takes a few minutes.</p></div>'})}}}
+window.renderJockeyTab=show;
 })();
 </script>
 

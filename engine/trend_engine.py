@@ -4,35 +4,20 @@ Flags use earlier years only; test_() then checks what flagged records did the F
 Display only: never changes scores, picks or stakes. Called by second_opinion.py; writes trends.json/.js (gitignored)."""
 import collections, json, os, re
 import numpy as np
+from people import TITLE
 Y0 = 2017
 MON = ['Jan-Feb', 'Mar-Apr', 'May-Jun', 'Jul-Aug', 'Sep-Oct', 'Nov-Dec']; RUN = ['debut', '2nd run', '3rd run', '4th run', '5th run']; BRK = ['back within 7 days', '', 'after 61-120 days off', 'after 120+ days off']
 STATES = ('Steady good', 'Steady poor', 'Rising', 'Fading'); AB = {'Steady good': 'g', 'Steady poor': 'p', 'Rising': 'r', 'Fading': 'f'}
-TITLE = re.compile(r'^(mr|mrs|miss|ms|sir|dr|lady|captain)\.?\s+', re.I)
 
 
-def person(s):
-    from second_opinion import person as p
-    return p(s)
-
-
-def _first(raw):
-    a = TITLE.sub('', re.sub(r'\(.*?\)', '', raw or '').strip()).split(); return re.sub(r'[^a-z]', '', a[0].lower()) if len(a) > 1 else ''
-
-
-def identities(raw, recent):
-    """raw name -> identity. Same initial + surname but different first names = different people; an old 'S West' that could be either is left out."""
-    u, inv = np.unique(raw, return_inverse=True); n = np.bincount(inv, minlength=len(u)); nr = np.bincount(inv[recent], minlength=len(u)); by = collections.defaultdict(list)
-    for i, x in enumerate(u): by[person(x)].append(i)
-    out, disp = [''] * len(u), {}
-    for k, ix in by.items():
+def identities(raw, recent, P):
+    """raw names -> (id of every row, id -> name to show: the usual one of the last two seasons). P = who is who, see people.py"""
+    u, inv = np.unique(raw, return_inverse=True); n = np.bincount(inv, minlength=len(u)); nr = np.bincount(inv[recent], minlength=len(u)); ids = [P.get(x) for x in u]; disp = {}
+    for i, k in enumerate(ids):
         if not k: continue
-        cnt = nr if nr[ix].sum() else n; tot = cnt[ix].sum(); full = {_first(u[i]) for i in ix if len(_first(u[i])) > 1 and cnt[i] >= .1 * tot}
-        for i in ix:
-            f = _first(u[i]); out[i] = k if len(full) < 2 else f'{k}:{f}' if len(f) > 1 else ''
-            if out[i]:
-                nm = re.sub(r'\s*\(\d+\)$', '', u[i]); s = (len(f) > 1 and not TITLE.match(nm), int(cnt[i]), int(n[i]))
-                if out[i] not in disp or s > disp[out[i]][0]: disp[out[i]] = (s, nm)
-    return np.array(out)[inv], {k: v[1] for k, v in disp.items()}
+        nm = re.sub(r'\s*\(\d+\)$', '', u[i]); s = (int(nr[i]), not TITLE.match(nm), int(n[i]))
+        if k not in disp or s > disp[k][0]: disp[k] = (s, nm)
+    return np.array(ids)[inv], {k: v[1] for k, v in disp.items()}
 
 
 def _codes(R):
@@ -59,10 +44,10 @@ def flags(W, E, N, rec=2):
     return {'Steady good': big & (z >= 2) & (r >= 1.2) & (up >= .7 * yrs), 'Steady poor': big & (z <= -1.8) & (r <= .8) & (up <= .35 * yrs), 'Rising': two & (zd >= 1.8) & (rr >= 1.15), 'Fading': two & (zd <= -1.8) & (rr <= .9)}, z, zd, up, yrs
 
 
-def compute(R):
+def compute(R, PT, PJ):
     """R = every UK runner since 2017 (second_opinion.pack columns). Returns live trends, yearly check and all yard records."""
     ok = (R['q'] > 0); R = {k: v[ok] for k, v in R.items() if k not in ('X', 'names')}; Y = np.array([int(x[:4]) for x in R['d']]) - Y0; ny = int(Y.max()) + 1; last = str(max(R['d'])); recent = Y >= ny - 2
-    tr, dt = identities(R['tr'], recent); jk, dj = identities(R['jk'], recent); w, e, q = R['w'].astype(float), 1. / R['n'], R['q'].astype(float); fl = R['fl'].astype(int)
+    tr, dt = identities(R['tr'], recent, PT); jk, dj = identities(R['jk'], recent, PJ); w, e, q = R['w'].astype(float), 1. / R['n'], R['q'].astype(float); fl = R['fl'].astype(int)
     test = collections.defaultdict(lambda: np.zeros(4)); live, yards, npat = [], collections.defaultdict(dict), 0; nt = ny if last[5:] >= '12-15' else ny - 1
     for kind, col, who, sit, m in kinds(R, tr, jk, R['si'], None):
         m = m & (who != ''); own = 'verall' in kind; wu, wi = np.unique(who, return_inverse=True); su, sc = np.unique(sit[m].astype(str), return_inverse=True)
@@ -93,21 +78,21 @@ def compute(R):
 
 def tags(R, rows, known):
     """trend ids on today's runners. rows = pack(card facts); known = (trainer names, jockey names) already identified: raw name -> identity"""
-    tr = np.array([known[0].get(x, '') or person(x) for x in rows['tr']]); jk = np.array([known[1].get(x, '') or person(x) for x in rows['jk']]); out = [[] for _ in rows['d']]
+    tr = np.array([known[0].get(x, '') for x in rows['tr']]); jk = np.array([known[1].get(x, '') for x in rows['jk']]); out = [[] for _ in rows['d']]
     for kind, col, who, sit, m in kinds(rows, tr, jk, rows['si'], None):
         for i in np.flatnonzero(m): out[i].append((kind, f'{who[i]}|{sit[i]}'))
     return out
 
 
-def main(R, store):
+def main(R, store, PT, PJ):
     """compute and compare with a week ago; second_opinion._display() adds readable names and writes trends.json/.js"""
-    D = compute(R); tr, jk, dt = D.pop('_id'); snap = os.path.join(store, 'so_trend_days.json')
+    D = compute(R, PT, PJ); tr, jk, dt = D.pop('_id'); snap = os.path.join(store, 'so_trend_days.json')
     try:
         with open(snap, encoding='utf-8') as f: days = json.load(f)
     except (OSError, ValueError): days = {}
     from datetime import date, timedelta
     wk = (date.fromisoformat(D['asof']) - timedelta(days=7)).isoformat(); old = [d for d in days if d <= wk]
-    if not old: B = compute({k: (v if k == 'names' else v[R['d'] <= wk]) for k, v in R.items()}); B.pop('_id'); days[wk] = B['live']; old = [wk]
+    if not old: B = compute({k: (v if k == 'names' else v[R['d'] <= wk]) for k, v in R.items()}, PT, PJ); B.pop('_id'); days[wk] = B['live']; old = [wk]
     prev = days[max(old)]; pid = {x['id'] for x in prev}; now = {x['id'] for x in D['live']}
     for x in D['live']:
         if x['id'] not in pid: x['new'] = 1
@@ -115,7 +100,6 @@ def main(R, store):
     keep = sorted(days)[-12:]; tmp = snap + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f: json.dump({k: days[k] for k in keep}, f, ensure_ascii=False)
     os.replace(tmp, snap)
-    ok = R['q'] > 0
-    ids = [dict(zip(R[c][ok].tolist(), v.tolist())) for c, v in (('tr', tr), ('jk', jk))] + [dt]
+    ids = [dict(PT.id), dict(PJ.id), dt]
     with open(os.path.join(store, 'so_names.json'), 'w', encoding='utf-8') as f: json.dump(ids, f, ensure_ascii=False)
     return D

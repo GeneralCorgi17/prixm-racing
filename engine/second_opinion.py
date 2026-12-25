@@ -16,12 +16,9 @@ for p_ in ('scripts', 'engine'):
     if os.path.join(ROOT, p_) not in sys.path: sys.path.insert(0, os.path.join(ROOT, p_))
 from results_fetcher import classify_run_style, is_ireland
 from race_story_build import _uk
+from people import People
 STORE = os.path.join(ROOT, 'research_data'); BASE_DB = os.path.join(STORE, 'raceform.db'); STATE = os.path.join(STORE, 'so_state.pkl'); ROWS = os.path.join(STORE, 'so_rows.npz'); SMALLF = os.path.join(STORE, 'so_rows_small.npz'); MODEL = os.path.join(STORE, 'so_model.pkl')
 norm = lambda s: re.sub(r'[^a-z0-9]', '', re.sub(r'\([^)]*\)', '', (s or '').lower()))
-def person(s):
-    t = re.sub(r'\([^)]*\)', '', (s or '')).replace("'", '').replace('-', ' ').lower().split('&')
-    a = re.findall(r'[a-z]+', t[0]); a = [w for w in a if w not in ('mr', 'mrs', 'miss', 'ms', 'sir', 'dr', 'mme', 'mlle', 'lady', 'captain', 'jr', 'jnr')]
-    b = re.findall(r'[a-z]+', t[-1]); return (a[0][0] + b[-1]) if a and b else ''
 def furl(s):
     s = (s or '').replace('½', '.5').replace('�', '.5'); m = re.match(r'(?:(\d+(?:\.5)?|\.5)m)?(?:(\d*(?:\.5)?)f)?', s)
     if not m or not (m[1] or m[2]): return None
@@ -53,7 +50,7 @@ class R_:                       # wins (and good finishes) against the share a r
 
 class State:
     """What is known about every horse, yard, jockey, sire and course up to .date"""
-    def __init__(s): s.rate, s.hor, s.elo, s.rec, s.drw, s.ped, s.date = R_(), {}, {}, collections.defaultdict(collections.deque), {}, {}, ''
+    def __init__(s): s.rate, s.hor, s.elo, s.rec, s.drw, s.ped, s.date = R_(), {}, {}, collections.defaultdict(collections.deque), {}, {}, ''; s.yd, s.jp = People(True), People(False)          # who is who: people.py
 
 
 def day_facts(S, day, card=False):
@@ -62,8 +59,8 @@ def day_facts(S, day, card=False):
     races = collections.defaultdict(list)
     for r in day: races[(norm(r['course'])[:9], r['race_id'])].append(r)
     d = day[0]['date']; o = DT.fromisoformat(d).toordinal(); later = []; seen = set()
-    trm = collections.Counter(); jkr = collections.Counter()
-    for r in day: trm[person(r['trainer']), norm(r['course'])[:9]] += 1; jkr[person(r['jockey'])] += 1
+    trm = collections.Counter(); jkr = collections.Counter(); yard, rider = (lambda x: S.yd.get(x, not card)), (lambda x: S.jp.get(x, not card))
+    for r in day: trm[yard(r['trainer']), norm(r['course'])[:9]] += 1; jkr[rider(r['jockey'])] += 1
     for (ck, rid), rs in races.items():
         rs = [r for r in rs if r['horse'] and r['pos'] is not None]; key = (ck, tuple(sorted(norm(r['horse']) for r in rs)))
         if len(rs) < 2 or key in seen: continue
@@ -71,7 +68,7 @@ def day_facts(S, day, card=False):
         m = re.search(r'(\d)', r0['class'] or ''); cl = int(m[1]) if m else 0; uk = _uk(r0['course']) and not is_ireland(r0['course']); tk = ck + ('a' if aw else ''); code = 0 if fl else 1; win = [r for r in rs if r['pos'] == 1]
         sps = [sp(r['sp']) for r in rs]; bk = sum(1 / s for s in sps) if all(sps) else 0; info = []
         for r in rs:
-            hk = norm(r['horse']) + str(int(d[:4]) - (num(r['age']) or 0)); h = hor.get(hk) or []; L = h[-1] if h else None; t, j = person(r['trainer']), person(r['jockey']); gap = o - L[0] if L else None
+            hk = norm(r['horse']) + str(int(d[:4]) - (num(r['age']) or 0)); h = hor.get(hk) or []; L = h[-1] if h else None; t, j = yard(r['trainer']), rider(r['jockey']); gap = o - L[0] if L else None
             info.append((r, hk, h, L, t, j, gap, elo.get((hk, code)), num(r['or'])))
         el = [i[7][0] if i[7] else None for i in info]; kn = [x for x in el if x is not None]; em = sum(kn) / len(kn) if kn else 0.; ors = [i[8] for i in info if i[8]]; om = sum(ors) / len(ors) if ors else 0
         wg = []; 
@@ -214,11 +211,26 @@ def _base_end():
     with open(os.path.join(STORE, 'so_base.json'), encoding='utf-8') as f: return json.load(f)['base_end']
 
 
+_MISS = None
+def missing_results():
+    """The big file has about 200 races of 2026 without a result. Some were abandoned (nothing to fill: readers leave them out), for others our own
+    results table knows the finish: {(race_id, horse): (position, comment)}"""
+    global _MISS
+    if _MISS is None:
+        c = _ro(BASE_DB); N = c.execute("select date,race_id,horse from data where pos is null and date>='2026-04-01'").fetchall(); c.close(); lo = min((x[0] for x in N), default='9999'); c = _ro(DBF)
+        own = {(d, norm(h)): (p or 'PU', t or '') for d, h, p, nr, po, t in c.execute('select r.date,n.name,n.finish_pos,n.non_runner,n.pull_out,n.run_comment from runners n join races r on r.id=n.race_id where r.date>=?', (lo,)) if p or (po and not nr)}; c.close()
+        _MISS = {(i, h): own[d, norm(h)] for d, i, h in N if (d, norm(h)) in own}
+    return _MISS
+
+
 def days_after(start, end='9999-12-31'):
     """[(date, rows)] with start < date < end, oldest first: the big file up to its last day, then our own result pages."""
     be = _base_end(); q = f"select {','.join(COLS)} from %s where date>? and date<?"; R = []
     if start < be:
         c = _ro(BASE_DB); R += [r for r in c.execute(q % 'data' + " and (type<>'Flat' or course not like '%(AUS)%')", (start, end))]; c.close()
+        F = missing_results(); ip, ic, ih, ii = (KEYS.index(k) for k in ('pos', 'comment', 'horse', 'race_id'))
+        for i, r in enumerate(R):
+            if r[ip] is None and (r[ii], r[ih]) in F: r = list(r); r[ip], z = F[r[ii], r[ih]]; r[ic] = r[ic] or z; R[i] = tuple(r)
         if end > SHORT_FROM:
             A = _alias(); jt, jj, jo = (KEYS.index(k) for k in ('trainer', 'jockey', 'owner'))
             for i, r in enumerate(R):
@@ -363,7 +375,7 @@ class Records:
 
     def of(s, x):
         """x = one card runner's facts -> [[label, wins, runs, wins in all, runs in all]]"""
-        R, w, F = s.R, s.w, x['F']; fl = int(F['flat']); t, j = s.names[0].get(x['tr'], person(x['tr'])), s.names[1].get(x['jk'], person(x['jk'])); T = s.rows('tr', t); T = T[R['fl'][T] == fl]; J = s.rows('jk', j); J = J[R['fl'][J] == fl]; H = s.rows('hk', x['hk']); out = []
+        R, w, F = s.R, s.w, x['F']; fl = int(F['flat']); t, j = s.names[0].get(x['tr'], ''), s.names[1].get(x['jk'], ''); T = s.rows('tr', t); T = T[R['fl'][T] == fl]; J = s.rows('jk', j); J = J[R['fl'][J] == fl]; H = s.rows('hk', x['hk']); out = []
         def add(lab, ix, m, need):
             if m.sum() >= need: out.append([lab, int(w[ix[m]].sum()), int(m.sum()), int(w[ix].sum()), len(ix)])
         code = 'flat' if fl else 'jumps'; k = int(F['career runs'])
@@ -389,9 +401,9 @@ def _write(name, var, D):
     _atomic(os.path.join(ROOT, name + '.json'), lambda f: f.write(s), 'w'); _atomic(os.path.join(ROOT, name + '.js'), lambda f: f.write(f'window.{var}=' + s.replace('</', '<\\/') + ';'), 'w')
 
 
-def score_card(card, date, loaded=None, M=None):
+def score_card(card, date, loaded, M=None):
     """(facts, chances, replayed rows) of one card. loaded = (state, replayed rows) for `date`"""
-    S, rep = loaded or replay(date); M = M or load_model(); rows = day_facts(S, card_rows(card, date), card=True) if card.get('venues') else []
+    S, rep = loaded; M = M or load_model(); rows = day_facts(S, card_rows(card, date), card=True) if card.get('venues') else []
     if not rows: return [], np.zeros(0), rep
     return rows, chance(M, pack(rows)), rep
 
@@ -403,7 +415,7 @@ def shortlist(picks):
 
 def _yard(name):
     """the name the yard records are filed under"""
-    N = _names(); return N[2].get(N[0].get(name or '', '') or person(name))
+    N = _names(); return N[2].get(N[0].get(name or '', ''))
 
 
 LIVEF = os.path.join(STORE, 'so_live.json')
@@ -418,8 +430,8 @@ def _live():
 def annotate(card, date, loaded=None, M=None, detail=True):
     """Racecard step: chances, shortlist and the reasons -> second_opinion.json/.js (private). The card itself is not changed: it is published."""
     from race_story_build import picks_for_card
-    rows, P, rep = score_card(card, date, loaded, M); by = {(x['rid'], norm(x['horse'])): i for i, x in enumerate(rows)}; pk = {id(p['r']): p for p in picks_for_card(card)}; picks, races = [], {}
-    if detail and rows: import trend_engine as TE; R = load_rows(small=True); R = join(R, {k: v for k, v in pack(rep).items() if k in R}) if rep else R; nm_ = _names(); RC = Records(R, nm_); tg = TE.tags(R, pack(rows), nm_)
+    loaded = loaded or replay(date); S = loaded[0]; rows, P, rep = score_card(card, date, loaded, M); by = {(x['rid'], norm(x['horse'])): i for i, x in enumerate(rows)}; pk = {id(p['r']): p for p in picks_for_card(card)}; picks, races = [], {}
+    if detail and rows: import trend_engine as TE; R = load_rows(small=True); R = join(R, {k: v for k, v in pack(rep).items() if k in R}) if rep else R; nm_ = _names(); [(nm_[0].setdefault(x['tr'], S.yd.get(x['tr'], False)), nm_[1].setdefault(x['jk'], S.jp.get(x['jk'], False))) for x in rows]; RC = Records(R, nm_); tg = TE.tags(R, pack(rows), nm_)
     for vk, v in (card.get('venues') or {}).items():
         for q in v.get('races') or []:
             ix = [(r, by.get((f"{vk}|{q.get('time')}", norm(r.get('name'))))) for r in q.get('runners') or []]; ix = [(r, i) for r, i in ix if i is not None]
@@ -490,8 +502,8 @@ def build_log():
     _write('second_opinion_log', '_soLog', D); return D
 
 
-# Checked on 7,650 UK races of Apr-Dec 2026 with a model trained on 2017-2025: scripts/research/so_backtest.py
-EXAM = dict(races=7650, ours=25.8, model=30.5, agree=38.2, agreeN=2798, disagree=18.6, disagreeN=4852)
+# Checked on 7,648 UK races of Apr-Dec 2026 with a model trained on 2017-2025: scripts/research/so_backtest.py
+EXAM = dict(races=7648, ours=25.8, model=30.5, agree=38.1, agreeN=2816, disagree=18.5, disagreeN=4832)
 
 
 def collect(limit=4):
@@ -523,7 +535,7 @@ def after_results(quiet=False):
     except Exception as e: miss = [f'(collecting stopped: {e})']
     S = load_state()
     if (DT.today() - DT.fromisoformat(S.date)).days > 50: del S; advance(); S = None
-    S, rep = replay(); R = load_rows(small=True); R = join(R, {k: v for k, v in pack(rep).items() if k in R}) if rep else R; T = TE.main(R, STORE); _display(T); M = load_model()
+    S, rep = replay(); R = load_rows(small=True); R = join(R, {k: v for k, v in pack(rep).items() if k in R}) if rep else R; T = TE.main(R, STORE, S.yd, S.jp); _display(T); M = load_model()
     if (DT.fromisoformat(T['asof']) - DT.fromisoformat(M['upto'])).days > 60: print('  [Second opinion] retraining the model (about 4 minutes, every 60 days)...'); save_model(train(join(load_rows(), pack(rep)) if rep else load_rows()))
     build_log()
     if not quiet: print(f"Second opinion: {len(T['live'])} live trends from {T['npat']:,} records, up to {T['asof']}")
