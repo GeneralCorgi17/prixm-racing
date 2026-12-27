@@ -71,10 +71,10 @@ def fetch_racecards_api(date_str):
     """Fetch racecards from The Racing API."""
     print(f"  Fetching from The Racing API...")
 
-    # Get racecards for the date — UK & Ireland
+    # Get racecards for the date — UK, Ireland + France (France = Vanta engine)
     data, status = api_request('/racecards', {
         'day': date_str,
-        'region': 'gb,ire',
+        'region': 'gb,ire,fr',  # fr = Vanta engine (own picks/history; never in Prixm picks/analysis)
     })
 
     if status == 'NO_CREDENTIALS':
@@ -184,8 +184,11 @@ def transform_api_to_standard(racecards, date_str):
                 runner['score'] = score_data['total']
                 runner['score_breakdown'] = score_data['breakdown']
                 runner['confidence'] = get_confidence_label(score_data['total'])
-                probs = calculate_placement_probability(score_data['total'], len(runners_data))
-                runner['probs'] = probs
+                # (was called with 2 args → TypeError → every runner scored 0; fixed 2026-09-30)
+                runner['probs'] = {
+                    f'top_{n}': calculate_placement_probability(score_data['total'], n, len(runners_data))
+                    for n in [1, 2, 3, 4, 5, 6, 8, 10]
+                }
             except Exception as e:
                 runner['score'] = 0
                 runner['score_breakdown'] = {}
@@ -210,6 +213,49 @@ def transform_api_to_standard(racecards, date_str):
     for v in output['venues'].values():
         v['races'].sort(key=lambda x: x.get('time', ''))
 
+    # Vanta (France): one canonical name per French track, PMU stall / French rating / career on
+    # each runner, plus any French gallop meeting the API doesn't carry (scored by process_card).
+    try:
+        from racecard_fetcher import canonicalise_french, enrich_french_from_pmu, merge_pmu_french
+        by = canonicalise_french({k: v['races'] for k, v in output['venues'].items()})
+        enrich_french_from_pmu(by, date_str)
+        merge_pmu_french(by, date_str)
+        output['venues'] = {c: {'course': c, 'races': sorted(rs, key=lambda x: x.get('time', '')), 'race_count': len(rs)}
+                            for c, rs in by.items()}
+    except Exception as e:
+        print(f"  [Vanta] French PMU step skipped: {e}")
+
+    # ☘ Emerald re-scores Irish races, Vanta French races + 🧭 Horse × Track cross analysis on every race
+    try:
+        from emerald_engine import process_card
+        process_card(output, date=date_str)
+    except Exception as e:
+        print(f"  [Emerald] skipped: {e}")
+    try:
+        # 🔭 Model: data chance + eye-catchers (display only — never changes scores)
+        from eye_model import annotate_card
+        annotate_card(output, date=date_str)
+    except Exception as e:
+        print(f"  [🔭 Model] skipped: {e}")
+    try:
+        # StatPlus: 10-year model, daily shortlist (writes private files only, the card is not changed)
+        from second_opinion import annotate_card as _second
+        _second(output, date_str)
+    except Exception as e:
+        print(f"  [StatPlus] skipped: {e}")
+    try:
+        # Jockeys tab: today's UK and Irish rides (writes its own private file, the card is not changed)
+        from jockey_lab import annotate_card as _jockeys
+        _jockeys(output, date_str)
+    except Exception as e:
+        print(f"  [Jockeys] skipped: {e}")
+    try:
+        # Runner files: horse, jockey, yard and field for every race (about a minute; reads the files of the two steps above, so keep it last)
+        from runner_file import annotate_card as _runners
+        _runners(output, date_str)
+    except Exception as e:
+        print(f"  [Runner files] skipped: {e}")
+
     return output
 
 
@@ -219,7 +265,10 @@ def main():
     parser.add_argument('--date', type=str, default=None)
     parser.add_argument('--tomorrow', action='store_true')
     parser.add_argument('--probe', action='store_true', help='Check availability only')
+    parser.add_argument('--one-off', action='store_true',
+                        help='Write only one_off/race_data_DATE.json — never touches the main UI files, race_data/ or the Excel')
     args = parser.parse_args()
+    one_off_flag = ' --one-off' if args.one_off else ''
 
     if args.date:
         target_date = args.date
@@ -242,7 +291,7 @@ def main():
         print("  Falling back to Racing Post scraper...")
         print()
         # Fall back to Racing Post scraper
-        os.system(f'python "{os.path.join(OUTPUT_DIR, "scripts", "racecard_fetcher.py")}" --date {target_date}')
+        os.system(f'python "{os.path.join(OUTPUT_DIR, "scripts", "racecard_fetcher.py")}" --date {target_date}{one_off_flag}')
         return
 
     if args.probe:
@@ -269,10 +318,15 @@ def main():
 
     if not racecards:
         print("\n  API fetch failed. Falling back to Racing Post scraper...")
-        os.system(f'python "{os.path.join(OUTPUT_DIR, "scripts", "racecard_fetcher.py")}" --date {target_date}')
+        os.system(f'python "{os.path.join(OUTPUT_DIR, "scripts", "racecard_fetcher.py")}" --date {target_date}{one_off_flag}')
         return
 
     output = transform_api_to_standard(racecards, target_date)
+
+    if args.one_off:
+        from racecard_fetcher import save_one_off
+        save_one_off(output, target_date)
+        return
 
     # Save
     out_path = os.path.join(OUTPUT_DIR, 'daily_race_data.json')

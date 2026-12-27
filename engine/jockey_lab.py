@@ -109,9 +109,9 @@ def load():
     if len(N): n, h = prep(N); D = pd.concat([D, n], ignore_index=True); H = pd.concat([H, h], ignore_index=True)
     H = H.sort_values(['day', 't', 'race_id'], kind='stable'); D = D.sort_values(['day', 't', 'race_id'], kind='stable'); PJ, PY = People(False), People(True); recent = D.day >= D.day.max() - 730; W = {}
     for col, P, F in (('jk', PJ, H), ('tn', PY, D)):
-        m = {v: P.get(v) for v in F[col].unique()}; best = {}
+        m = {v: P.get(v) for v in F[col].unique()}; best = {}; rc = D[col][recent].value_counts().to_dict()
         for v, n in D[col].value_counts().items():
-            a = (int((D[col][recent] == v).sum()) if n >= 20 else 0, not TITLE.match(v), n); i = m[v]; nm = re.sub(r'\s+', ' ', TITLE.sub('', re.sub(r'\s*\(\d+\)', '', v)).strip())
+            a = (rc.get(v, 0) if n >= 20 else 0, not TITLE.match(v), n); i = m[v]; nm = re.sub(r'\s+', ' ', TITLE.sub('', re.sub(r'\s*\(\d+\)', '', v)).strip())
             if i not in best or a > best[i][0]: best[i] = (a, nm)
         W[col] = {i: x[1] for i, x in best.items()}
     H['jk'] = H.jk.map({v: slug(i) for v, i in PJ.id.items()}); D['jk'] = D.jk.map({v: slug(i) for v, i in PJ.id.items()}); D['jn'] = D.jk.map({slug(i): n for i, n in W['jk'].items()}); D['tn'] = D.tn.map({v: W['tn'].get(i, v) or 'Unknown' for v, i in PY.id.items()}).fillna('Unknown'); D = D[D.jk != '']; B['who'] = (PJ, PY, W['tn'])
@@ -173,11 +173,10 @@ def build(quiet=False):
     if not quiet: print(f'Jockeys: {len(ids)} riders, {done} files updated, results to {(DAY0 + pd.Timedelta(days=t0 - 1)).date()} (check: {A.win.sum():,} wins, prices said {A.e.sum():,.0f})')
 
 
-def card_file(card, date):
-    """today's UK and Irish rides in the same shape as the history, so the page can match one against the other"""
-    with open(LAST, 'rb') as f: K = pickle.load(f)
+def card_rides(card, date, K):
+    """every UK and Irish runner on the card, described with the same codes as the history (jk = '' when no jockey is named)"""
     rows, day, un = [], dayno(date), set(); PJ, PY, yn = K['who']; yard = lambda s: yn.get(PY.get((s or '').strip(), False), '') or re.sub(r'\s+', ' ', TITLE.sub('', (s or '').strip())) or 'Unknown'
-    for v in (card.get('venues') or {}).values():
+    for vk, v in (card.get('venues') or {}).items():
         for r in v.get('races') or []:
             c = r.get('course') or v.get('course') or ''
             if not (is_uk(c) or is_ireland(c)) or r.get('engine') == 'vanta': continue
@@ -186,14 +185,19 @@ def card_file(card, date):
             if not crs: un.add(c); crs = course(c).title()
             for z, x in enumerate(R, 1):
                 j = slug(PJ.get((x.get('jockey') or '').strip(), False))
-                if not j: continue
                 a = int(x.get('age') or 0); H = [([q for q in h[1] if q[1] < day], h[2]) for h in K['horses'].get(key(x.get('name')), []) if not a or abs(h[0] - (int(date[:4]) - a)) <= 1]; H = [(q[-1], f) for q, f in H if q]; (last, last_day), rode = max(H, key=lambda h: h[0][1]) if H else (('', 0), {})
                 rows.append(dict(jk=j, day=day, t=off_mins(r.get('time')), crs=crs, ir=int(is_ireland(c)), k=k, g=going_band(go), f2=round(2 * float(r.get('distance_f') or 0)), l=level(r.get('race_class'), r.get('pattern'), r.get('race_name')), h=int(bool(r.get('handicap'))), n=len(R), w=int(x.get('draw') or 0), p=0, bt=np.nan, spd=np.nan, e=np.nan, rk=0, y=0, win=0, dh=1,
-                                 q=1 if rode.get(j, day) >= day else 2 if last == j else 3, o=0, gap=day - last_day if last else np.nan, age=a, z=z if scored else 0, pj=last, horse=x.get('name') or '', tn=yard(x.get('trainer')), on=TITLE.sub('', x.get('owner') or '').strip() or 'Unknown', name=r.get('race_name') or '', sc=x.get('score') or 0, course=r.get('course') or '', time=r.get('time') or ''))
-    O = {}
+                                 q=1 if rode.get(j, day) >= day else 2 if last == j else 3, o=0, gap=day - last_day if last else np.nan, age=a, z=z if scored else 0, pj=last, horse=x.get('name') or '', tn=yard(x.get('trainer')), on=TITLE.sub('', x.get('owner') or '').strip() or 'Unknown', name=r.get('race_name') or '', sc=x.get('score') or 0, course=r.get('course') or '', time=r.get('time') or '', vk=vk, no=x.get('number')))
+    return rows, un
+
+
+def card_file(card, date):
+    """today's UK and Irish rides in the same shape as the history, so the page can match one against the other"""
+    with open(LAST, 'rb') as f: K = pickle.load(f)
+    rows, un = card_rides(card, date, K); rows = [r for r in rows if r['jk']]; O = {}
     if rows:
         for j, X in pd.DataFrame(rows).sort_values('t', kind='stable').groupby('jk', sort=False): O[j] = {**encode(X, K['names']), 'nm': X['name'].tolist(), 'sc': X.sc.tolist()}
-    write('card.js', 'window._jkCard=' + dump(dict(date=date, day=day, rides=O)) + ';'); return len(rows), len(O), un
+    write('card.js', 'window._jkCard=' + dump(dict(date=date, day=dayno(date), rides=O)) + ';'); return len(rows), len(O), un
 
 
 def annotate_card(card, date):

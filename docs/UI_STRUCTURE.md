@@ -33,8 +33,6 @@
 Left: app title + subtitle
 Right:
 - `#dataSourceBadge` — shows embedded / pasted
-- `📋 Load JSON` → `showPaste()`
-- `🗑 Clear Data` → `clearStoredData()` (hidden until data loaded)
 - `◐ Classic/Nothing` (`.nt-toggle`) → `toggleTheme()` — saves `localStorage.uiTheme`, reloads (see `docs/UI_THEMES.md`)
 - `❓ Guide` → `showGuide()`
 - `🎯 Prime` → `showPrimeInfo()` — modal describing the 🎯 Prime format (`primeInfoHTML()`, same text as the Guide's Prime section)
@@ -62,10 +60,19 @@ Right:
 | `tabTracks` | 🗺 Track Explorer | `switchTab('tracks')` |
 | `tabTopFinish` | Top Finish | `switchTab('topfinish')` |
 | `tabWatchback` | Watchback | `switchTab('watchback')` |
-| `tabEmerald` | ☘ Emerald | `switchTab('emerald')` |
-| `tabLedger` | 💷 Ledger | `switchTab('ledger')` (hidden in VIEW_ONLY) |
+| `tabSecond` | StatPlus | `switchTab('second')` → `renderSecondTab()` (Daily shortlist · Race view · Yard record · Trends, from `second_opinion.js`, `trends.js`, `second_opinion_log.js`; hidden in VIEW_ONLY) |
+| `tabJockeys` | Jockeys | `switchTab('jockeys')` → `renderJockeyTab()` (jockey list + 9 screens, from `jockey_data/`, one file per jockey loaded on click; hidden in VIEW_ONLY) |
+| `tabLab` | Edge Lab | `switchTab('lab')` → `renderEdgeLab()` (groups of picks against Betfair prices + Daily 2 paper test, from `edge_lab.js`; hidden in VIEW_ONLY) |
+| `tabEye` | 🔭 Model | `switchTab('eye')` → `renderEyeTab()` (eye-catchers, model vs engine top pick, back-test + live log from `eye_log.js`) |
+| `tabPicks` | 🎯 Picks | `switchTab('picks')` → `renderPicksTab()` (Prixm picks of the day — list + full detail, day switcher over saved `prixmPicks_DATE`, 30-day record by category / bet type) |
+| `tabTracked` | 👁 Tracked | `switchTab('tracked')` → `renderTrackedTab()` (watchlist horses: notes, today's runs, logged history; refreshed by `trackedTabRefresh()`) |
+| ~~`tabEmerald`~~ | removed 2026-11-22 | ☘ Emerald now only in Performance → ☘ Emerald toggle; `switchTab('emerald')` redirects there |
+| ~~`tabVanta`~~ | removed 2026-11-22 | now only Performance → Vanta toggle (`switchTab('vanta')` redirects) → `renderVantaTab('perfVanta')` (French engine: Starter vs Prixm KPIs, FR Flat / FR Jumps progress to 5000 (`VA_RECAL_STEP`, fixed, resets after each Apply) → review + Apply → Vanta 1.0, per-track win %/ROI/stall bias, factor strength, version history). Also Performance → Vanta toggle. Sidebar VANTA PICKS panel. See CLAUDE.md Vanta section |
+| `tabLedger` | 💷 Ledger | `switchTab('ledger')` (hidden in VIEW_ONLY)  Sub-tabs `LG.sub` via `lgSubTab()`: 💷 My bets · 🧩 Story tracker (`rsTrackerHTML`, data `window._raceStory` from race_story.js) · ⚙ Settings (bankroll + `rsHowHTML`). Prixm stakes = 🧩 Race story (`rsSuggest`), 🎯 Picks detail panel `lgStoryPanel()` (2026-11-30). |
 | `tabM` | 🐎 MT | `switchTab('m')` → `renderMTab()` |
-| `dbStatusBadge` | — | `🟢 DB N races` or `🟡 JSON` — set during init(), margin-left:auto |
+| (`dbStatusBadge`) | — | moved to the header under the subtitle 2026-11-15 (`.db-badge`, hidden ≤700px). Tab labels `white-space:nowrap`; bar scrolls sideways instead of wrapping |
+
+**Runner file** (panel over the race view, not a tab): `#rfTease` in the expanded runner row and `#rfCmp` next to the detail tabs, filled by `rfAfter(vk,race)` at the end of `renderDetail()`. Tabs Summary, Horse, Jockey, Yard, Race. Data from `runner_files/`, one file per race. Classes `.rfl .f-*`. Hidden in VIEW_ONLY.
 
 **`switchTab(tab)`** — toggles `.active` class, shows/hides view divs, calls render function for the selected tab.
 
@@ -76,11 +83,6 @@ Right:
 ```javascript
 let st = {
   venue:            'all',     // active venue filter
-  fieldFilter:      'all',     // '2-5' | '6-8' | '9-12' | '13+' | 'all'
-  comboFilter:      false,     // false | 'combo' | 'nocombo'
-  raceTypeFilter:   'all',     // 'eng_nh' | 'eng_hcp' | 'ire_nh' | 'ire_hcp' | 'all'
-  confidenceFilter: 'all',     // 'TOP PICK' | 'STRONG' | 'SOLID' | 'MODERATE' | 'all'
-  gapFilter:        'all',     // 'tight' | 'competitive' | 'clear' | 'all'
   openRace:         null,      // {vk, ri} when race detail open
   sort:             'score',   // runner sort key
   sortDir:          -1,        // 1 | -1
@@ -116,19 +118,11 @@ Pick pipeline:
 Renderer: `renderWatchlistPanel()` — tracked horses grid with current scores.
 
 ### 3. Venue Filter (`#venueBar`)
-Renderer: `renderVenueBar()` — "All" + per-venue buttons with race count.
-Filter: `filterVenue(v)`
+Renderer: `renderVenueBar()` — "All" + per-venue buttons with race count. Click = only that track (`st.venue`), ✕ = hide it (`hf.exC`, remembered).
 
-### 4. Field Size Bar (`#fieldSizeBar`)
-Renderer: `renderFieldSizeBar()` — five row-groups of filter buttons:
-
-| Row | Filters | Function |
-|-----|---------|----------|
-| Field size | All / 2-5 / 6-8 / 9-12 / 13+ | `filterFieldSize(f)` |
-| Race type | ENG NH / ENG HCP / IRE NH / IRE HCP | `filterRaceType(t)` |
-| Combo | Combo only / Exclude combos | `setComboFilter(v)` |
-| Confidence | Top Pick / Strong / Solid / Moderate | `filterConfidence(c)` |
-| Gap | Tight (0–7.9) / Competitive (8–14.9) / Clear (15+) | `filterGap(g)` |
+### 4. 🔎 Horse Finder (`#fieldSizeBar`)
+Renderer: `renderFieldSizeBar()` — search, pills (Race · Engine · Last run · Strike rate · Proven here · Jockey & trainer · Today · Exclude · ★ Saved), Quick row, state row (count, removable tags, Match all/any, Any horse/Top 3/Top pick, Race cards/Horse list).
+Options `HF_O`/`HF_G` · panels `hfPanel()` · matching `hfRun()` · horse stats `hfFacts()` · actions `HF_ACT`. State `hf`; localStorage `hfExclude`, `hfSaved`. See CLAUDE.md.
 
 ### 5. Race Cards (`#raceCards`)
 Renderer: `renderRaceCards()` — applies all active filters, renders `.rc` card per race.
@@ -153,13 +147,14 @@ Opens on race card click. Back button → `goBack()` → returns to landing.
 
 **Renderer:** `renderDetail()`
 
-Shared header (all tabs): race title → meta chips → pace box → **🎯 Top pick card** (`renderTopPickCard()`, `.tpc`: silk, jockey · trainer, confidence, score/gap/win chance/price, "why it's on top" lines — strongest/weakest of six groups via `tpcGroups()`, biggest edge over 2nd, CDP, track fit, RPR vs OR; no data → line omitted) → summary strip → tabs.
+Shared header (all tabs): race title → meta chips → pace box → **🎯 Top pick card** (`renderTopPickCard()`, `.tpc`: silk, jockey · trainer, confidence, score/gap/win chance, "why it's on top" lines — strongest/weakest of six groups via `tpcGroups()`, biggest edge over 2nd, CDP, track fit, RPR vs OR; no data → line omitted) → summary strip → tabs.
 
 Two sub-tabs (`.dtab`):
 
 ### Main tab (`detailTab='main'`)
 - Runners table (`.rtbl`) — all runners sorted by score; jockey silk (`.rsilk`, from `silk_url`) floats left of the horse name
-- Expandable rows (`.exp-row`) — 14-factor score breakdown per runner
+- Wt column: weight + **⚖ chip** `wtChangeChip(r)` (▲ OR +n / ⚑ Pen +n lb / +n lb) from `runner.wt_change` (set at fetch time by `emerald_engine.weight_change()`; display only)
+- Expandable rows (`.exp-row`) — 14-factor score breakdown per runner; **⚖ Weight vs last run** panel `renderWeightChangeBox(r,race)` (`.wtbox`) after the Watchback banner, only when `wt_change` exists
 - Variable grid (`.vtg`) — tick boxes for factor scores
 
 ### Deep Dive tab (`detailTab='deep'`)
@@ -374,6 +369,9 @@ When server is live: `window._resultsHistory` set directly from DB, localStorage
 | `renderPrixmPicks(picks, hist)` | Prixm pick cards (NAP/WIN/STRONG/PLACE) |
 | `getPrixmPicks(picks)` | Filter picks by edge threshold |
 | `getPrixmBetRec(pick, race)` | WIN/EW/TOP N/SKIP bet recommendation |
+| `wtChangeChip(r)` / `renderWeightChangeBox(r, race)` | ⚖ Weight vs last run chip + expanded-row panel (display only) |
+| `renderPicksTab()` | 🎯 Picks tab (IIFE `🎯 PICKS TAB`, CSS `#picksTabCss`, `.pkt`) |
+| `renderTrackedTab()` / `trackedTabRefresh()` | 👁 Tracked tab |
 | `runVerificationPass(runner, race, hist)` | CAS score + CONFIRMED/CONDITIONAL/FLAGGED verdict |
 | `calcCompetitiveProb(runner, race)` | Bradley-Terry softmax win probability |
 | `buildCDP(runner, race)` | Class·Distance·Going·Course proven form cards |

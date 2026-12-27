@@ -154,7 +154,8 @@ def get_race_urls(date_str):
                     if race_id and race_url:
                         race_links.append({
                             'race_id': str(race_id),
-                            'href': race_url,
+                            # once a race has been run RP links to /results/...; its racecard page stays up (no result on it)
+                            'href': race_url.replace('/results/', '/racecards/', 1),
                             'course': course,
                         })
             race_links += _french_from_day_index(data, date_str, {l['race_id'] for l in race_links})
@@ -238,25 +239,6 @@ def clean_string(s):
     if not s:
         return ''
     return re.sub(r'\s+', ' ', s).strip()
-
-
-def extract_forecast_prices(html_content):
-    """Extract forecastOddsValue per horse from __NEXT_DATA__ racePage runners."""
-    nd = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html_content, re.DOTALL)
-    if not nd:
-        return {}
-    try:
-        data = json.loads(nd.group(1))
-        runners = data['props']['pageProps']['initialState']['racePage']['data']['runners']
-        prices = {}
-        for r in runners:
-            name = clean_string(r.get('horseName', ''))
-            price = r.get('forecastOddsValue')
-            if name and price and float(price) > 1.0:
-                prices[name] = round(float(price), 2)
-        return prices
-    except (KeyError, TypeError, json.JSONDecodeError, ValueError):
-        return {}
 
 
 def extract_race_info(html_content, runners_data):
@@ -388,9 +370,6 @@ def fetch_racecards(date_str):
             continue
 
         race_info = extract_race_info(rc_content, runners)
-        forecast_prices = extract_forecast_prices(rc_content)
-        for r in runners:
-            r['price'] = forecast_prices.get(r['name'])
 
         # Extract time
         time_str = ''
@@ -420,9 +399,13 @@ def fetch_racecards(date_str):
 
     # 🇫🇷 French meetings RP doesn't carry (it only publishes everyday French cards on the
     # day itself) → PMU's programme, which is out a day ahead. Display only, never breaks the fetch.
+    results = canonicalise_french(results)
     try:
-        for course, races in fetch_pmu_french(date_str, results.keys()).items():
-            results[course] = races
+        enrich_french_from_pmu(results, date_str)
+    except Exception as e:
+        print(f"  [PMU] French enrichment skipped: {e}")
+    try:
+        merge_pmu_french(results, date_str)
     except Exception as e:
         print(f"  [PMU] French fallback skipped: {e}")
 
@@ -433,7 +416,7 @@ def fetch_racecards(date_str):
 # PMU's public programme feed (online.turfinfo.api.pmu.fr — unofficial, no key) lists French
 # meetings a day ahead. Used ONLY for French gallop meetings missing from RP's list; trotting
 # is skipped. Runners are mapped to the same fields parse_racepage_runners() returns, so they
-# go through the normal scorer. No RPR/TS/OR/trainer RTF/forecast prices from this source, so
+# go through the normal scorer. No RPR/TS/OR/trainer RTF from this source, so
 # scores lean on form, draw, weight and age — fine because France is display only.
 PMU_BASE = 'https://online.turfinfo.api.pmu.fr/rest/client/1/programme'
 PMU_GALLOP = {'PLAT': 'Flat', 'HAIE': 'Hurdle', 'STEEPLECHASE': 'Chase', 'CROSS': 'Chase'}
@@ -457,7 +440,10 @@ def _course_key(name):
 
 
 def _pmu_form(musique):
-    """PMU 'musique' (newest first, '(25)' = season break) → RP-style form, oldest → newest."""
+    """PMU 'musique' (newest first, '(25)' = season break) → RP-style form, NEWEST → OLDEST.
+
+    Same direction as Racing Post's own form string since 2026-08-26, which score_form() / calcMomentum() read
+    from the left. Was reversed (oldest first) until 2026-12-18, so PMU runners were scored on their oldest runs."""
     out = []
     for tok in re.findall(r'\(\d+\)|[0-9A-Z][a-z]', musique or ''):
         if tok.startswith('('):
@@ -467,7 +453,7 @@ def _pmu_form(musique):
         out.append(c if c.isdigit() else {'T': 'F', 'A': 'P', 'D': '0'}.get(c, 'U'))
     while out and out[0] == '-':
         out.pop(0)
-    return ''.join(reversed(out[:7])).strip('-')
+    return ''.join(out[:7]).strip('-')
 
 
 def _pmu_distance(metres):
@@ -485,18 +471,24 @@ def _pmu_runner(p):
            'HONGRES': 'g'}.get(p.get('sexe'), '')
     kg = p.get('poidsConditionMonte') or p.get('handicapPoids')   # hectograms, after allowance when given
     blink = p.get('oeilleres') or ''
+    gains = p.get('gainsParticipant') or {}
+    runs = p.get('nombreCourses')
+    sp = (p.get('dernierRapportDirect') or {}).get('rapport')
     return {
         'name': clean_string((p.get('nom') or '').title()),
         'number': p.get('numPmu'),
         'draw': p.get('placeCorde'),
         'age': age,
         'form': _pmu_form(p.get('musique')),
-        'rpr': None, 'ts': None, 'ofr': None, 'last_run': None,
+        'musique': p.get('musique') or '',
+        # handicapValeur = French handicap rating (France Galop's equivalent of an OR)
+        'rpr': None, 'ts': None, 'ofr': p.get('handicapValeur') or None, 'last_run': None,
         'jockey': clean_string(p.get('driver') or ''),
         'jockey_allowance': None,
         'trainer': clean_string(re.sub(r'\s*\(S\)\s*$', '', p.get('entraineur') or '')),
         'trainer_rtf': '',
         'lbs': round(kg / 10 * 2.20462) if kg else None,
+        'kg': round(kg / 10, 1) if kg else None,
         'headgear': 'b' if blink and blink != 'SANS_OEILLERES' else None,
         'headgear_first': False,
         'non_runner': p.get('statut') != 'PARTANT',
@@ -506,56 +498,84 @@ def _pmu_runner(p):
         'sex_code': sex,
         'colour': {'BAI': 'b', 'BAI F.': 'br', 'ALEZAN': 'ch', 'GRIS': 'gr', 'NOIR': 'bl'}.get(
             ((p.get('robe') or {}).get('libelleCourt') or '').upper(), ''),
+        # career record + earnings (euros; PMU sends cents) - Vanta's class/earnings factor
+        'career': {'runs': runs, 'wins': p.get('nombreVictoires'), 'places': p.get('nombrePlaces'),
+                   'earn': round((gains.get('gainsCarriere') or 0) / 100),
+                   'earn_year': round((gains.get('gainsAnneeEnCours') or 0) / 100)} if runs is not None else None,
         'race_datetime': '',
-        'price': None,
+        # result fields (filled once the race is run; never used for scoring)
+        'pmu_finish': p.get('ordreArrivee'),
+        'pmu_sp': sp,
     }
 
 
-def fetch_pmu_french(date_str, have_courses):
-    """French gallop meetings from PMU that aren't already in the RP results → {course: [race,…]}."""
-    have = {_course_key(c) for c in have_courses if c.upper().endswith('(FR)')}
+def _pmu_going(c):
+    """Going text from the PMU race: the official description, else the penetrometer reading."""
+    pen = c.get('penetrometre') or {}
+    raw = (pen.get('intitule') or '').upper().replace('\u00c9', 'E').replace('\u00c8', 'E')
+    if raw:
+        return PMU_GOING.get(raw, raw.title())
+    if (c.get('typePiste') or '').upper() not in ('HERBE', 'GAZON', ''):
+        return 'Standard'
+    try:
+        v = float(str(pen.get('valeurMesure')).replace(',', '.'))
+    except (TypeError, ValueError):
+        return ''
+    # France Galop penetrometer bands (approx.)
+    for cut, g in ((2.5, 'Firm'), (3.0, 'Good To Firm'), (3.5, 'Good'), (3.9, 'Good To Soft'),
+                   (4.4, 'Soft'), (99, 'Heavy')):
+        if v < cut:
+            return g
+    return ''
+
+
+def pmu_french_day(date_str, courses=None, sleep=0.4, log=print):
+    """Every French gallop race PMU has for a date, in racecard format (+ results once run).
+
+    courses: optional set of fr_key()s to limit the fetch. Each race carries race['pmu'] =
+    {r, c, corde, parcours, piste, penetro, status} and every runner (non-runners included,
+    flagged) carries pmu_finish / pmu_sp. Trotting (ATTELE / MONTE) is skipped - Vanta is gallop only."""
+    from results_fetcher import fr_venue, fr_key
     d = datetime.date.fromisoformat(date_str)
     prog = _pmu_get(f'{PMU_BASE}/{d:%d%m%Y}')
-    out = {}
+    out = []
     for reunion in prog.get('programme', {}).get('reunions', []):
         if (reunion.get('pays') or {}).get('code') != 'FRA':
             continue
         name = (reunion.get('hippodrome') or {}).get('libelleCourt') or ''
-        key = _course_key(name)
-        if key in have:
-            continue   # RP already has this meeting (featured day) — RP data is richer
-        course = f"{PMU_COURSE_NAMES.get(key, name.upper())} (FR)"
+        course = fr_venue(name)
+        if courses is not None and fr_key(course) not in courses:
+            continue
         for c in reunion.get('courses', []):
             race_type = PMU_GALLOP.get(c.get('discipline'))
             if not race_type:
-                continue   # trotting (ATTELE / MONTE) — not scored by Prixm
+                continue
             r_no, c_no = reunion.get('numOfficiel'), c.get('numOrdre')
             try:
                 parts = _pmu_get(f'{PMU_BASE}/{d:%d%m%Y}/R{r_no}/C{c_no}/participants').get('participants', [])
             except Exception as e:
-                print(f"    [PMU] {course} C{c_no}: {e}")
+                log(f"    [PMU] {course} C{c_no}: {e}")
                 continue
-            time.sleep(0.4)
-            runners = [_pmu_runner(p) for p in parts]
-            runners = [r for r in runners if r['name'] and not r['non_runner']]
-            if not runners:
+            time.sleep(sleep)
+            runners = [r for r in (_pmu_runner(p) for p in parts) if r['name']]
+            if not any(not r['non_runner'] for r in runners):
                 continue
             dist_str, dist_f = _pmu_distance(c.get('distance'))
-            going_raw = ((c.get('penetrometre') or {}).get('intitule') or '').upper()
-            going_raw = going_raw.replace('É', 'E').replace('È', 'E')
             cat = c.get('categorieParticularite') or ''
             pattern = {'GROUPE_I': 'Group 1', 'GROUPE_II': 'Group 2', 'GROUPE_III': 'Group 3',
                        'LISTED': 'Listed'}.get(cat, '')
             start = c.get('heureDepart')
-            out.setdefault(course, []).append({
+            piste = (c.get('typePiste') or '').upper()
+            parcours = c.get('parcours') or ''
+            out.append({
                 'time': datetime.datetime.fromtimestamp(start / 1000).strftime('%H:%M') if start else '00:00',
                 'course': course,
                 'race_id': f'pmu-{date_str}-R{r_no}C{c_no}',
                 'race_name': (c.get('libelle') or '').title(),
                 'distance': dist_str,
                 'distance_round': dist_str,
-                'going': PMU_GOING.get(going_raw, going_raw.title()),
-                'field_size': len(runners),
+                'going': _pmu_going(c),
+                'field_size': len([r for r in runners if not r['non_runner']]),
                 'prize': '',
                 'race_class': None,
                 'pattern': pattern,
@@ -563,12 +583,118 @@ def fetch_pmu_french(date_str, have_courses):
                 'handicap': 'HANDICAP' in cat,
                 'age_band': '',
                 'distance_f': dist_f,
+                'surface': 'aw' if ('SABLE' in parcours.upper() or piste in ('PSF', 'SABLE')) else 'turf',
                 'source': 'pmu',
+                'pmu': {'r': r_no, 'c': c_no, 'corde': c.get('corde') or '', 'parcours': parcours,
+                        'piste': piste, 'penetro': (c.get('penetrometre') or {}).get('valeurMesure'),
+                        'status': c.get('statut') or ''},
                 'runners': runners,
             })
-        if course in out:
-            print(f"  + {course}: {len(out[course])} races from PMU (RP doesn't have this meeting yet)")
     return out
+
+
+def fetch_pmu_french(date_str, results):
+    """French gallop races from PMU that aren't already in the RP results -> {course: [race,...]}.
+
+    Per race, not per meeting: RP often lists only a couple of races of a French meeting
+    (e.g. Chantilly 2 of 8), so a PMU race is added unless an RP race of that track matches it
+    (same time +-10 min or runner overlap). RP races stay - their data is richer."""
+    from results_fetcher import fr_key
+    rp = {}
+    for c, rs in results.items():
+        if c.upper().endswith('(FR)'):
+            rp.setdefault(fr_key(c), []).extend(rs)
+    out = {}
+    for race in pmu_french_day(date_str):
+        have = rp.get(fr_key(race['course']), [])
+        if have and any(match_pmu_race(h, [race]) for h in have):
+            continue   # RP already has this race
+        race['runners'] = [r for r in race['runners'] if not r['non_runner']]
+        out.setdefault(race['course'], []).append(race)
+    for course, races in out.items():
+        print(f"  + {course}: {len(races)} races from PMU (not on RP's card)")
+    return out
+
+
+def merge_pmu_french(results, date_str):
+    """Add fetch_pmu_french() races into results (course -> races), merged with RP's, sorted by time."""
+    for course, races in fetch_pmu_french(date_str, results).items():
+        results[course] = sorted(results.get(course, []) + races, key=lambda x: x.get('time', ''))
+    return results
+
+
+def canonicalise_french(results):
+    """Rename RP's French courses to the canonical name ('MARSEILLE PONT-DE-VIVAUX (FR)' ->
+    'Marseille Vivaux (FR)') so RP and PMU meetings of the same track never show twice."""
+    from results_fetcher import fr_venue, is_france
+    out = {}
+    for course, races in results.items():
+        name = fr_venue(course) if is_france(course) else course
+        for r in races:
+            if name != course:
+                r['course'] = name
+        out.setdefault(name, []).extend(races)
+    return out
+
+
+def match_pmu_race(race, cands):
+    """Find the PMU race for a card race: same race_id, else start time within 10 min, else names."""
+    from results_fetcher import normalize_name
+    rid = race.get('race_id') or ''
+    for p in cands:
+        if rid and p.get('race_id') == rid:
+            return p
+
+    def mins(t):
+        try:
+            h, m = (t or '').split(':')
+            return int(h) * 60 + int(m)
+        except ValueError:
+            return None
+    t0 = mins(race.get('time'))
+    names = {normalize_name(r.get('name')) for r in race.get('runners', [])}
+    best, score = None, 0
+    for p in cands:
+        ov = len(names & {normalize_name(r.get('name')) for r in p.get('runners', [])})
+        t1 = mins(p.get('time'))
+        close = t0 is not None and t1 is not None and abs(t0 - t1) <= 10
+        sc = ov + (5 if close else 0)
+        if (close or ov >= 3) and sc > score:
+            best, score = p, sc
+    return best
+
+
+def enrich_french_from_pmu(results, date_str):
+    """RP-sourced French races: add PMU's stall / French rating / career / rail side (RP keeps
+    RPR/TS). Matched by course + start time (+-10 min), else by runner-name overlap."""
+    from results_fetcher import fr_key, normalize_name
+    rp_fr = {c: rs for c, rs in results.items() if c.upper().endswith('(FR)') and
+             any(r.get('source') != 'pmu' for r in rs)}
+    if not rp_fr:
+        return
+    pmu = pmu_french_day(date_str, courses={fr_key(c) for c in rp_fr})
+    for course, races in rp_fr.items():
+        cands = [p for p in pmu if fr_key(p['course']) == fr_key(course)]
+        for race in races:
+            if race.get('source') == 'pmu':
+                continue
+            m = match_pmu_race(race, cands)
+            if not m:
+                continue
+            race['pmu'] = m['pmu']
+            race.setdefault('surface', m.get('surface'))
+            if not race.get('going'):
+                race['going'] = m.get('going')
+            by = {normalize_name(r['name']): r for r in m['runners']}
+            for ru in race.get('runners', []):
+                p = by.get(normalize_name(ru.get('name')))
+                if not p:
+                    continue
+                for k in ('draw', 'career', 'musique', 'kg'):
+                    if p.get(k) is not None and not ru.get(k):
+                        ru[k] = p[k]
+                if not ru.get('ofr') and p.get('ofr'):
+                    ru['ofr'] = p['ofr']
 
 
 def probe_availability(date_str):
@@ -732,6 +858,30 @@ def main():
             print("☘ Emerald scoring + 🧭 track-fit analysis applied")
         except Exception as e:
             print(f"  [Emerald] skipped: {e}")
+        try:
+            # 🔭 Model: data chance + eye-catchers (display only — never changes scores)
+            from eye_model import annotate_card
+            annotate_card(output, date=target_date)
+        except Exception as e:
+            print(f"  [🔭 Model] skipped: {e}")
+        try:
+            # StatPlus: 10-year model, daily shortlist (writes private files only, the card is not changed)
+            from second_opinion import annotate_card as _second
+            _second(output, target_date)
+        except Exception as e:
+            print(f"  [StatPlus] skipped: {e}")
+        try:
+            # Jockeys tab: today's UK and Irish rides (writes its own private file, the card is not changed)
+            from jockey_lab import annotate_card as _jockeys
+            _jockeys(output, target_date)
+        except Exception as e:
+            print(f"  [Jockeys] skipped: {e}")
+        try:
+            # Runner files: horse, jockey, yard and field for every race (about a minute; reads the files of the two steps above, so keep it last)
+            from runner_file import annotate_card as _runners
+            _runners(output, target_date)
+        except Exception as e:
+            print(f"  [Runner files] skipped: {e}")
 
     if args.one_off:
         save_one_off(output, target_date)

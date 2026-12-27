@@ -23,6 +23,8 @@ from html.parser import HTMLParser
 
 OUTPUT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEBUG = False
+RACE_DELAY = 0.3   # seconds between result-page requests (backfills raise this to stay polite)
+LAST_HTTP_ERROR = None  # e.g. 406 when Racing Post is rate-limiting this machine
 
 EXCLUDED_VENUES = [
     # Asia / HK / Middle East
@@ -30,38 +32,127 @@ EXCLUDED_VENUES = [
     'hanshin', 'chukyo', 'fukushima', 'nakayama', 'tokyo', 'niigata', 'kyoto',
     # Australasia
     'rosehill', 'flemington', 'morphettville', 'eagle farm', 'doomben',
-    'hawkesbury', 'ascot aus', 'gold coast', 'northam', 'scone',
+    'hawkesbury', 'ascot aus', 'gold coast', 'northam', 'scone', 'sunshine coast', 'caulfield',
     # South Africa
     'turffontein', 'scottsville', 'greyville',
     # USA / Canada
     'oaklawn park', 'gulfstream park', 'keeneland', 'aqueduct', 'santa anita',
     'belmont park', 'belmont at the big a', 'churchill downs', 'laurel park',
-    'lone star park', 'percy warner', 'middleburg', 'great meadow', 'woodbine', 'saratoga',
-    'hipodromo',
+    'lone star park', 'percy warner', 'middleburg', 'great meadow', 'camden', 'woodbine', 'saratoga',
+    'hipodromo', 'del mar',
     # South America
-    'cidade jardim', 'monterrico', 'gavea', 'palermo',
+    'cidade jardim', 'monterrico', 'gavea', 'palermo', 'san isidro',
     # France
     'saint cloud', 'longchamp', 'deauville', 'chantilly', 'auteuil',
-    'compiegne', 'toulouse', 'bordeaux', 'les landes', 'nantes', 'vichy', 'le lion',
+    'compiegne', 'toulouse', 'bordeaux', 'les landes', 'nantes', 'vichy', 'le lion', 'la teste de buch',
     # Germany / Italy
     'san siro', 'munich', 'dusseldorf', 'krefeld', 'hoppegarten', 'dortmund', 'baden baden',
     'cologne', 'koln', 'firenze', 'randwick',
-    # Ireland (all)
-    'punchestown', 'leopardstown', 'curragh', 'naas', 'cork',
-    'killarney', 'gowran park', 'roscommon', 'navan', 'limerick',
-    'clonmel', 'wexford', 'tramore', 'kilbeggan', 'ballinrobe', 'sligo',
-    'down royal', 'bellewstown', 'downpatrick', 'dundalk', 'tipperary',
-    'fairyhouse', 'galway', 'laytown',
+    # Ireland is NOT excluded any more — Irish races are logged for the Emerald engine
+    # (engine='emerald'), see IRE_TRACKS / is_ireland() below.
     # Meta
     'free to air', 'scoop', 'worldwide stakes', 'world pool',
     # Sweden
     'bro park',
+    # Leaked into Prixm history before the UK whitelist (2026-10-11) — kept in sync with the HTML list
+    'hamburg', 'hanover', 'veliefendi', 'la zarzuela', 'kokura', 'sapporo', 'hakodate', 'ellerslie',
+    'hastings (nz)', 'monmouth park', 'colonial downs', 'kentucky downs', 'delaware park', 'parx',
+    'penn national', 'prairie meadows', 'presque isle', 'remington park', 'mountaineer', 'thistledown',
+    'los alamitos', 'century mile', 'club hipico',
 ]
+
+
+def _uk_tracks():
+    """UK (GB) track keys from the track database (scripts/build_track_profiles.py TRACKS)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from build_track_profiles import TRACKS
+        return sorted(k for k, t in TRACKS.items() if t.get('country') == 'GB')
+    except Exception as e:
+        print(f'  [WARN] UK track list unavailable ({e}) - only the EXCLUDED_VENUES blacklist applies')
+        return []
+
+
+UK_TRACKS = _uk_tracks()
+_warned_unknown = set()
+
+
+def _venue_key(venue_name):
+    v = re.sub(r'\([^)]*\)', ' ', (venue_name or '').lower()).replace('-', ' ')
+    return re.sub(r'^(the|great) ', '', re.sub(r'\s+', ' ', v).strip())
+
+
+def is_uk(venue_name):
+    """Whitelist: a known UK track ("Fontwell" ↔ fontwell park, "Newmarket July" → newmarket)."""
+    k = _venue_key(venue_name)
+    return bool(k) and any(k == t or k.startswith(t + ' ') or t.startswith(k + ' ') for t in UK_TRACKS)
 
 
 def is_excluded(venue_name):
     v = venue_name.lower().strip().replace('-', ' ')
-    return any(ex in v for ex in EXCLUDED_VENUES)
+    if is_france(v) or any(ex in v for ex in EXCLUDED_VENUES):  # France: Ledger-only, see is_france()
+        return True
+    # Whitelist (2026-10-11): anything not a known UK or Irish track is foreign. The blacklist alone let
+    # 87 US/Japan/NZ/German/Turkish races leak into Prixm history (Saratoga, Del Mar, Kentucky Downs...).
+    if UK_TRACKS and not is_uk(v) and not is_ireland(v):
+        if v not in _warned_unknown and not re.search(r'\([a-z]{2,3}\)', v.replace('(aw)', '')):
+            _warned_unknown.add(v)
+            print(f'  [SKIP] {venue_name}: not a known UK/Irish track - add it to build_track_profiles.py if it is UK')
+        return True
+    return False
+
+
+# Single source of truth for Irish tracks (ROI + Northern Ireland — both race under the
+# Irish authority and RP tags them "(IRE)"). Scored and logged by the Emerald engine.
+# qualifying_exporter.py and weather_fetcher.py import this list; the HTML keeps a synced copy.
+IRE_TRACKS = [
+    'ballinrobe', 'bellewstown', 'clonmel', 'cork', 'curragh', 'down royal',
+    'downpatrick', 'dundalk', 'fairyhouse', 'galway', 'gowran park', 'kilbeggan',
+    'killarney', 'laytown', 'leopardstown', 'limerick', 'listowel', 'naas',
+    'navan', 'punchestown', 'roscommon', 'sligo', 'thurles', 'tipperary',
+    'tramore', 'wexford',
+]
+
+
+def is_ireland(venue_name):
+    v = (venue_name or '').lower().strip().replace('-', ' ')
+    if '(ire)' in v:
+        return True
+    v = re.sub(r'\s*\([^)]*\)', ' ', v)
+    v = re.sub(r'\s+', ' ', v).strip()
+    return any(v == t or v.startswith(t + ' ') or v.startswith('the ' + t) for t in IRE_TRACKS)
+
+
+def engine_for_venue(venue_name):
+    if is_ireland(venue_name):
+        return 'emerald'
+    if is_france(venue_name):
+        return 'vanta'
+    return 'prixm'
+
+
+# In-running comment → running style. Shared vocabulary with the HTML's classifyRunStyle().
+_STYLE_RULES = [
+    ('FR', ('made all', 'made virtually all', 'led', 'set pace', 'set strong pace', 'set steady pace', 'disputed lead', 'with leader', 'pressed leader', 'dictated')),
+    ('P',  ('prominent', 'tracked leader', 'tracked leaders', 'chased leader', 'chased leaders', 'close up', 'handy', 'in touch with leader')),
+    ('HU', ('held up', 'in rear', 'towards rear', 'behind early', 'dropped in', 'last early', 'always behind', 'always in rear', 'never nearer')),
+    ('MD', ('midfield', 'mid-division', 'mid division', 'in touch', 'raced in mid')),
+]
+_STYLE_RX = [(s, re.compile(r'\b' + re.escape(k) + r'\b')) for s, keys in _STYLE_RULES for k in keys]
+
+
+def classify_run_style(comment):
+    """FR/P/MD/HU from the earliest position phrase in an RP in-running comment, or None.
+    Word-boundary match so 'led' never fires inside 'settled'/'pulled'."""
+    if not comment:
+        return None
+    text = comment.lower()
+    best = None
+    for style, rx in _STYLE_RX:
+        m = rx.search(text)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), style)
+    return best[1] if best else None
 
 
 def fetch_url(url, headers=None):
@@ -87,6 +178,12 @@ def fetch_url(url, headers=None):
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return resp.read().decode('utf-8', errors='replace'), resp.status
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as e:
+            global LAST_HTTP_ERROR
+            LAST_HTTP_ERROR = getattr(e, 'code', None)
+            if LAST_HTTP_ERROR in (403, 406, 429):
+                # Blocked / rate-limited — retrying immediately only makes it worse
+                print(f"  FETCH FAILED {url}: {e} — Racing Post is refusing requests (rate limit). Try again later.")
+                return None, 0
             if attempt == 2:
                 print(f"  FETCH FAILED {url}: {e}")
                 return None, 0
@@ -105,19 +202,70 @@ def debug_save(filename, content):
 
 
 # ═══════════════════════════════════════════════════════════════
+# __NEXT_DATA__ helper (RP site is a Next.js app — as of 2026-08-26
+# the results index and individual race pages carry no server-rendered
+# HTML for the race data at all; everything lives in this JSON blob)
+# ═══════════════════════════════════════════════════════════════
+
+_NEXT_DATA_RE = re.compile(
+    r'__NEXT_DATA__"\s*type="application/json">(.*?)</script>', re.DOTALL
+)
+
+
+def parse_next_data(html):
+    m = _NEXT_DATA_RE.search(html)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return None
+
+
+# ═══════════════════════════════════════════════════════════════
 # STEP 1: Parse the results INDEX page to get race links
 # ═══════════════════════════════════════════════════════════════
 
 def parse_results_index(html, date_str):
     """
     Parse RP results index page. Extract race links with course names.
-    RP URLs follow pattern: /results/{course_id}/{course-slug}/{date}/{race_id}
+    RP embeds all results-index data in __NEXT_DATA__ JSON
+    (initialState.results.data -> list of meetings -> races[]).
     """
     race_links = []
     seen_ids = set()
 
-    # Strategy 1: Find all <a> tags linking to individual race results
-    # Pattern: href="/results/NUMBER/COURSE-SLUG/DATE/RACE_ID"
+    data = parse_next_data(html)
+    meetings = []
+    if data:
+        try:
+            meetings = data['props']['pageProps']['initialState']['results']['data'] or []
+        except (KeyError, TypeError):
+            meetings = []
+
+    for meeting in meetings:
+        course_name = meeting.get('courseName', '')
+        course_id = str(meeting.get('courseId', ''))
+        for race in meeting.get('races', []):
+            race_id = str(race.get('raceUid', ''))
+            href = race.get('fullResultLink', '')
+            if not race_id or not href or race_id in seen_ids:
+                continue
+            seen_ids.add(race_id)
+            race_links.append({
+                'race_id': race_id,
+                'course_id': course_id,
+                'href': href,
+                'course': course_name,
+                'course_slug': race.get('courseKey', ''),
+            })
+
+    if race_links:
+        print(f"  Found {len(race_links)} race links (__NEXT_DATA__)")
+        return race_links
+
+    # Fallback: old server-rendered HTML pattern, kept in case RP
+    # reverts to anchor-tag markup for some page variant.
     for m in re.finditer(
         r'href="(/results/(\d+)/([^/]+)/[^/]+/(\d+))"',
         html
@@ -141,76 +289,7 @@ def parse_results_index(html, date_str):
             'course_slug': course_slug
         })
 
-    if race_links:
-        print(f"  Found {len(race_links)} race links (URL pattern)")
-        return race_links
-
-    # Strategy 2: Construct URLs from race panel data attributes.
-    # RP index page has: data-diffusion-race-id="RACE_ID"
-    #                    data-test-selector="race-panel-COURSE_ID-TIME"
-    #                    data-diffusion-coursename="VENUE"
-    # Winning-times links provide course_id -> slug mapping.
-    slug_map = {}
-    for m in re.finditer(
-        r'href="/results/(\d+)/([^/]+)/' + re.escape(date_str) + r'/winning-times"',
-        html
-    ):
-        slug_map[m.group(1)] = m.group(2)
-
-    for m in re.finditer(
-        r'<div[^>]*data-diffusion-coursename="([^"]+)"[^>]*'
-        r'data-diffusion-race-id="(\d+)"[^>]*'
-        r'data-test-selector="race-panel-(\d+)-[^"]*"',
-        html
-    ):
-        course_name_raw = m.group(1)
-        race_id = m.group(2)
-        course_id = m.group(3)
-
-        if race_id in seen_ids:
-            continue
-        seen_ids.add(race_id)
-
-        slug = slug_map.get(course_id, course_name_raw.lower().replace(' ', '-'))
-        href = f'/results/{course_id}/{slug}/{date_str}/{race_id}'
-        course_name = course_name_raw.title()
-
-        race_links.append({
-            'race_id': race_id,
-            'course_id': course_id,
-            'href': href,
-            'course': course_name,
-            'course_slug': slug
-        })
-
-    if race_links:
-        print(f"  Found {len(race_links)} race links (panel data)")
-        return race_links
-
-    # Strategy 3: Broader regex — any /results/ link with a numeric final segment
-    for m in re.finditer(r'href="(/results/[^"]*?/(\d{4,}))"', html):
-        href = m.group(1)
-        race_id = m.group(2)
-        if 2020 <= int(race_id) <= 2030:
-            continue
-        if race_id in seen_ids:
-            continue
-        seen_ids.add(race_id)
-
-        parts = href.strip('/').split('/')
-        course_name = ''
-        for p in parts[1:]:
-            if not p.isdigit() and not re.match(r'\d{4}-\d{2}-\d{2}', p):
-                course_name = p.replace('-', ' ').title()
-                break
-
-        race_links.append({
-            'race_id': race_id,
-            'href': href,
-            'course': course_name
-        })
-
-    print(f"  Found {len(race_links)} race links (broad pattern)")
+    print(f"  Found {len(race_links)} race links (HTML fallback)")
     return race_links
 
 
@@ -218,40 +297,98 @@ def parse_results_index(html, date_str):
 # STEP 2: Parse individual race result pages
 # ═══════════════════════════════════════════════════════════════
 
+def _race_result_data(html):
+    """Pull initialState.raceResult.data out of a result page's __NEXT_DATA__."""
+    data = parse_next_data(html)
+    if not data:
+        return None
+    try:
+        return data['props']['pageProps']['initialState']['raceResult']['data']
+    except (KeyError, TypeError):
+        return None
+
+
+def extract_going_from_html(html):
+    """Going printed on the RP result page (header.going) — the going at race time, which can differ
+    from the racecard going after rain. '' when absent. Added 2026-11-30 (weather tracking)."""
+    rr = _race_result_data(html)
+    try:
+        return ((rr or {}).get('header') or {}).get('going') or ''
+    except AttributeError:
+        return ''
+
+
 def extract_race_time_from_html(html):
     """Extract race time (HH:MM, 24-hour) from a result page."""
-    # Best source: data-analytics-race-date-time="2026-04-08T13:38:00+01:00"
+    rr = _race_result_data(html)
+    if rr:
+        for key in ('raceDatetime', 'localRaceDatetime'):
+            dt = rr.get(key)
+            m = re.search(r'T(\d{2}):(\d{2})', dt or '')
+            if m:
+                return f'{m.group(1)}:{m.group(2)}'
+
+    # Fallback: old server-rendered HTML markers
     m = re.search(r'data-analytics-race-date-time="[^"]*T(\d{2}):(\d{2})', html)
     if m:
         return f'{m.group(1)}:{m.group(2)}'
-
-    # Fallback: data-directive-race-replay-datetime
     m = re.search(r'data-directive-race-replay-datetime="[^"]*T(\d{2}):(\d{2})', html)
     if m:
         return f'{m.group(1)}:{m.group(2)}'
-
-    # Fallback: raceTime class (but this is 12-hour, so try to convert)
-    m = re.search(r'raceTime">\s*(\d{1,2}):(\d{2})', html)
-    if m:
-        h, mn = int(m.group(1)), m.group(2)
-        # RP 12-hour times: morning races (before noon) would be <12, afternoon >=1
-        # If h <= 12 and it's likely afternoon (most UK racing), add 12
-        if h < 10:
-            h += 12  # 1:38 → 13:38
-        return f'{h}:{mn}'
-
     return ''
 
 
 def extract_results_from_page(html):
     """
     Extract finishing positions and extra fields from an RP race result page.
-    Primary: per table-row extraction (captures distance_beaten, draw, age, lbs, jockey).
-    Fallback: list-based pairing if row extraction yields nothing.
+    Primary: __NEXT_DATA__ JSON (initialState.raceResult.data.runners).
+    Fallback: legacy HTML table-row regex, kept in case RP reverts markup.
     """
-    results = []
+    rr = _race_result_data(html)
+    if rr and rr.get('runners'):
+        results = []
+        for r in rr['runners']:
+            outcome = str(r.get('outcomeCode') or '').strip()
+            odds = r.get('odds')
 
-    # ── PRIMARY: per-row extraction ─────────────────────────────────────────
+            draw = None
+            draw_m = re.search(r'\((\d+)\)', r.get('drawLabel') or '')
+            if draw_m:
+                draw = int(draw_m.group(1))
+
+            lbs = r.get('weightCarriedLbs')
+            if lbs is None:
+                st, lb = r.get('weightStones'), r.get('weightPounds')
+                if st is not None and lb is not None:
+                    try:
+                        lbs = int(st) * 14 + int(lb)
+                    except (TypeError, ValueError):
+                        lbs = None
+
+            results.append({
+                'name':             clean_name(r.get('horseName', '')),
+                'finish_pos':       parse_pos_text(outcome),
+                'non_runner':       False,
+                'pull_out':         outcome.upper() in ('PU', 'P'),
+                'sp':               fractional_to_decimal(odds),
+                'sp_raw':           odds,
+                'distance_beaten':  r.get('beatenDistance'),
+                'draw':             draw,
+                'age':              r.get('age'),
+                'lbs':              lbs,
+                'jockey_result':    clean_name(r.get('jockeyName', '')) if r.get('jockeyName') else None,
+                # RP in-running comment ("Prominent, outpaced over 1f out…") — source for running
+                # style / stamina in the Horse × Track cross analysis and pace map.
+                'run_comment':      ((r.get('comment') or {}).get('comment') if isinstance(r.get('comment'), dict) else r.get('comment')) or None,
+            })
+        for nr in (rr.get('nonRunners') or []):
+            name = (nr.get('horseName') or '').strip()
+            if name:
+                results.append({'name': clean_name(name), 'finish_pos': None, 'non_runner': True, 'pull_out': False})
+        return results
+
+    # ── FALLBACK: legacy HTML table-row extraction ──────────────────────────
+    results = []
     table_rows = re.findall(
         r'data-test-selector="table-row".*?(?=data-test-selector="table-row"|</tbody>)',
         html, re.DOTALL
@@ -294,11 +431,10 @@ def extract_results_from_page(html):
             'jockey_result':    clean_name(jky_m.group(1).strip()) if jky_m else None,
         })
     if results:
-        # Non-runners appended below, then return
         _append_non_runners(html, results)
         return results
 
-    # ── FALLBACK: list-based extraction (no extra fields) ───────────────────
+    # ── FALLBACK 2: list-based extraction (no extra fields) ─────────────────
     positions = [m.group(1).strip() for m in re.finditer(
         r'data-test-selector="text-horsePosition"[^>]*>\s*(\w+)', html, re.DOTALL)]
     names = [m.group(1).strip() for m in re.finditer(
@@ -400,12 +536,19 @@ def classify_segment(is_hcap, gap, top_score, surface, going=''):
     return 'other'
 
 
-def classify_profile(surface, race_type):
+def classify_profile(surface, race_type, engine='prixm'):
     rt = (race_type or '').lower()
     s = (surface or '').lower()
+    is_nh = any(x in rt for x in ['hurdle', 'chase', 'nh flat', 'bumper'])
+    if engine == 'emerald':
+        # Emerald calibrates on two Irish profiles; Dundalk AW sits in ire_flat.
+        return 'ire_nh' if is_nh else 'ire_flat'
+    if engine == 'vanta':
+        # Vanta (France) calibrates on two French profiles; PSF (all-weather) sits in fr_flat.
+        return 'fr_nh' if is_nh else 'fr_flat'
     if s in ('aw', 'all-weather'):
         return 'aw'
-    if any(x in rt for x in ['hurdle', 'chase', 'nh flat', 'bumper']):
+    if is_nh:
         return 'nh'
     return 'turf_flat'
 
@@ -557,6 +700,14 @@ def match_result_to_race(result_entries, race):
             result['age'] = entry['age']
         if entry.get('lbs') is not None:
             result['lbs'] = entry['lbs']
+        if entry.get('run_comment'):
+            result['run_comment'] = entry['run_comment']
+            style = classify_run_style(entry['run_comment'])
+            if style:
+                result['run_style'] = style
+        # Emerald-scored runners keep the Prixm score alongside for engine-vs-engine comparison
+        if pred.get('prixm_score') is not None:
+            result['prixm_score'] = pred['prixm_score']
         matched.append(result)
     return matched
 
@@ -630,8 +781,25 @@ def save_results_history(history):
     js_path = os.path.join(OUTPUT_DIR, 'results_history.js')
     tmp_path = path + '.tmp'
     tmp_js = js_path + '.tmp'
+    # calibrations.json (written by the DB server when a calibration is applied) is the source of
+    # truth for both engines' version history — embed it so JSON/file:// mode and GitHub Pages
+    # show Prixm 2.x / Emerald versions too (they previously fell back to "1.0 base").
     try:
-        data = json.dumps(history, indent=2, default=str)
+        calib_path = os.path.join(OUTPUT_DIR, 'calibrations.json')
+        if os.path.exists(calib_path):
+            with open(calib_path, encoding='utf-8') as f:
+                calibs = json.load(f)
+            if isinstance(calibs, list) and calibs:
+                history['calibrations'] = calibs
+                wp = history.setdefault('weight_profiles', {})
+                for c in sorted((c for c in calibs if c.get('applied')), key=lambda c: c.get('date') or ''):
+                    if c.get('profile') and c.get('new_weights'):
+                        wp[c['profile']] = c['new_weights']
+    except Exception:
+        pass
+    try:
+        # compact (no indent): 75MB -> 40MB, keeps the file well under GitHub's 100MB limit
+        data = json.dumps(history, default=str, separators=(',', ':'))
         # Write JSON (for fetch-based loading)
         with open(tmp_path, 'w', encoding='utf-8') as f:
             f.write(data)
@@ -672,15 +840,33 @@ def find_dates_missing_sp(history):
     return sorted(dates)
 
 
-def _fetch_and_log(target_date, history, force_reprocess=False):
+def find_dates_missing_extra_fields(history):
+    """Return sorted list of dates >= 2026-04-08 where any non-NR runner lacks
+    the fields added 2026-06-12 (distance_beaten/draw/age/lbs/jockey_result)."""
+    dates = set()
+    today = datetime.date.today().isoformat()
+    for race in history.get('races', []):
+        d = race.get('date', '')
+        if d < '2026-04-08' or d >= today:
+            continue
+        for r in race.get('results', []):
+            if not r.get('non_runner') and 'draw' not in r:
+                dates.add(d)
+                break
+    return sorted(dates)
+
+
+def _fetch_and_log(target_date, history, force_reprocess=False, race_json_override=None, only_engine=None):
     """Fetch RP results for target_date, log into history (mutated in place).
 
     force_reprocess=True bypasses the already-logged skip guard so SP data
     can be backfilled for races that were logged before SP scraping existed.
+    race_json_override: use this racecard dict instead of the archive (Emerald backfill
+    passes a re-scored copy). only_engine: 'emerald'/'prixm' limits which races are fetched.
     Returns (logged, skipped, failed, no_results).
     """
     # Load race JSON for predicted score matching
-    race_json = load_race_json(target_date)
+    race_json = race_json_override if race_json_override is not None else load_race_json(target_date)
     if race_json:
         venue_list = [v for v in race_json.get('venues', {}).keys() if not is_excluded(v)]
         print(f"Loaded race data: {len(venue_list)} venues (excl. excluded)")
@@ -710,6 +896,9 @@ def _fetch_and_log(target_date, history, force_reprocess=False):
     race_links = [l for l in race_links if not is_excluded(l.get('course', ''))]
     if before != len(race_links):
         print(f"  Filtered: {before} -> {len(race_links)} (excluded {before - len(race_links)} foreign venues)")
+    if only_engine:
+        race_links = [l for l in race_links if engine_for_venue(l.get('course', '')) == only_engine]
+        print(f"  Engine filter '{only_engine}': {len(race_links)} races")
 
     by_course = {}
     for l in race_links:
@@ -722,6 +911,7 @@ def _fetch_and_log(target_date, history, force_reprocess=False):
     failed = 0
     no_results = 0
 
+    save_rp_runs = None
     for i, link in enumerate(race_links):
         course = link['course']
         race_id = link.get('race_id', '')
@@ -744,6 +934,15 @@ def _fetch_and_log(target_date, history, force_reprocess=False):
             print(f"FETCH FAILED ({page_status})")
             failed += 1
             continue
+
+        try:
+            # StatPlus: keep the whole result page (sire, owner, headgear, rating...) in rp_runs. No extra download.
+            if save_rp_runs is None:
+                sys.path.insert(0, os.path.join(OUTPUT_DIR, 'engine'))
+                from second_opinion import save_rp_runs
+            save_rp_runs(_race_result_data(page_html), target_date if isinstance(target_date, str) else target_date.isoformat())
+        except Exception as e:
+            print(f"[StatPlus history: {e}] ", end='')
 
         if i == 0:
             debug_save('debug_race_result.html', page_html)
@@ -813,6 +1012,8 @@ def _fetch_and_log(target_date, history, force_reprocess=False):
                 'jockey': '', 'trainer': '', 'predicted_score': 0,
                 'predicted_confidence': '', 'score_breakdown': {},
                 'sp': r.get('sp'), 'sp_raw': r.get('sp_raw'),
+                **({'run_comment': r['run_comment'], 'run_style': classify_run_style(r['run_comment'])}
+                   if r.get('run_comment') else {}),
             } for r in result_entries]
 
         going_str = (json_race or {}).get('going', '')
@@ -823,9 +1024,17 @@ def _fetch_and_log(target_date, history, force_reprocess=False):
             going=going_str,
             json_race_surface=(json_race or {}).get('surface', ''),
         )
-        profile = classify_profile(surface, (json_race or {}).get('race_type', ''))
+        engine = engine_for_venue(course)
+        profile = classify_profile(surface, (json_race or {}).get('race_type', ''), engine)
 
         winner = next((m for m in matched if m.get('finish_pos') == 1), None)
+        # Watchback (improvement.md Feature 3): attach winner_sp/winner_name to every
+        # runner's own result row — auto-derived, not manual. interference/finishing_trend
+        # are manual-input only and are never set here.
+        if winner:
+            for m in matched:
+                m['winner_sp'] = winner.get('sp')
+                m['winner_name'] = winner.get('name')
         is_hcap = bool((json_race or {}).get('handicap', False))
         scored = sorted(
             [m.get('predicted_score', 0) for m in matched if m.get('predicted_score')],
@@ -840,13 +1049,23 @@ def _fetch_and_log(target_date, history, force_reprocess=False):
             'race_name': (json_race or {}).get('name', (json_race or {}).get('race_name', '')),
             'field_size': (json_race or {}).get('field_size', len(result_entries)),
             'going': going_str,
+            'going_result': extract_going_from_html(page_html),   # going at race time (RP result page)
             'surface': surface,
             'race_type': (json_race or {}).get('race_type', ''),
             'profile': profile,
             'handicap': is_hcap,
-            'segment': classify_segment(is_hcap, gap_val, top_score, surface, going_str),
+            # Prixm segments (golden/silver/…) are UK-only. Emerald races get their own
+            # segment tag; Emerald segments are discovered later from its own results.
+            'segment': 'emerald' if engine == 'emerald' else classify_segment(is_hcap, gap_val, top_score, surface, going_str),
+            'engine': engine,
             'winner_price': winner.get('sp') if winner else None,
             'winner_price_raw': winner.get('sp_raw') if winner else None,
+            # winner_name lives per-runner (result['winner_name'], set below) —
+            # not duplicated at race level since races table has no such column.
+            # improvement.md Phase 2 — STAT+ distance/class bands. Sourced from the
+            # matched racecard (json_race); None when no racecard match was found.
+            'distance_f': (json_race or {}).get('distance_f'),
+            'race_class': (json_race or {}).get('race_class'),
             'results': matched
         }
 
@@ -862,9 +1081,263 @@ def _fetch_and_log(target_date, history, force_reprocess=False):
             price_str = f" @ {winner['sp']}SP" if winner.get('sp') else ''
             winner_info = f" — {winner['name']}{price_str}"
         print(f"OK {race_time} ({finishers} finishers, {matched_tag}){winner_info}")
-        time.sleep(0.3)
+        time.sleep(RACE_DELAY)
 
     return logged, skipped, failed, no_results
+
+
+def is_france(venue_name):
+    """French racing: shown on the race cards (display only) and its results kept in the
+    Ledger-only bet_results table — never in results_history / stats / calibration."""
+    v = (venue_name or '').lower()
+    return '(fr)' in v or any(t in v.replace('-', ' ') for t in FRENCH_TRACKS)
+
+
+FRENCH_TRACKS = ['longchamp', 'deauville', 'saint cloud', 'chantilly', 'auteuil', 'compiegne', 'toulouse',
+                 'bordeaux', 'les landes', 'nantes', 'vichy', 'le lion', 'la teste de buch', 'craon',
+                 'maisons laffitte', 'clairefontaine', 'cagnes', 'fontainebleau', 'strasbourg', 'lyon',
+                 'la cepiere', 'borely', 'pont de vivaux', 'le bouscat', 'salon de provence', 'pau',
+                 'enghien', 'pornichet', 'dieppe', 'mont de marsan', 'moulins']
+
+# ── Vanta: one canonical name per French track ───────────────────────────────
+# Racing Post and PMU spell French tracks differently ("MARSEILLE PONT-DE-VIVAUX" vs "PONT DE VIVAUX",
+# "Toulouse" vs "LA CEPIERE", "PARISLONGCHAMP" vs "Longchamp"). fr_key() squashes a name to
+# letters only; FR_CANON maps every known spelling to one display name. Unknown tracks fall back to
+# a title-cased name, so a new track still logs (it just has no track profile yet).
+FR_CANON = {
+    'LONGCHAMP': 'Longchamp', 'PARISLONGCHAMP': 'Longchamp',
+    'SAINTCLOUD': 'Saint-Cloud', 'CHANTILLY': 'Chantilly', 'DEAUVILLE': 'Deauville', 'AUTEUIL': 'Auteuil',
+    'COMPIEGNE': 'Compiegne', 'FONTAINEBLEAU': 'Fontainebleau', 'CLAIREFONTAINE': 'Clairefontaine',
+    'MAISONSLAFFITTE': 'Maisons-Laffitte', 'ENGHIEN': 'Enghien',
+    'TOULOUSE': 'Toulouse', 'LACEPIERE': 'Toulouse',
+    'MARSEILLEBORELY': 'Marseille Borely', 'BORELY': 'Marseille Borely',
+    'MARSEILLEPONTDEVIVAUX': 'Marseille Vivaux', 'PONTDEVIVAUX': 'Marseille Vivaux', 'MARSEILLEVIVAUX': 'Marseille Vivaux',
+    'LYONPARILLY': 'Lyon Parilly', 'PARILLY': 'Lyon Parilly', 'LYONLASOIE': 'Lyon La Soie',
+    'BORDEAUX': 'Bordeaux Le Bouscat', 'LEBOUSCAT': 'Bordeaux Le Bouscat', 'BORDEAUXLEBOUSCAT': 'Bordeaux Le Bouscat',
+    'CAGNES': 'Cagnes-sur-Mer', 'CAGNESSURMER': 'Cagnes-sur-Mer', 'CAGNESMER': 'Cagnes-sur-Mer',
+    'LECROISELAROCHE': 'Le Croise-Laroche', 'SENONNESPOUANCE': 'Senonnes-Pouance', 'AIXLESBAINS': 'Aix-les-Bains',
+    'VITTEL': 'Vittel', 'CHOLET': 'Cholet', 'EVREUX': 'Evreux', 'CAVAILLON': 'Cavaillon',
+    'LATESTEDEBUCH': 'La Teste de Buch', 'LATESTE': 'La Teste de Buch',
+    'SALONDEPROVENCE': 'Salon-de-Provence', 'MONTDEMARSAN': 'Mont-de-Marsan',
+    'LESSABLESDOLONNE': "Les Sables-d'Olonne", 'NANCY': 'Nancy', 'NANCYBRABOIS': 'Nancy',
+    'AGEN': 'Agen', 'AGENLAGARENNE': 'Agen', 'SAINTBRIEUC': 'Saint-Brieuc', 'LEMANS': 'Le Mans',
+    'LELIONDANGERS': "Le Lion-d'Angers", 'LELION': "Le Lion-d'Angers", 'ANGERS': 'Angers',
+    'NANTES': 'Nantes', 'VICHY': 'Vichy', 'CRAON': 'Craon', 'STRASBOURG': 'Strasbourg', 'PAU': 'Pau',
+    'DIEPPE': 'Dieppe', 'PORNICHET': 'Pornichet', 'PORNICHETLABAULE': 'Pornichet', 'AMIENS': 'Amiens',
+    'MOULINS': 'Moulins', 'LESLANDES': 'Les Landes', 'CHATEAUBRIANT': 'Chateaubriant', 'DAX': 'Dax',
+    'TARBES': 'Tarbes', 'COMPIEGNEPMU': 'Compiegne', 'ARGENTAN': 'Argentan', 'LAVAL': 'Laval',
+    'MACHECOUL': 'Machecoul', 'SAINTMALO': 'Saint-Malo', 'LISIEUX': 'Lisieux', 'MAUQUENCHY': 'Mauquenchy',
+}
+
+
+def fr_key(name):
+    """'MARSEILLE PONT-DE-VIVAUX (FR)' -> 'MARSEILLEPONTDEVIVAUX' (letters only, accents dropped)."""
+    import unicodedata
+    n = re.sub(r'\(.*?\)', '', name or '')
+    n = unicodedata.normalize('NFKD', n).encode('ascii', 'ignore').decode().upper()
+    return re.sub(r'[^A-Z]', '', n)
+
+
+def fr_venue(name):
+    """Canonical French venue for logging/display: 'LA CEPIERE (FR)' -> 'Toulouse (FR)'."""
+    k = fr_key(name)
+    disp = FR_CANON.get(k)
+    if not disp:
+        raw = re.sub(r'\(.*?\)', '', name or '').strip()
+        disp = ' '.join(w.capitalize() for w in raw.lower().split()) or raw
+    return f'{disp} (FR)'
+
+
+# ═══════════════════════════════════════════════════════════════
+# Vanta (France) — results from PMU, logged with engine='vanta'
+# ═══════════════════════════════════════════════════════════════
+
+def _card_french_races(card):
+    """French races on a racecard dict, course names made canonical."""
+    out = []
+    for vkey, venue in ((card or {}).get('venues') or {}).items():
+        course = venue.get('course') or vkey
+        if not is_france(course):
+            continue
+        for race in venue.get('races', []):
+            race['course'] = fr_venue(race.get('course') or course)
+            out.append(race)
+    return out
+
+
+def _enrich_runners(race, pmu_race):
+    """Copy PMU's stall / French rating / career / musique onto card runners that lack them."""
+    by = {normalize_name(r['name']): r for r in pmu_race['runners']}
+    for ru in race.get('runners', []):
+        p = by.get(normalize_name(ru.get('name')))
+        if not p:
+            continue
+        for k in ('draw', 'career', 'musique', 'kg'):
+            if p.get(k) is not None and not ru.get(k):
+                ru[k] = p[k]
+        if not ru.get('ofr') and p.get('ofr'):
+            ru['ofr'] = p['ofr']
+    race['pmu'] = pmu_race['pmu']
+    if not race.get('going'):
+        race['going'] = pmu_race.get('going')
+    race.setdefault('surface', pmu_race.get('surface'))
+    if not race.get('distance_f'):
+        race['distance_f'] = pmu_race.get('distance_f')
+
+
+def log_vanta_results(target_date, history, card=None, hist_index=None, pmu_day=None, quiet=False):
+    """Log every finished French gallop race of target_date into history + race_data.db (engine='vanta').
+
+    Card races (archive / today's card) keep the scores shown that day; a race with no Vanta score
+    yet (old archive, or a PMU meeting that wasn't on the card) is Vanta-scored now from history
+    strictly before target_date — no look-ahead. Already-logged races are skipped.
+    Returns number of races logged."""
+    say = (lambda *a: None) if quiet else print
+    try:
+        from racecard_fetcher import pmu_french_day, match_pmu_race
+    except Exception as e:
+        say(f"  [Vanta] PMU client unavailable: {e}")
+        return 0
+    if pmu_day is None:
+        try:
+            pmu_day = pmu_french_day(target_date, log=say)
+        except Exception as e:
+            say(f"  [Vanta] PMU programme failed for {target_date}: {e}")
+            return 0
+    if card is None:
+        card = load_race_json(target_date)
+    card_races = _card_french_races(card)
+    done = {(r['venue'], r['time']) for r in history['races'] if r.get('date') == target_date and r.get('engine') == 'vanta'}
+    logged = 0
+    hist = hist_index
+    for pr in pmu_day:
+        finished = [r for r in pr['runners'] if isinstance(r.get('pmu_finish'), int)]
+        if not finished:
+            continue   # not run yet / abandoned
+        cands = [c for c in card_races if fr_key(c['course']) == fr_key(pr['course'])]
+        race = match_pmu_race(pr, cands) if cands else None
+        if race is not None:
+            _enrich_runners(race, pr)
+        else:
+            race = {k: v for k, v in pr.items()}
+            race['runners'] = [dict(r) for r in pr['runners'] if not r['non_runner']]
+        venue, rtime = fr_venue(race.get('course') or pr['course']), race.get('time') or pr['time']
+        if (venue, rtime) in done:
+            continue
+        runners = race.get('runners', [])
+        if not any((r.get('score_breakdown') or {}).get('class_earn') is not None for r in runners):
+            try:
+                sys.path.insert(0, os.path.join(OUTPUT_DIR, 'engine'))
+                from vanta_engine import score_race_vanta
+                from emerald_engine import HistoryIndex
+                if hist is None:
+                    hist = HistoryIndex(history['races'])
+                race['runners'] = score_race_vanta(race, runners, hist, target_date, venue)
+            except Exception as e:
+                say(f"  [Vanta] scoring failed {venue} {rtime}: {e}")
+        entries = []
+        for r in pr['runners']:
+            fin = r.get('pmu_finish') if isinstance(r.get('pmu_finish'), int) else None
+            entries.append({
+                'name': r['name'], 'finish_pos': fin, 'non_runner': r['non_runner'],
+                'pull_out': (not r['non_runner']) and fin is None,
+                'sp': r.get('pmu_sp'), 'sp_raw': f"{r['pmu_sp']}" if r.get('pmu_sp') else None,
+                'draw': r.get('draw'), 'age': r.get('age'), 'lbs': r.get('lbs'), 'jockey_result': r.get('jockey'),
+            })
+        matched = match_result_to_race(entries, race)
+        winner = next((m for m in matched if m.get('finish_pos') == 1), None)
+        if winner:
+            for m in matched:
+                m['winner_sp'] = winner.get('sp')
+                m['winner_name'] = winner.get('name')
+        race_type = pr.get('race_type') or race.get('race_type', '')
+        entry = {
+            'date': target_date, 'venue': venue, 'time': rtime,
+            'race_name': race.get('race_name') or pr.get('race_name', ''),
+            'field_size': len([m for m in matched if not m.get('non_runner')]),
+            'going': race.get('going') or pr.get('going', ''),
+            'surface': pr.get('surface') or 'turf',
+            'race_type': race_type,
+            'profile': classify_profile(pr.get('surface'), race_type, 'vanta'),
+            'handicap': bool(pr.get('handicap')),
+            'segment': 'vanta',
+            'engine': 'vanta',
+            'winner_price': winner.get('sp') if winner else None,
+            'winner_price_raw': winner.get('sp_raw') if winner else None,
+            'distance_f': pr.get('distance_f') or race.get('distance_f'),
+            'race_class': pr.get('pattern') or None,
+            'results': matched,
+        }
+        key = target_date + venue + rtime
+        history['races'] = [r for r in history['races'] if (r['date'] + r['venue'] + r['time']) != key]
+        history['races'].append(entry)
+        _write_to_sqlite(entry)
+        done.add((venue, rtime))
+        logged += 1
+        if hist is not None:
+            hist_add = getattr(hist, 'add_race', None)
+            if hist_add:
+                hist_add(entry)
+        say(f"  Vanta {venue} {rtime}: {len(finished)} finishers"
+            + (f" - {winner['name']} @ {winner.get('sp')}" if winner else ''))
+    return logged
+
+
+def fetch_ledger_only_results(target_date):
+    """Results for French races + any other excluded-venue race with an open 💷 Ledger bet.
+
+    Written to race_data.db `bet_results` only — never to results_history / races / runners, so
+    these venues stay out of every stat, calibration and export. They exist so Ledger bets settle.
+    Races already stored are skipped (safe to re-run). Returns races stored."""
+    try:
+        from db_server import get_conn, init_db, _venue_match
+    except Exception as e:
+        print(f"  [Ledger] excluded-venue results skipped: {e}")
+        return 0
+    conn = get_conn(); init_db(conn)
+    want = set()  # (venue, time) of open bets / acca legs at excluded venues
+    for b in conn.execute("SELECT venue, time, legs FROM bets WHERE result='O' AND date=?", (target_date,)).fetchall():
+        try:
+            legs = json.loads(b['legs'] or '[]')
+        except ValueError:
+            legs = []
+        for v, t in ([(l.get('venue'), l.get('time')) for l in legs] or [(b['venue'], b['time'])]):
+            if v and t and is_excluded(v):
+                want.add((v, t))
+    done = {(r['venue'], r['time']) for r in conn.execute(
+        'SELECT DISTINCT venue, time FROM bet_results WHERE date=? AND finish_pos IS NOT NULL', (target_date,))}
+    index_html, status = fetch_url(f'https://www.racingpost.com/results/{target_date}')
+    links = parse_results_index(index_html, target_date) if index_html and status == 200 else []
+    links = [l for l in links if is_excluded(l.get('course', '')) and
+             (is_france(l.get('course', '')) or any(_venue_match(l.get('course', ''), v) for v, _ in want))]
+    if not links:
+        conn.close()
+        return 0
+    print(f"\n🇫🇷 French / excluded-venue results: {len(links)} race(s) — Ledger only, not logged to stats")
+    stored = 0
+    for link in links:
+        course = link.get('course', '')
+        href = link['href'] if link['href'].startswith('http') else f"https://www.racingpost.com{link['href']}"
+        html, st = fetch_url(href)
+        time.sleep(1.5)
+        if not html or st != 200:
+            continue
+        race_time = extract_race_time_from_html(html)
+        if not race_time or any(t == race_time and _venue_match(v, course) for v, t in done):
+            continue
+        entries = extract_results_from_page(html)
+        if not entries:
+            print(f"  {course} {race_time}: no result yet")
+            continue
+        conn.executemany('INSERT OR REPLACE INTO bet_results (date, venue, time, name, finish_pos, non_runner, sp) '
+                         'VALUES (?,?,?,?,?,?,?)',
+                         [(target_date, course, race_time, e['name'], e.get('finish_pos'),
+                           1 if e.get('non_runner') else 0, e.get('sp')) for e in entries if e.get('name')])
+        conn.commit()
+        stored += 1
+        print(f"  {course} {race_time}: {len(entries)} runners stored")
+    conn.close()
+    return stored
 
 
 def main():
@@ -879,6 +1352,8 @@ def main():
     parser.add_argument('--debug', action='store_true', help='Save raw HTML for debugging')
     parser.add_argument('--backfill-sp', action='store_true',
                         help='Re-fetch SP prices for all May 2026+ races missing SP data')
+    parser.add_argument('--backfill-fields', action='store_true',
+                        help='Re-fetch distance_beaten/draw/age/lbs/jockey_result for races logged before 2026-06-12')
     parser.add_argument('--backfill-surface', action='store_true',
                         help='Patch surface field on all existing records using course name + going (no re-fetch)')
     parser.add_argument('--purge-excluded', action='store_true',
@@ -912,10 +1387,38 @@ def main():
             )
             if old != new:
                 race['surface'] = new
-                race['profile'] = classify_profile(new, race.get('race_type', ''))
+                race['profile'] = classify_profile(new, race.get('race_type', ''), race.get('engine') or engine_for_venue(race.get('venue', '')))
                 patched += 1
         print(f"Surface backfill: {patched} races patched.")
         save_results_history(history)
+        return
+
+    # ── Backfill mode (extra fields) ────────────────────────────
+    if args.backfill_fields:
+        history = load_results_history()
+        dates = find_dates_missing_extra_fields(history)
+        if not dates:
+            print("No dates need field backfill. All races have draw/age/lbs data.")
+            return
+        print(f"=== Extra Field Backfill — {len(dates)} date(s) ===\n")
+        print(f"Dates: {', '.join(dates)}\n")
+        total_logged = 0
+        for date_str in dates:
+            print(f"\n{'='*50}")
+            print(f"  {date_str}")
+            print(f"{'='*50}")
+            logged, skipped, failed, no_results = _fetch_and_log(date_str, history, force_reprocess=True)
+            total_logged += logged
+            print(f"  -> {logged} updated | {failed} failed")
+        save_results_history(history)
+        print(f"\n{'='*50}")
+        print(f"Field backfill complete. {total_logged} races updated across {len(dates)} date(s).")
+        try:
+            from qualifying_exporter import rebuild_qualifying_excel
+            xl_path, total, resolved = rebuild_qualifying_excel(OUTPUT_DIR)
+            print(f"Qualifying picks updated: {resolved}/{total} results resolved -> {xl_path}")
+        except Exception as e:
+            print(f"Warning: could not update qualifying Excel: {e}")
         return
 
     # ── Backfill mode ──────────────────────────────────────────
@@ -982,8 +1485,70 @@ def main():
     new_count = len(history['races']) - existing_count
     print(f"Total history: {len(history['races'])} races ({new_count} new)")
 
+    fetch_ledger_only_results(target_date)
+    try:
+        n_fr = log_vanta_results(target_date, history)
+        if n_fr:
+            logged += n_fr
+            print(f"Vanta: logged {n_fr} French race(s)")
+    except Exception as e:
+        print(f"  [Vanta] French results skipped: {e}")
+
     if logged > 0 or existing_count > 0:
         save_results_history(history)
+        try:
+            from db_server import get_conn, init_db, settle_open_bets
+            _c = get_conn(); init_db(_c)
+            n = settle_open_bets(_c); _c.close()
+            if n:
+                print(f"💷 Ledger: settled {n} open bet(s)")
+        except Exception as e:
+            print(f"  [Ledger] settle skipped: {e}")
+        try:
+            # Re-measure which Horse × Track checks actually predict results (≈5s)
+            from validate_track_fit import main as _validate_xa
+            _validate_xa(verbose=False)
+            print("🧭 Track-fit validation refreshed")
+        except Exception as e:
+            print(f"  [Track fit] validation skipped: {e}")
+        try:
+            # 🔭 Model live log: eye-catchers + model-vs-engine top picks with results (eye_log.json/.js)
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'engine'))
+            from eye_model import build_log as _eye_log
+            _eye_log(quiet=True)
+            print("🔭 Model log refreshed")
+        except Exception as e:
+            print(f"  [🔭 Model] log skipped: {e}")
+        try:
+            # Betfair morning price / BSP / place prices for past days (published the day after) → market_prices
+            from betfair_prices import main as _betfair
+            _betfair(quiet=True, max_files=40)
+        except Exception as e:
+            print(f"  [Betfair prices] skipped: {e}")
+        try:
+            # 🧩 Race Story: re-test every context signal + Ledger Story tracker rows (race_story.json/.js, ≈12s)
+            from race_story_build import main as _race_story
+            _race_story(quiet=True)
+        except Exception as e:
+            print(f"  [🧩 Race Story] build skipped: {e}")
+        try:
+            # 📐 Edge Lab: every group of picks against the Betfair price + the Daily 2 paper test (≈20s)
+            from edge_lab_build import main as _edge_lab
+            _edge_lab(quiet=True)
+        except Exception as e:
+            print(f"  [Edge Lab] build skipped: {e}")
+        try:
+            # StatPlus: add the day to the 10-year history, find and check trends, update the paper record
+            from second_opinion import after_results as _second
+            _second()
+        except Exception as e:
+            print(f"  [StatPlus] update skipped: {e}")
+        try:
+            # Jockeys tab: new rides into jockey_data/ (about 45s; reads the rp_runs rows saved above, so keep it after StatPlus)
+            from jockey_lab import build as _jockeys
+            _jockeys()
+        except Exception as e:
+            print(f"  [Jockeys] update skipped: {e}")
         try:
             from qualifying_exporter import rebuild_qualifying_excel
             xl_path, total, resolved = rebuild_qualifying_excel(OUTPUT_DIR)

@@ -1,4 +1,4 @@
-"""Second opinion engine: 10-year win-chance model, daily shortlist and the facts behind it. Display only: never changes Prixm scores, picks or stakes.
+"""StatPlus (called 2nd Opinion until 2026-12-26): 10-year win-chance model, daily shortlist and the facts behind it. Display only: never changes Prixm scores, picks or stakes.
 No prices are used. Everything known about a runner comes from EARLIER DAYS only, and history, daily results and live cards all go
 through the same code (day_facts), so a live chance is worked out exactly like the tested ones.
 
@@ -315,7 +315,7 @@ def advance(hold=20):
     for d, day in D:
         if d > stop: break
         rows += day_facts(S, day); S.date = d
-    if rows: R = join(load_rows(), pack(rows)); prune(S); save_rows(R); save_state(S); print('  [Second opinion] snapshot moved to', S.date)
+    if rows: R = join(load_rows(), pack(rows)); prune(S); save_rows(R); save_state(S); print('  [StatPlus] snapshot moved to', S.date)
 
 
 # ---------------------------------------------------------------- model
@@ -445,12 +445,11 @@ def annotate(card, date, loaded=None, M=None, detail=True):
             D = {}
             for r, i in ix:
                 x = {'p': so[i][0], 'r': so[i][1], 't': [k + '|' + s for k, s in tg[i]]}
-                if r is top or r is first or id(r) in pk:
-                    x['k'] = []
-                    for lab, k in FACTS:
-                        a = [float(rows[j]['F'][k]) for _, j in ix]; m = float(rows[i]['F'][k]); a = [z for z in a if z == z]
-                        if m == m and len(a) >= 3 and max(a) > min(a): x['k'].append([lab, sum(z > m + 1e-9 for z in a) + 1, len(a)])
-                    x['f'] = RC.of(rows[i])
+                x['a'] = []                                                              # rank in the field on each fact, for every runner (runner file)
+                for lab, k in FACTS:
+                    a = [float(rows[j]['F'][k]) for _, j in ix]; m = float(rows[i]['F'][k]); a = [z for z in a if z == z]
+                    if m == m and len(a) >= 3 and max(a) > min(a): x['a'].append([lab, sum(z > m + 1e-9 for z in a) + 1, len(a)])
+                if r is top or r is first or id(r) in pk: x['k'] = x['a']; x['f'] = RC.of(rows[i])
                 D[r['name']] = x
             races[f"{q.get('course') or vk}|{q.get('time')}"] = D
     sl = shortlist(picks)
@@ -536,10 +535,10 @@ def after_results(quiet=False):
     S = load_state()
     if (DT.today() - DT.fromisoformat(S.date)).days > 50: del S; advance(); S = None
     S, rep = replay(); R = load_rows(small=True); R = join(R, {k: v for k, v in pack(rep).items() if k in R}) if rep else R; T = TE.main(R, STORE, S.yd, S.jp); _display(T); M = load_model()
-    if (DT.fromisoformat(T['asof']) - DT.fromisoformat(M['upto'])).days > 60: print('  [Second opinion] retraining the model (about 4 minutes, every 60 days)...'); save_model(train(join(load_rows(), pack(rep)) if rep else load_rows()))
+    if (DT.fromisoformat(T['asof']) - DT.fromisoformat(M['upto'])).days > 60: print('  [StatPlus] retraining the model (about 4 minutes, every 60 days)...'); save_model(train(join(load_rows(), pack(rep)) if rep else load_rows()))
     build_log()
-    if not quiet: print(f"Second opinion: {len(T['live'])} live trends from {T['npat']:,} records, up to {T['asof']}")
-    if miss: print(f"  [Second opinion] still missing results for {', '.join(miss[-6:])}. Picked up on the next Fetch Results")
+    if not quiet: print(f"StatPlus: {len(T['live'])} live trends from {T['npat']:,} records, up to {T['asof']}")
+    if miss: print(f"  [StatPlus] still missing results for {', '.join(miss[-6:])}. Picked up on the next Fetch Results")
     return T
 
 
@@ -564,7 +563,7 @@ def _display(T):
 def annotate_card(card, date):
     """called by both racecard fetchers after scoring"""
     if '--one-off' in sys.argv: return
-    picks = annotate(card, date); b = [p for p in picks if p['b']]; print('Second opinion: ' + (f"{len(b)} on the shortlist ({', '.join(p['n'] for p in b)})" if b else 'no bet, the model agrees with none of the picks' if picks else 'no bet') + f', {len(picks)} Prixm picks checked')
+    picks = annotate(card, date); b = [p for p in picks if p['b']]; print('StatPlus: ' + (f"{len(b)} on the shortlist ({', '.join(p['n'] for p in b)})" if b else 'no bet, the model agrees with none of the picks' if picks else 'no bet') + f', {len(picks)} Prixm picks checked')
 
 
 def refresh():
@@ -579,7 +578,7 @@ def refresh():
         f += '.db'
     c, o = _ro(f), _ro(BASE_DB); q = f"select count(*),max(date) from (select {','.join(COLS)} from data)"; new, old = c.execute(q).fetchone(), o.execute(q).fetchone(); c.close(); o.close()
     if new[0] < old[0] or new[1] < old[1]: raise SystemExit(f'new file looks wrong ({new} against {old}): nothing changed, see {t}')
-    c = sqlite3.connect(f); c.execute('create index if not exists ix_so_date on data(date)'); c.commit(); c.close()
+    c = sqlite3.connect(f); c.execute('create index if not exists ix_so_date on data(date)'); c.execute('create index if not exists ix_rf_race on data(race_id)'); c.commit(); c.close()
     os.replace(BASE_DB, BASE_DB + '.old'); os.replace(f, BASE_DB); print('new history to', new[1], '- old file kept as raceform.db.old'); main(['--rebuild'])
 
 

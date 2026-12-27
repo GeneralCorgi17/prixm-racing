@@ -17,8 +17,10 @@ import re
 
 try:
     from . import emerald_engine as E  # type: ignore
+    from .people import members  # type: ignore
 except ImportError:  # run as a plain module (engine/ on sys.path)
     import emerald_engine as E
+    from people import members
 
 FORM_NEWEST_FIRST_FROM = '2026-08-26'
 
@@ -65,10 +67,15 @@ def _cls_num(c):
         return None
 
 
-def _surname(name):
-    n = re.sub(r'\(.*?\)', ' ', (name or '').lower())
-    n = [w for w in re.sub(r"[^a-z' ]", ' ', n).split() if w not in ('jr', 'snr', 'sr', 'mr', 'mrs', 'miss', 'ms', 'dr', 'capt', 'major')]
-    return n[-1].replace("'", '') if n else ''
+def same_person(a, b):
+    """Same jockey, or same training yard? Full names, not surnames (James / Sean Bowen are two people).
+    A shared licence counts as the same yard when one name is on both ('Simon Crisford' / 'Simon & Ed Crisford');
+    initials match a full first name they can stand for ('T Hamilton' / 'Tom Hamilton')."""
+    def fits(x, y):
+        if x == y or not x or not y: return True
+        x, y = sorted((x, y), key=len)
+        return len(x) == 1 and y[0] == x
+    return any(p[1] == q[1] and fits(p[0], q[0]) for p in members(a) for q in members(b))
 
 
 def story_signals(runner, race, hist, date, course, fit_verdict=None, pace=None):
@@ -129,9 +136,9 @@ def story_signals(runner, race, hist, date, course, fit_verdict=None, pace=None)
             S['near_miss'] = [int(last['btn'] < 0.5), f'beaten {last["btn"]:.1f}L {gap_days} days ago']
             S['close_last'] = [int(last['btn'] <= 2), f'beaten {last["btn"]:.1f}L {gap_days} days ago']
         if last.get('jockey') and runner.get('jockey'):
-            S['jockey_change'] = [int(_surname(runner['jockey']) != _surname(last['jockey'])), f'{last["jockey"]} → {runner["jockey"]}']
+            S['jockey_change'] = [int(not same_person(runner['jockey'], last['jockey'])), f'{last["jockey"]} → {runner["jockey"]}']
         if last.get('trainer') and runner.get('trainer'):
-            S['trainer_change'] = [int(_surname(runner['trainer']) != _surname(last['trainer'])), f'{last["trainer"]} → {runner["trainer"]}']
+            S['trainer_change'] = [int(not same_person(runner['trainer'], last['trainer'])), f'{last["trainer"]} → {runner["trainer"]}']
         wc = E.weight_change(runner, race, hist, date)
         dor = (wc or {}).get('dor')
         if race.get('handicap') and runner.get('ofr'):

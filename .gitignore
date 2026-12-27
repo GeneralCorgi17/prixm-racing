@@ -60,3 +60,35 @@ scripts/weather_api_key.txt
 # One-off racecard fetches (Fetch One-Off.bat)
 one_off/
 backups/
+
+# 🔭 Model cache (retrained from history)
+engine/eye_model.pkl
+
+# 🧩 Race Story — private Ledger tracker data (rebuilt by scripts/race_story_build.py)
+race_story.json
+race_story.js
+
+# Prixm Live public-site test folder (becomes its own repo)
+testing live/
+
+# Edge Lab data (rebuilt by scripts/edge_lab_build.py)
+edge_lab.json
+edge_lab.js
+
+# research: years of Betfair prices (scripts/research/betfair_history.py)
+betfair_history.db*
+research_data/
+
+# StatPlus + trends (private, rebuilt by engine/second_opinion.py)
+second_opinion.json
+second_opinion.js
+second_opinion_log.json
+second_opinion_log.js
+trends.json
+trends.js
+
+# Jockeys tab data (private, rebuilt by engine/jockey_lab.py)
+jockey_data/
+
+# Runner files (private, rebuilt by engine/runner_file.py)
+runner_files/

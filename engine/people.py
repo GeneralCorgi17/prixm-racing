@@ -1,4 +1,4 @@
-"""Who is who: one id per jockey and one per training yard, shared by 2nd Opinion, Trends and the Jockeys tab.
+"""Who is who: one id per jockey and one per training yard, shared by StatPlus, Trends and the Jockeys tab.
 
 Before 2026-12-25 people were matched on first initial + surname, which joined different people: Sean / Sean D / Sarah Bowen, K R Burke and
 Keiran Burke, Paul and Pauline Robson. Rules now:
