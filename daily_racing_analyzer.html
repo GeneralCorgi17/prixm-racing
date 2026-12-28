@@ -1913,6 +1913,24 @@ window.addEventListener('load',f);window.addEventListener('resize',f);setTimeout
 <div id="goldenView" style="display:none;padding:20px 28px;max-width:1200px;margin:0 auto"><div id="goldenContent">Loading...</div></div>
 
 <div id="tracksView" style="display:none;padding:20px 28px;max-width:1200px;margin:0 auto"><div id="texHeader"></div><div id="texProf"></div><div id="texFit" style="display:none"></div><div id="taStatsView" style="display:none"></div></div>
+<style id="tnAccaCss">
+/* Top Finish: acca box (own colours for both themes, ntRemap skips .tna) */
+.tna{--a-card:#fff;--a-card2:#f5f3f0;--a-text:#111827;--a-muted:#5f6673;--a-line:#e5e0d8;--a-ok:#15803d;--a-bad:#b91c1c;--a-warn:#b45309;margin-top:20px;background:var(--a-card);color:var(--a-text);border:1px solid var(--a-line);border-radius:8px;font-size:14px}
+html[data-theme="nothing"] .tna{--a-card:#121211;--a-card2:#1a1a18;--a-text:#f5f2eb;--a-muted:#a09a8e;--a-line:#2b2a27;--a-ok:#4ade80;--a-bad:#f87171;--a-warn:#fbbf24}
+.tna button,.tna input[type=text]{font:inherit;color:var(--a-text);background:var(--a-card2);border:1px solid var(--a-line);border-radius:6px;padding:7px 12px}
+.tna button{cursor:pointer}.tna button.on{background:var(--a-text);color:var(--a-card)}.tna :focus-visible{outline:2px solid var(--a-ok);outline-offset:1px}
+.tna i{font-style:normal}.tna-sm{font-size:12px;color:var(--a-muted)}.tna-w{font-size:12px;color:var(--a-warn)}.tna-sp{flex:1}
+.tna-hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--a-line)}.tna-hd h2{font-size:16px;margin:0;color:var(--a-text)}.tna-seg{display:flex;gap:4px}
+.tna-leg{display:grid;grid-template-columns:52px 1fr 76px 70px 70px 70px 40px;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--a-line)}
+.tna-leg>span>b,.tna-leg>span>.tna-sm,.tna-leg>span>.tna-w{display:block}.tna-n{text-align:right;font-variant-numeric:tabular-nums}.tna-n i{display:block;font-size:11px;color:var(--a-muted)}
+.tna-fin{font-weight:700;border:1px solid currentColor;border-radius:4px;padding:3px 0;text-align:center;font-size:12px}.tna .tna-x{padding:4px 9px}
+.tna-tot{display:flex;gap:14px 28px;flex-wrap:wrap;padding:16px;align-items:flex-end}.tna-tot i{display:block;font-size:12px;color:var(--a-muted)}.tna-tot b{font-size:22px;font-variant-numeric:tabular-nums}.tna-tot b.big{font-size:34px;line-height:1.1}
+.tna-ver{margin:0 16px 14px;padding:12px;border-radius:6px;background:var(--a-card2);border:1px solid var(--a-line)}.tna-ver b.g{color:var(--a-ok)}.tna-ver b.r{color:var(--a-bad)}.tna-ver .tna-sm{display:block;margin-top:6px}
+.tna-ft{padding:0 16px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tna-ft input[type=text]{width:110px}.tna button.tna-log{background:#15803d;color:#fff;border-color:#15803d;font-weight:700}
+.lg-leg select{max-width:80px;padding:3px 4px;margin-left:auto}.lg-leg select~.lg-x{margin-left:0}
+.tna-none{padding:26px 16px;text-align:center;color:var(--a-muted)}
+@media(max-width:700px){.tna-leg{grid-template-columns:44px 1fr 66px 44px}.tna-n{grid-row:2;text-align:left}.tna-n.n1{grid-column:2}.tna-n.n2{grid-column:3}.tna-n.n3{grid-column:4}.tna .tna-x{grid-row:1;grid-column:4}}
+</style>
 <div id="topFinishView" style="display:none;padding:20px 28px;max-width:1100px;margin:0 auto"><div id="topFinishContent"></div></div>
 <div id="watchbackView" style="display:none;padding:20px 28px;max-width:1200px;margin:0 auto"><div id="watchbackContent">Loading...</div></div>
 <div id="ledgerView" class="vo-hide" style="display:none;padding:20px 28px 90px;max-width:1200px;margin:0 auto"><div id="ledgerContent">Loading...</div></div>
@@ -3576,10 +3594,95 @@ function switchTab(tab){
       <style>body{font-family:Segoe UI,sans-serif;background:#f0ede8;color:#111827;padding:20px}
       table{width:100%;border-collapse:collapse}td,th{padding:6px 10px;border-bottom:1px solid #e5e0d8}
       @media print{body{background:#fff;color:#111}}</style></head>
-      <body>${el.innerHTML}</body></html>`);
+      <body>${(c=>{c.querySelector('#tnAcca')?.remove();return c.innerHTML;})(el.cloneNode(true))}</body></html>`);
     w.document.close();
     setTimeout(()=>w.print(),400);
   };
+
+
+  // ── Acca of the day: builds itself from the picks above, priced from live Betfair prices (scripts/betfair_live.py).
+  // Display only: never changes picks, scores or stakes. Hidden in VIEW_ONLY.
+  const _TNA={live:null,err:'',size:3,tight:false,out:new Set(),book:'',day:'',busy:false,legs:[],tc:new WeakMap()};
+  const _tnaEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const _tnaKey=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
+  const _tnaFin=n=>n===1?'WIN':'TOP '+n;
+  // Chance of finishing in the first n. Fitted on 1,491 logged Top Finish picks (8 Apr to 27 Dec 2026): the card's own
+  // chances ran about 16 points too low. Checked through this page's own scores (1,515 picks): said 72%, landed 73%.
+  function _tnaChance(p,n,fs){
+    const b=Math.min(n/fs,.93),gap=p._sorted[0].score-p._sorted[1].score,g=p.rank===2?-gap:gap;
+    const z=1.0497+.8005*Math.log(b/(1-b))+.2597*Math.max(-20,Math.min(g,25))/10+.2094*p.cs/50-(p.rank===2?.1887:0)-(n===1?.4266:0);
+    return 1/(1+Math.exp(-z));
+  }
+  function _tnaTight(race){
+    if(!_TNA.tc.has(race)){let t=true;try{t=rpTightCheck(race,race.runners).tight;}catch(e){}_TNA.tc.set(race,t);}
+    return _TNA.tc.get(race);
+  }
+  function _tnaLeg(p,now){ // the suggested finish, else the nearest one Betfair prices
+    const L=_TNA.live,c=p.race.course||p.vk,k=_tnaKey(c);if(!L||!L.races)return null;
+    const R=L.races.find(r=>{const v=_tnaKey(r.venue);return r.date===window.D.date&&r.time===p.race.time&&v&&(k.startsWith(v)||v.startsWith(k));});
+    if(!R||(R.date===now.d&&R.time<=now.t))return null;
+    const px=R.runners[_tnaKey(p.runner.name)];if(!px)return null;
+    const card=p._sorted.length,fs=R.active>1?Math.min(card,R.active):card,sug=p.topN==='WIN'?1:+p.topN.slice(4);
+    const n=Object.keys(px).map(Number).filter(x=>x<fs&&px[x][0]>1).sort((a,b)=>Math.abs(a-sug)-Math.abs(b-sug)||a-b)[0];if(!n)return null;
+    const [back,,lay]=px[n],ri=window.D.venues[p.vk].races.indexOf(p.race);
+    return{vk:p.vk,ri,h:p.runner.name,c,t:p.race.time,fs,sug,n,p:_tnaChance(p,n,fs),back,thin:!lay||lay/back>1.25,tight:_tnaTight(p.race)};
+  }
+  function _tnaNow(){
+    const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value);
+    return{d:`${o.year}-${o.month}-${o.day}`,t:`${o.hour}:${o.minute}`};
+  }
+  function _tnaDraw(){
+    const el=document.getElementById('tnAcca');if(!el||!window.D)return;
+    if(_TNA.day!==window.D.date){_TNA.day=window.D.date;_TNA.out.clear();_TNA.book='';}
+    const S=_TNA,L=S.live,now=_tnaNow(),e=_tnaEsc,pc=x=>Math.round(x*100)+'%';
+    const priced=L?_tnBuildPicks().map(p=>_tnaLeg(p,now)).filter(Boolean):[],seen=new Set();
+    const legs=priced.filter(l=>(S.tight||!l.tight)&&!S.out.has(l.h)).sort((a,b)=>b.p-a.p)
+      .filter(l=>{const k=l.vk+'|'+l.ri;return seen.has(k)?false:!!seen.add(k);}).slice(0,S.size).sort((a,b)=>a.t<b.t?-1:1);
+    S.legs=legs;
+    const back=S.out.size?'<button data-a="reset">Put removed legs back</button>':'';
+    const head=`<div class="tna-hd"><h2>Acca of the day</h2><span class="tna-sm">${L&&L.at?`Betfair prices at ${e(L.at)}${L.delayed?' (slightly delayed)':''}`:''}</span><span class="tna-sp"></span>
+      <label class="tna-sm"><input type="checkbox" data-a="tight" ${S.tight?'checked':''}> Include tight races</label>
+      <span class="tna-seg">${[[2,'Double'],[3,'Treble'],[4,'4-fold']].map(([n,t])=>`<button data-a="size" data-v="${n}" class="${S.size===n?'on':''}" aria-pressed="${S.size===n}">${t}</button>`).join('')}</span></div>`;
+    const none=t=>{el.innerHTML=head+`<div class="tna-none">${t} ${back}</div>`;};
+    if(S.err)return none(e(S.err));
+    if(!L)return none('Getting Betfair prices…');
+    if(window.D.date<now.d)return none('This card is from a past day, so there are no live prices.');
+    if(legs.length<2){const nT=priced.filter(l=>l.tight).length;
+      return none(!priced.length?'No acca right now. No Top Finish pick still to run has a Betfair price.':`No acca right now. ${legs.length?'Only one leg is':'No leg is'} good enough.${!S.tight&&nT?` ${nT} pick${nT>1?'s are':' is'} in tight races.`:''}`);}
+    const pr=legs.reduce((a,l)=>a*l.back,1),p=legs.reduce((a,l)=>a*l.p,1),fair=1/p,bk=parseFloat(S.book),use=bk>1?bk:pr,edge=use/fair-1,ok=edge>=.03;
+    const worst=[...legs].sort((a,b)=>a.back*a.p-b.back*b.p)[0];
+    el.innerHTML=head+legs.map(l=>`<div class="tna-leg"><span>${e(l.t)}</span><span><b>${e(l.h)}</b><span class="tna-sm">${e(l.c)} · ${l.fs} runners${l.tight?' · tight race':''}</span>${l.thin?'<span class="tna-w">Little money in this market, price may move</span>':''}${l.n!==l.sug?`<span class="tna-sm">Suggested ${_tnaFin(l.sug)}, nearest Betfair price is ${_tnaFin(l.n)}</span>`:''}</span>
+      <span class="tna-fin">${_tnaFin(l.n)}</span><span class="tna-n n1"><i>Chance</i>${pc(l.p)}</span><span class="tna-n n2"><i>Fair</i>${(1/l.p).toFixed(2)}</span><span class="tna-n n3"><i>Betfair</i><strong>${l.back.toFixed(2)}</strong></span><button class="tna-x" data-a="drop" data-v="${e(l.h)}" aria-label="Remove ${e(l.h)}">✕</button></div>`).join('')
+      +`<div class="tna-tot"><div><i>Acca price (Betfair)</i><b class="big">${pr.toFixed(2)}</b></div><div><i>Fair price</i><b>${fair.toFixed(2)}</b></div><div><i>Chance all land</i><b>${pc(p)}</b></div><div><i>£5 returns</i><b>£${(5*use).toFixed(2)}</b></div></div>
+      <div class="tna-ver"><b class="${ok?'g':'r'}">${ok?'Take it':"Don't take it"}</b> at ${use.toFixed(2)}: ${ok?`${Math.round(edge*100)}% above our fair price.`:edge>=0?`only ${(edge*100).toFixed(1)}% above our fair price, needs 3%.`:`${Math.max(1,Math.round(-edge*100))}% below our fair price. ${e(worst.h)} is the leg that costs most.`}<span class="tna-sm">Past test: leg chances were about right overall, but trebles without tight races landed less often than estimated (40 days). Profit is not proven. Betfair takes commission on winnings.</span></div>
+      <div class="tna-ft"><label class="tna-sm">Your bookmaker's acca price <input id="tnaBook" type="text" inputmode="decimal" autocomplete="off" placeholder="optional" value="${e(S.book)}"></label><button class="tna-log" data-a="log">＋ Log acca</button>${back}${legs.length<S.size?`<span class="tna-sm">Only ${legs.length} legs good enough right now</span>`:''}</div>`;
+  }
+  async function _tnaLoad(){
+    if(VIEW_ONLY||_TNA.busy)return;_TNA.busy=true;let again=false;
+    try{
+      const r=await fetch('http://localhost:7432/api/live-prices',{signal:AbortSignal.timeout(8000)});
+      if(r.status===404)throw new Error('old');
+      const j=await r.json();again=!!j.refreshing;
+      if(!j.ok){_TNA.live=null;_TNA.err='Betfair prices are not available right now ('+(j.error||'unknown')+'). Trying again shortly.';}
+      else if(j.races.length||!again){_TNA.live=j;_TNA.err='';}
+      else{_TNA.live=null;_TNA.err='';}
+    }catch(e){_TNA.live=null;_TNA.err=e.message==='old'?'The database server is an older version. Close its window and run Start App.bat again to get prices.':'No live prices: the database server is off. Run Start App.bat.';}
+    _TNA.busy=false;
+    if(!_tnaTyping())_tnaDraw();
+    if(again)setTimeout(()=>{if(_tnaOpen())_tnaLoad();},3000);
+  }
+  const _tnaOpen=()=>{const v=document.getElementById('topFinishView');return!!v&&v.style.display==='block';};
+  const _tnaTyping=()=>!!document.activeElement&&document.activeElement.id==='tnaBook'; // never redraw under the cursor
+  if(!VIEW_ONLY){
+    const v=document.getElementById('topFinishContent');
+    v&&v.addEventListener('click',ev=>{const b=ev.target.closest('#tnAcca button[data-a]');if(!b)return;const a=b.dataset.a;
+      if(a==='size')_TNA.size=+b.dataset.v;else if(a==='drop')_TNA.out.add(b.dataset.v);else if(a==='reset')_TNA.out.clear();
+      else if(a==='log'){window.lgOpenAcca&&window.lgOpenAcca(_TNA.legs.map(l=>({vk:l.vk,ri:l.ri,name:l.h,top:l.n,price:l.back})),_TNA.book);return;}
+      _TNA.book=''; // other legs: the typed price no longer fits
+      _tnaDraw();});
+    v&&v.addEventListener('change',ev=>{const t=ev.target;if(t.id==='tnaBook'){_TNA.book=t.value.trim();const d=window.lgParsePrice&&window.lgParsePrice(_TNA.book);_TNA.book=d?String(d):'';_tnaDraw();}
+      else if(t.dataset&&t.dataset.a==='tight'){_TNA.tight=t.checked;_TNA.book='';_tnaDraw();}});
+  }
 
   window.renderTopFinishAnalysis=function(){
     const el=document.getElementById('topFinishContent');
@@ -3605,12 +3708,13 @@ function switchTab(tab){
       </div>
       <button onclick="window._tnPrint()" style="font-size:11px;padding:6px 14px;border-radius:5px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer">🖨 Print</button>
     </div>`;
-    el.innerHTML=header+picks.map(_tnCard).join('')+_tnSummary(picks);
+    el.innerHTML=header+picks.map(_tnCard).join('')+_tnSummary(picks)+(VIEW_ONLY?'':'<div id="tnAcca" class="tna"></div>');
+    if(!VIEW_ONLY){_tnaDraw();_tnaLoad();}
   };
 
   setInterval(function(){
     const v=document.getElementById('topFinishView');
-    if(v&&v.style.display==='block')window.renderTopFinishAnalysis();
+    if(v&&v.style.display==='block'&&!_tnaTyping())window.renderTopFinishAnalysis();
   },60000);
 })();
 
@@ -5200,22 +5304,26 @@ function multiDef(type,nLegs){const t=String(type||'').toUpperCase(),ew=/ EW$/.t
 const multiBets=d=>d.sizes.reduce((a,k)=>a+nCk(d.n,k),0)*(d.ew?2:1);
 // total return for one line stake: win part = Π win factors, each-way adds Π place factors
 function multiReturn(n,d,line,wf,pf){return combosOf(n,d.sizes).reduce((a,c)=>a+line*c.reduce((m,i)=>m*wf(i),1)+(d.ew?line*c.reduce((m,i)=>m*pf(i),1):0),0);}
+// a leg wins on 1st, or inside its own 'top' (TOP 3 leg = 3) when it has one
+const legWon=(l,r)=>!!(r&&r.finish_pos&&r.finish_pos<=(+l.top||1));
+const legName=l=>l.horse+(+l.top>1?` (Top ${+l.top})`:'');
+window.lgParsePrice=parsePrice;
 const legPlace=l=>1+((+l.price||1)-1)*(+l.frac||0);
 // settle: all legs resulted → winning combos pay (non-runner leg ×1.0); any ACCA loser settles early as lost
 function multiPnl(b,runs){
   const legs=legsOf(b),d=multiDef(b.bet_type,legs.length);if(!d||legs.length!==d.n)return null;const u=+b.stake_u||0;
   const free=!!b.free_bet;
-  if(d.k==='ACCA'&&runs.some(r=>r&&!r.non_runner&&r.finish_pos!==1))return['L',free?0:-u];
+  if(d.k==='ACCA'&&runs.some((r,i)=>r&&!r.non_runner&&!legWon(legs[i],r)))return['L',free?0:-u];
   if(runs.some(r=>!r))return null;
   if(runs.every(r=>r.non_runner))return['V',0];
   if(d.k==='ACCA'){const nr=runs.some(r=>r.non_runner);
     if(!nr&&+b.price>0)return['W',u*(+b.price-1)];   // all won → the acca odds you logged (incl. boosts)
     if(nr&&!legs.every(l=>+l.price>0))return null; } // non-runner but no leg prices → settle by hand
   // leg price = the price you logged, else the SP; a winning/placed leg with neither → settle by hand
-  const lpr=i=>+legs[i].price>1?+legs[i].price:(+runs[i].sp>1?+runs[i].sp:0);
+  const lpr=i=>+legs[i].price>1?+legs[i].price:(!(+legs[i].top>1)&&+runs[i].sp>1?+runs[i].sp:0);
   const plc=i=>!!(runs[i].finish_pos&&legs[i].places&&runs[i].finish_pos<=legs[i].places);
-  if(runs.some((r,i)=>!r.non_runner&&(r.finish_pos===1||(d.ew&&plc(i)))&&!lpr(i)))return null;
-  const wf=i=>runs[i].non_runner?1:runs[i].finish_pos===1?lpr(i):0;
+  if(runs.some((r,i)=>!r.non_runner&&(legWon(legs[i],r)||(d.ew&&plc(i)))&&!lpr(i)))return null;
+  const wf=i=>runs[i].non_runner?1:legWon(legs[i],runs[i])?lpr(i):0;
   const pf=i=>runs[i].non_runner?1:plc(i)?legPlace({...legs[i],price:lpr(i)}):0;
   if(free){const ln=u/multiBets(d),gw=x=>x>0?ln*(x-1):0; // free bet: each winning line pays winnings only
     const won=combosOf(legs.length,d.sizes).reduce((a,c)=>a+gw(c.reduce((m,i)=>m*wf(i),1))+(d.ew?gw(c.reduce((m,i)=>m*pf(i),1)):0),0);
@@ -5598,6 +5706,11 @@ document.addEventListener('keydown',e=>{
   let i=f.indexOf(e.target);i=i<0?0:(i+(e.shiftKey?-1:1)+f.length)%f.length;const n=f[i];n.focus();
   if(n.tagName==='INPUT'&&/^(text|number|)$/.test(n.type||'')&&n.select)try{n.select();}catch(_){}
 });
+// 🏆 Top Finish acca → the log window with legs, finishes and prices filled in; stake and Save stay with the user
+window.lgOpenAcca=(legs,book)=>{if(VIEW_ONLY)return;openModal();window.lgType('ACCA');
+  M.legs=legs.map(l=>({...legFrom(l.vk,l.ri,l.name),top:l.top,price_raw:l.price?(+l.price).toFixed(2):''}));
+  if(parsePrice(book)){M.accaTyped=true;document.getElementById('lgPrice').value=book;}
+  renderLegs();window.lgUpd();setTimeout(()=>{const f=document.getElementById('lgStake');f&&f.focus();},60);};
 window.lgClose=()=>{const el=document.getElementById('lgModal');if(el)el.innerHTML='';M=null;};
 const multiMode=()=>M.type==='ACCA'||M.type==='OTHER';
 const fixedMulti=()=>M.type==='OTHER'&&M.multi&&M.multi!=='CUSTOM';
@@ -5639,7 +5752,7 @@ function renderLegs(){
   if(!on){el.innerHTML='';return;}
   const d=curDef(),need=fixedMulti()?d.n:0;
   el.innerHTML=`<div class="lg-legs">${M.legs.map((l,i)=>`<div class="lg-leg"><b>${i+1}.</b> <span><b>${esc(l.horse)}</b> <span class="lg-sm">${esc(l.venue)} ${esc(l.time)}${l.em?' · ☘':l.va?' · Vanta':''}</span>${l.hcp?' <span class="fit-badge fit-q" title="Handicap race">⚠ hcp</span>':''}</span>
-    <input type="text" inputmode="decimal" autocomplete="off" placeholder="price" value="${esc(l.price_raw)}" aria-label="Leg price" oninput="window.numClean(this,1);window.lgLegPrice(${i},this.value)"><button class="lg-x" onclick="window.lgLegDel(${i})" aria-label="Remove leg">✕</button></div>`).join('')}</div>
+    <select aria-label="What this leg needs" title="What this leg needs to win" onchange="window.lgLegTop(${i},this.value)">${[1,2,3,4,5,6,8].map(n=>`<option value="${n}" ${n===(l.top||1)?'selected':''}>${n===1?'WIN':'TOP '+n}</option>`).join('')}</select><input type="text" inputmode="decimal" autocomplete="off" placeholder="price" value="${esc(l.price_raw)}" aria-label="Leg price" oninput="window.numClean(this,1);window.lgLegPrice(${i},this.value)"><button class="lg-x" onclick="window.lgLegDel(${i})" aria-label="Remove leg">✕</button></div>`).join('')}</div>
     <div class="lg-sm" style="margin-top:4px">${M.type==='OTHER'&&!M.multi?'Pick the multiple type below (CUSTOM for anything else).':M.multi==='CUSTOM'&&M.type==='OTHER'?'Custom: add the horses (optional) and type the total price — settled by hand.':need?`${M.legs.length} / ${need} selections${M.legs.length<need?` — add ${need-M.legs.length} more`:' ✔'}`:M.legs.length<2?`Add ${M.legs.length?'at least one more horse':'2+ horses'} — each pick adds a leg (one per race).`:`${M.legs.length}-fold · leg prices optional — price = leg prices multiplied, or type the acca odds (e.g. a boost) in Price`}</div>`;
 }
 // typing in the Price box on an ACCA = your own acca odds (boost); once touched the box is never refilled — empty = leg prices ×
@@ -5651,6 +5764,7 @@ const fracLbl=f=>Math.abs(f-1/3)<0.001?'⅓':Math.abs(f-0.25)<0.001?'¼':Math.ab
 window.lgEwFr=v=>{M.ewFr=+v||null;window.lgUpd();};
 window.lgEwPl=v=>{M.ewPl=parseInt(v)||null;window.lgUpd();};
 window.lgLegPrice=(i,v)=>{if(M&&M.legs[i]){M.legs[i].price_raw=v;window.lgUpd();}};
+window.lgLegTop=(i,v)=>{if(M&&M.legs[i]){M.legs[i].top=+v||1;window.lgUpd();}};
 window.lgLegDel=i=>{M.legs.splice(i,1);renderLegs();window.lgUpd();};
 window.lgPick=i=>{const r=window._lgAc[i];window._lgAc=[];document.getElementById('lgAc').style.display='none';
   if(multiMode()){const h=document.getElementById('lgHorse');h.value='';const d=curDef();
@@ -5759,7 +5873,8 @@ async function saveMulti(){
   if(M.type==='ACCA'&&!accaPr)return err('Enter the acca odds in Price (or a price for every leg).');
   if(!custom&&M.type!=='ACCA'&&!ps.every(Boolean))return err('Enter a price for every leg.');
   if(!su)return err('Enter a stake.');
-  const legs=M.legs.map((l,i)=>({venue:l.venue,time:l.time,horse:l.horse,price:ps[i]||null,engine:l.em?'emerald':l.va?'vanta':'prixm',places:l.places,frac:l.frac}));
+  if(M.ew&&M.legs.some(l=>l.top>1))return err('Each-way needs WIN legs. Untick each-way or set every leg to WIN.');
+  const legs=M.legs.map((l,i)=>({venue:l.venue,time:l.time,horse:l.horse,price:ps[i]||null,engine:l.em?'emerald':l.va?'vanta':'prixm',places:l.places,frac:l.frac,...(l.top>1?{top:l.top}:{})}));
   const typed=document.getElementById('lgHorse').value.trim(),manualPr=parsePrice(document.getElementById('lgPrice').value);
   if(custom&&!legs.length&&!typed)return err('Add a horse (or type what the bet is).');
   if(custom&&!manualPr)return err('Enter the total price.');
@@ -5767,7 +5882,7 @@ async function saveMulti(){
   const srt=legs.slice().sort((a,b)=>a.time.localeCompare(b.time));
   const type=custom?'OTHER':M.type==='ACCA'?'ACCA':M.multi+(M.ew?' EW':'');
   const b={created:new Date().toISOString().slice(0,19),date:today(),venue:srt[0]?srt[0].venue:'',time:srt[0]?srt[0].time:'',
-    horse:legs.length?legs.map(l=>l.horse).join(' / '):typed,engine:legs.length&&legs.every(l=>l.engine==='emerald')?'emerald':legs.length&&legs.every(l=>l.engine==='vanta')?'vanta':'prixm',category:null,segment:null,
+    horse:legs.length?legs.map(legName).join(' / '):typed,engine:legs.length&&legs.every(l=>l.engine==='emerald')?'emerald':legs.length&&legs.every(l=>l.engine==='vanta')?'vanta':'prixm',category:null,segment:null,
     bet_type:type,stake_u:Math.round(total*100)/100,unit_gbp:S().unit,price:null,price_raw:custom||(M.type==='ACCA'&&M.accaTyped&&document.getElementById('lgPrice').value.trim())?document.getElementById('lgPrice').value:legs.map(l=>l.price).join(' × '),
     bookmaker:document.getElementById('lgBook').value,note:null,
     suggested_u:null,places:null,ew_fraction:null,field_size:null,legs:legs.length?JSON.stringify(legs):null,result:'O',source:'app',free_bet:M.free?1:0};
@@ -5908,11 +6023,11 @@ window.lgSettleLegs=id=>{const b=LG.bets.find(x=>x.id===id);if(!b)return;const l
   const H=((window._allHistory||window._resultsHistory||{}).races)||[];
   const known=legs.map(l=>findRun(H,b.date,l.venue,l.time,l.horse));
   const opts=[['W','Won'],['P','Placed'],['L','Lost'],['N','Non-runner']];
-  const pre=r=>!r?'':r.non_runner?'N':r.finish_pos===1?'W':'L';
-  window._lgSL={b,legs,d,res:legs.map((_,i)=>pre(known[i])),pr:legs.map((l,i)=>+l.price>1?(+l.price).toFixed(2):(known[i]&&+known[i].sp>1?(+known[i].sp).toFixed(2):''))};
+  const pre=(r,l)=>!r?'':r.non_runner?'N':legWon(l,r)?'W':'L';
+  window._lgSL={b,legs,d,res:legs.map((l,i)=>pre(known[i],l)),pr:legs.map((l,i)=>+l.price>1?(+l.price).toFixed(2):(!(+l.top>1)&&known[i]&&+known[i].sp>1?(+known[i].sp).toFixed(2):''))};
   const S_=window._lgSL;
   miniModal('🧮 Settle '+esc(b.bet_type==='ACCA'?legs.length+'-fold':b.bet_type),`<div class="lg-sm" style="margin-bottom:6px">Pick each leg's result — the return is worked out for the bet type.</div>
-    ${legs.map((l,i)=>`<div class="lg-f" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:140px"><b>${esc(l.horse)}</b><div class="lg-sm">${esc(l.venue)} ${esc(l.time)}${l.places?` · top ${l.places}`:''}</div></div>
+    ${legs.map((l,i)=>`<div class="lg-f" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:140px"><b>${esc(l.horse)}</b><div class="lg-sm">${esc(l.venue)} ${esc(l.time)}${+l.top>1?` · needs TOP ${+l.top}`:l.places?` · top ${l.places}`:''}</div></div>
       <span class="lg-seg">${opts.filter(o=>o[0]!=='P'||d.ew).map(o=>`<button data-sl="${i}" data-v="${o[0]}" class="${S_.res[i]===o[0]?'on':''}" onclick="window._lgSLset(${i},'${o[0]}')">${o[1]}</button>`).join('')}</span>
       <input type="text" inputmode="decimal" style="width:64px" placeholder="price" value="${S_.pr[i]}" oninput="window._lgSL.pr[${i}]=this.value;window._lgSLupd()"></div>`).join('')}
     <div id="lgSLout" class="lg-sm" style="margin-top:6px"></div>`,async()=>{
@@ -5935,7 +6050,7 @@ window.lgSettleLegs=id=>{const b=LG.bets.find(x=>x.id===id);if(!b)return;const l
 window.lgEdit=id=>{const b=LG.bets.find(x=>x.id===id);if(!b)return;const legs=legsOf(b),md=multiDef(b.bet_type,legs.length),unit=+b.unit_gbp||S().unit;
   const fixedM=md&&md.k!=='ACCA',runs=allRunners();
   const dl=`<datalist id="lgEdDl">${runs.map(r=>`<option value="${esc(r.name)}">${esc(r.course)} ${esc(r.time)}</option>`).join('')}</datalist>`;
-  const body=legs.length?`<div class="lg-f"><label>Selections (horse · course · time · price)</label>${legs.map((l,i)=>`<div class="lg-row" style="margin-bottom:6px"><div class="lg-f" style="flex:2"><input class="lgEdLegH" list="lgEdDl" value="${esc(l.horse)}" aria-label="Leg ${i+1} horse" oninput="window._lgEdPick(this,${i})"></div><div class="lg-f"><input class="lgEdLegV" value="${esc(l.venue)}" aria-label="Leg ${i+1} course"></div><div class="lg-f" style="min-width:70px;flex:.6"><input class="lgEdLegT" value="${esc(l.time)}" aria-label="Leg ${i+1} time"></div><div class="lg-f" style="min-width:70px;flex:.6"><input class="lgEdLegP" value="${l.price?(+l.price).toFixed(2):''}" placeholder="price" aria-label="Leg ${i+1} price"></div></div>`).join('')}</div>`
+  const body=legs.length?`<div class="lg-f"><label>Selections (horse · course · time · needs · price)</label>${legs.map((l,i)=>`<div class="lg-row" style="margin-bottom:6px"><div class="lg-f" style="flex:2"><input class="lgEdLegH" list="lgEdDl" value="${esc(l.horse)}" aria-label="Leg ${i+1} horse" oninput="window._lgEdPick(this,${i})"></div><div class="lg-f"><input class="lgEdLegV" value="${esc(l.venue)}" aria-label="Leg ${i+1} course"></div><div class="lg-f" style="min-width:70px;flex:.6"><input class="lgEdLegT" value="${esc(l.time)}" aria-label="Leg ${i+1} time"></div><div class="lg-f" style="min-width:80px;flex:.6"><select class="lgEdLegN" aria-label="Leg ${i+1} needs">${[1,2,3,4,5,6,8].map(n=>`<option value="${n}" ${n===(+l.top||1)?'selected':''}>${n===1?'WIN':'TOP '+n}</option>`).join('')}</select></div><div class="lg-f" style="min-width:70px;flex:.6"><input class="lgEdLegP" value="${l.price?(+l.price).toFixed(2):''}" placeholder="price" aria-label="Leg ${i+1} price"></div></div>`).join('')}</div>`
     :`<div class="lg-f"><label>Horse <span style="text-transform:none;font-weight:400">(pick from today's runners or type)</span></label><input id="lgEdH" list="lgEdDl" value="${esc(b.horse)}" oninput="window._lgEdPick(this,-1)"></div>
       <div class="lg-row"><div class="lg-f"><label>Course</label><input id="lgEdV" value="${esc(b.venue||'')}"></div><div class="lg-f"><label>Time</label><input id="lgEdT" value="${esc(b.time||'')}"></div></div>
       <div class="lg-row"><div class="lg-f"><label>Bet type</label><select id="lgEdType">${['WIN','EW','PLACE','TOP N','LENGTH','OTHER'].map(t=>`<option ${t===b.bet_type?'selected':''}>${t}</option>`).join('')}</select></div>
@@ -5957,12 +6072,12 @@ window.lgEdit=id=>{const b=LG.bets.find(x=>x.id===id);if(!b)return;const legs=le
       Object.assign(nb,{horse,venue:document.getElementById('lgEdV').value.trim(),time:document.getElementById('lgEdT').value.trim(),bet_type:t,price:pr,price_raw:prRaw,
         places:needPl?pl:null,ew_fraction:t==='EW'?Math.round(+document.getElementById('lgEdFr').value*10000)/10000:null});
     }else{
-      const q=c=>[...document.querySelectorAll(c)],H=q('.lgEdLegH'),V=q('.lgEdLegV'),T=q('.lgEdLegT'),Pp=q('.lgEdLegP');
-      const nl=legs.map((l,i)=>({...l,horse:H[i].value.trim(),venue:V[i].value.trim(),time:T[i].value.trim(),price:parsePrice(Pp[i].value)||null}));
+      const q=c=>[...document.querySelectorAll(c)],H=q('.lgEdLegH'),V=q('.lgEdLegV'),T=q('.lgEdLegT'),Pp=q('.lgEdLegP'),Nn=q('.lgEdLegN');
+      const nl=legs.map((l,i)=>({...l,horse:H[i].value.trim(),venue:V[i].value.trim(),time:T[i].value.trim(),price:parsePrice(Pp[i].value)||null,top:+Nn[i].value>1?+Nn[i].value:undefined}));
       if(nl.some(l=>!l.horse))return err('Every selection needs a horse.');
       if(fixedM&&!nl.every(l=>l.price))return err('Enter a price for every leg.');
       const srt=nl.slice().sort((a,c)=>String(a.time).localeCompare(String(c.time)));
-      Object.assign(nb,{legs:JSON.stringify(nl),horse:nl.map(l=>l.horse).join(' / '),venue:srt[0].venue,time:srt[0].time});
+      Object.assign(nb,{legs:JSON.stringify(nl),horse:nl.map(legName).join(' / '),venue:srt[0].venue,time:srt[0].time});
       if(fixedM){nb.price=Math.round(potReturnRaw(nb)/nb.stake_u*10000)/10000;nb.price_raw=nl.map(l=>l.price).join(' × ');}
       else{const prRaw=document.getElementById('lgEdP').value.trim(),pr=parsePrice(prRaw)||(nl.length>=2&&nl.every(l=>l.price)?nl.reduce((a,l)=>a*l.price,1):0);
         if(!pr)return err('Enter the price (or a price for every leg).');nb.price=Math.round(pr*10000)/10000;nb.price_raw=prRaw||nl.map(l=>l.price).join(' × ');}
@@ -7815,6 +7930,8 @@ function showGuide(){
         <li><b>No bet advised → left blank</b> (tight race, no value, Verification 🚫). Days with no bets are normal.</li>
         <li><b>Staking bank</b> = your starting bank (0 = a notional 100u) + settled P&amp;L. <b>Daily budget</b> = % of it; picks are funded strongest first and the day's strongest bet is always funded in full. Max 3u (5u only for ⭐ Golden + ✅ CONFIRMED); 3 losing days → ⅙ Kelly. ☘ Emerald / Silver / Bronze stakes are paper.</li>
         <li>Open WIN / EW / PLACE / TOP N bets <b>settle automatically</b> when Fetch Results runs; <b>ACCA</b> opens the multiples — ACCA (any number of legs), Double, Treble, Trixie, Patent, Yankee, Lucky 15/31/63, Canadian, Heinz, Super Heinz, Goliath (each-way optional) or CUSTOM; stake is per bet, they settle automatically too. The modal shows the <b>potential return</b> live (and Open bets shows it per bet). In the horse search use <b>↑ ↓</b> and <b>Enter</b>. <b>ACCA</b>: pick ACCA, then add 2+ horses (one per race) with a price each — the acca price is the legs multiplied, and it settles automatically once every leg has a result (non-runner leg = void). LENGTH / CUSTOM are settled by hand in the Ledger.</li>
+        <li><b>🏆 Acca of the day</b> (bottom of the Top Finish tab): builds itself from the Top Finish picks still to run and prices each leg from live Betfair prices (slightly delayed, refreshed every minute). Tight races are left out unless you tick the box. <b>Fair price</b> comes from how those picks have really finished; “Take it” only means the price is 3%+ above it, not a proven profit. ✕ swaps a leg. ＋ Log acca fills in the log window, you add the stake. Betfair has no TOP 5+ prices, so the nearest one is used. Needs Start App.bat running.</li>
+        <li><b>TOP N legs</b>: each acca leg has its own WIN / TOP 2 / TOP 3… choice, and settles on that finish.</li>
         <li><b>Keyboard</b>: in the log / edit windows <b>Tab</b> moves between the boxes (Shift+Tab back) and on to the save button; Tab in the horse search picks the highlighted horse. Price / stake boxes take a decimal point or a comma (2,5 = 2.5) and fractions in the price box (5/2).</li>
         <li>Changing the unit only affects future bets. <b>Private</b>: stored in race_data.db (or this browser when the DB server is off), never published — the Ledger is hidden on the online (GitHub) version.</li>
       </ul>
@@ -14648,7 +14765,7 @@ window.toggleTheme=function(){
   // dark text sitting on a cream/sand surface (e.g. the Log bet button) must stay dark
   function onKeptBg(el){for(let e=el,i=0;e&&i<6;e=e.parentElement,i++){const b=parse(getComputedStyle(e).backgroundColor);if(b&&b.a>.5)return keep(b);}return false;}
   function fix(el){
-    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.elab')||el.closest('.sop')||el.closest('.jkt')||el.closest('.rfl')||el.closest('.hf')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
+    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.elab')||el.closest('.sop')||el.closest('.jkt')||el.closest('.rfl')||el.closest('.hf')||el.closest('.tna')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
     const cs=getComputedStyle(el);
     // background
     const bg=parse(cs.backgroundColor);
