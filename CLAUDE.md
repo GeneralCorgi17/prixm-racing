@@ -60,7 +60,10 @@ Horse racing analysis tool. Three engines: **Prixm** scores UK races across 14 w
 ├── debug/
 │   ├── debug_index.html         # Debug version of main UI
 │   └── debug_race_result.html   # Debug version of results viewer
+├── mockups/                     # Only mockups not built yet; binned once built, so older "Approved mockup" paths below no longer exist
+├── _TO_DELETE/                  # Dead files waiting for the user to delete; nothing uses them
 └── docs/
+    ├── improvement.md, Prixm_Watchback_Spec.md  # Feature specs (moved from the root 2026-12-31)
     ├── UI_STRUCTURE.md          # Full UI map: all tabs, panels, functions, state, localStorage keys
     ├── OZZY_ENGINE.md           # Ozzy technical reference (streak reflection removed in v0.5 — API calls table stale)
     ├── PRIXM_IMPROVEMENT_PLAN.md
@@ -164,7 +167,7 @@ Top-level tab `tabPicks` / `switchTab('picks')` / `#picksView` → `window.rende
 - **Racecard fetch** (both fetchers, after `process_card`): `annotate_card()` → `runner.eye = {pm, pr, flag, pos, neg}` (data chance %, engine-rank chance %, reasons `[label, lift, n]`), `race.eye_top` (model's top pick), `card.eye_model`. Model cached in `engine/eye_model.pkl` (gitignored), retrained when results/archives change (~15s). `python engine/eye_model.py` re-applies to today's card.
 - **Eye-catcher** = rank > 1, pm ≥ 15, pm ≥ 2 × pr (`FLAG_MIN`/`FLAG_RATIO`).
 - **Log**: `eye_log.json` + `.js` (`window._eyeLogFile`, pushed by Push Update.bat) — `backtest` (walk-forward, `--backtest`) + `live` (every archived card carrying `eye` joined with results; rebuilt by `build_log()` after every Fetch Results).
-- **HTML**: tab `tabEye` / `switchTab('eye')` / `#eyeView` → `window.renderEyeTab()` (last script block, CSS `#eyeTabCss`, `.eyt`). Race card chip `eyeChipForRace(r,top)` (purple = eye-catcher, dashed = model ≠ engine top pick) and runner badge `eyeBadgeForRunner()` → `eyeOpen(vk,ri,name)` jumps to the tab. Colours `--ey/--eyA` (both themes). Guide section 🔭.
+- **HTML**: Trends → Model (small tab) / `switchTab('eye')` / `#eyeView` → `window.renderEyeTab()` (last script block, CSS `#eyeTabCss`, `.eyt`). Race card chip `eyeChipForRace(r,top)` (purple = eye-catcher, dashed = model ≠ engine top pick) and runner badge `eyeBadgeForRunner()` → `eyeOpen(vk,ri,name)` jumps to the tab. Colours `--ey/--eyA` (both themes). Guide section 🔭.
 - **Never changes scores, gaps, segments, picks or the Ledger** (soft blend = shadow log only). Walk-forward 2026-11-16 (Jun–Nov, deterministic): 344 flags, 22.4% won, ROI −10.1% at SP; model top pick 26.3% vs engine 25.1% (ROI −14.7% vs −14.6%). Hit rate proven, profit not — review after ~3 months live.
 
 ## ⚖ Weight vs Last Run (display only, added 2026-11-15)
@@ -238,7 +241,7 @@ Plan: `updates/edge-plan-2026-12-23.md` (steps 1-3 built).
 - **Racing Post forecast price removed** (user rule): `extract_forecast_prices()` and every use of `runner.price` are gone (chips, top pick card, Horse Finder price filter/column, Picks, Model, Tracked, Predict value badge, Ledger pre-fill). It was ~65% of the real Betfair morning price. Cards carry **no price**: the Ledger shows a price ladder ("0.5u @ 3.25+") and the user types the price they can get. Old archives still hold `price`; never use it.
 - **Prices**: `scripts/betfair_prices.py` → table `market_prices` in race_data.db (per runner: `bsp`, `morning`, `last`, volumes, `won`, and `p_*`/`placed` for the place market; key date + `norm_horse()` + country uk/ire/fr) + `market_files` (what is loaded). Source: Betfair's free daily CSVs, published the day after racing. Runs in every Fetch Results (last 10 days, max 40 files); backfill `--from 2026-04-01`, resumable, 3s gaps, stops on HTTP 429. Past prices only: never an input to any engine.
 - **Edge Lab data**: `python scripts/edge_lab_build.py` (~20s, runs at the end of every Fetch Results) → `edge_lab.json/.js` (gitignored, `window._edgeLab`). `models` = share of results explained by the morning price, the score, and both (fit on first 60%, tested on the rest). `angles` = engines / segments / pick categories / Race Story signals vs Betfair SP, verdict yes (n ≥ 100, z ≥ 2, both halves up) / no (n ≥ 300, z < 1) / early. 2% commission assumed.
-- **Edge Lab tab** (2026-12-23): `tabLab` / `switchTab('lab')` / `#labView` → `window.renderEdgeLab()` (IIFE `📐 EDGE LAB TAB`, last script block; CSS `#labTabCss`, `.elab`, vars `--l-*`; `ntRemap()` skips `.elab`). Private: hidden in VIEW_ONLY.
+- **Edge Lab** (2026-12-23; inside Performance since 2026-12-31): `switchTab('lab')` / `#labView` → `window.renderEdgeLab()` (IIFE `📐 EDGE LAB TAB`, last script block; CSS `#labTabCss`, `.elab`, vars `--l-*`; `ntRemap()` skips `.elab`). Private: hidden in VIEW_ONLY.
 - **Daily 2 paper test** (`daily2()` in `edge_lab_build.py`, JS mirror `today()` in the tab): max 2 bets a day, none when nothing qualifies = Prixm pick · gap ≥ 8 · Betfair morning price ≥ 1.03 × fair (fair = win rate of the same `bucket_key`, earlier days only) · highest score first. **Rule frozen on 2026-12-23: do not tune it, or the live record means nothing.** No Ledger stakes. Research: `scripts/research/daily_best.py`, `daily_best_check.py`; findings `updates/daily-2-findings-2026-12-23.md`. Picking the 2 strongest does not beat 2 random picks; the price check matters more than the ranking.
 - **Ties + unscored races** (`splitEngineHistory()`): saved results list the winner first, so tied top scores used to credit the winner, and races logged without a racecard (score 0 for all, e.g. 11-15 Dec 2026) counted as picks. Every race is now ordered by score then name, and unscored races get `predicted_score = null`. UK top pick went from 28.9% wins / +4.5% ROI at SP to about 25% / -16%. **Any new analysis must sort by score then name, and skip unscored races.**
 - Race Story tracker judges and pays at the Betfair morning price (SP when missing).
@@ -255,7 +258,7 @@ Not the same as the older STAT+ panel in the expanded runner row (labelled **Con
 - `engine/trend_engine.py`: about 180,000 records (season × surface, run number, course, days off, handicap debut, jockey, sire…), each against that person's OWN normal. `flags()` = steady / poor / rising / fading; `compute()` checks every flag on the following year and switches off kinds that don't come true. Who is who comes from `engine/people.py`.
 - Files: `second_opinion.js` (`_soCard`: `races["COURSE|time"][horse] = {p, r, t, k, f}`, picks) · `second_opinion_log.js` (`_soLog`: record) · `trends.js` (`_soTrends`).
 - **Shortlist rule (frozen 2026-12-24, do not tune)**: Prixm pick (edge ≥ 40) that is also the model's number one, best 2 by model chance, none otherwise. Past races Apr-Dec 2026: 443 bets, 54% won, 78% placed, +7% ±6 at BSP after 2% commission: good strike rate, no proven profit (+4% before the 2026-12-25 name fix). Exam on 7,648 races: our top pick 25.8%, model 30.5%; both agree 38.1%, disagree 18.5%. Live record from 2026-12-26 (`so_live.json`). Backtest: `scripts/research/so_backtest.py`.
-- UI: `tabSecond` / `switchTab('second')` / `#secondView` → `window.renderSecondTab()` (last script block, CSS `#secondTabCss`, `.sop`, vars `--o-*`; `ntRemap()` skips `.sop`). Four screens: Daily shortlist · Race view · Yard record · Trends.
+- UI: `tabSecond` / `switchTab('second')` / `#secondView` → `window.renderSecondTab()` (last script block, CSS `#secondTabCss`, `.sop`, vars `--o-*`; `ntRemap()` skips `.sop`). Four screens: Daily shortlist · Race view · Yard record · Trends. Race view filter (2026-12-31): All / Both agree / They disagree (`S.ag`, `agBar()`); `duo(q)` is the one place that decides "agree" (top Prixm score = model number one). Opening a race the filter would hide resets it to All.
 - Trends do not beat the price on their own (steady about +1% against SP): analysis help, not bets.
 
 ## 🏅 Jockeys tab (added 2026-12-25)
@@ -474,7 +477,7 @@ Quality-of-loss tracking — distinguishes horses beaten by a better one on the 
 - Auto-derived fields: `distance_beaten` (existing), `winner_sp`/`winner_name` (added to every runner's own result row at fetch time by `results_fetcher.py`).
 - Manual-input-only fields (never scraped): `interference`, `interference_type`, `position_in_race`, `finishing_trend` — set via the `PATCH /api/runner` endpoint (`scripts/db_server.py`), driven from the Watchback tab's "Needs Manual Tagging" table (`window._wbSave`, `patchRunnerWatchback()`). `going_changed` is intentionally not implemented (see Weather / Going Signal above).
 - `getPickResult()` attaches `res.watchback` to every sidebar pick result; the classification badge renders in the pick-card footer (`watchbackLine()`).
-- **Watchback tab** (`window.renderWatchbackDashboard`, own top-level tab) — aggregate summary + "Adjusted competitive rate" (WIN+NEAR_MISS+UNLUCKY ÷ classified). "Picks" population = TOP PICK + STRONG confidence-tier runners from `results_history` — Prixm's NAP/WIN/STRONG/PLACE edge categories aren't persisted historically, so this is the closest available proxy (flagged in the panel's own UI copy).
+- **Watchback tab** (`window.renderWatchbackDashboard`, inside Trends since 2026-12-31, `switchTab('watchback')`) — aggregate summary + "Adjusted competitive rate" (WIN+NEAR_MISS+UNLUCKY ÷ classified). "Picks" population = TOP PICK + STRONG confidence-tier runners from `results_history` — Prixm's NAP/WIN/STRONG/PLACE edge categories aren't persisted historically, so this is the closest available proxy (flagged in the panel's own UI copy).
 
 **Forward signal** (added 2026-09-01, `Prixm_Watchback_Spec.md`) — on an *upcoming* race, each horse's most recent resulted run's watchback classification is surfaced as context, display-only:
 - `getWatchbackContext(horseName)` — most recent resulted run for that horse across `results_history`; returns `null` if that run has no `beaten_distance` (nothing to classify) or is >60 days old (staleness cutoff — spec is explicit that stale means show nothing, not a fallback).
@@ -665,6 +668,8 @@ A day can still be fetched after racing: RP then links to `/results/...`, `get_r
 **Quota handling**: `saveDayData()` has recovery logic — on quota exceeded, clears old data (old topPicks, large caches) and retries. Alerts user if still failing.
 
 ## Key UI Features
+
+- **Small tabs inside a main tab** (2026-12-31): `SUB_TABS` + `renderSubTabs()` next to `switchTab()`, drawn in `#subTabs`. Trends = Overview · Watchback · Model; Performance = Results · Edge Lab (Edge Lab hidden in VIEW_ONLY). The buttons `tabWatchback`, `tabEye`, `tabLab` are gone, but `switchTab('watchback'|'eye'|'lab')` still works. Main tab text: 12px dark / 13px light, 13px on both from 1500px wide.
 
 - **Race card view** with expandable runner details (score breakdown, CDP, momentum, probabilities)
 - **Runner-table header tooltips** (2026-10-13) — hover #/Horse/Form/Age/RPR/Wt/Dr/Last/Score/vs Avg/Confidence/Variable Check → what it means + why it matters. `RTBL_TIPS` + `data-thtip` attr (`thSort(label,key,tip)`), one floating `#thTip` div (fixed position, theme vars). PC only (phone hides the thead).

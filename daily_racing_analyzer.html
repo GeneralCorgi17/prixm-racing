@@ -1294,7 +1294,7 @@ html[data-theme="nothing"] .date-b{background:transparent!important;color:#f5f2e
 
 /* ---------- tab bar ---------- */
 html[data-theme="nothing"] .tab-bar{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92)!important;backdrop-filter:blur(6px);border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a!important;padding:0 40px!important}
-html[data-theme="nothing"] .tab-btn{font-size:10px!important;letter-spacing:.16em!important;text-transform:uppercase;font-weight:400!important;color:#7d786f!important;border-bottom:1px solid transparent!important;height:46px!important;padding:0 13px!important;white-space:nowrap}
+html[data-theme="nothing"] .tab-btn{font-size:12px!important;letter-spacing:.05em!important;text-transform:uppercase;font-weight:400!important;color:#a09a8e!important;border-bottom:2px solid transparent!important;height:48px!important;padding:0 14px!important;white-space:nowrap}
 html[data-theme="nothing"] .tab-btn:hover{color:#f5f2eb!important}
 html[data-theme="nothing"] .tab-btn.active{color:#f5f2eb!important;border-bottom-color:#c8b89a!important}
 
@@ -1433,6 +1433,17 @@ html[data-theme="nothing"] svg text[fill="#6b7280"],html[data-theme="nothing"] s
   html[data-theme="nothing"] .d1-ss:last-child:nth-child(odd){grid-column:span 2}
   html[data-theme="nothing"] .venues-bar{row-gap:6px!important;column-gap:18px!important}
 }
+/* main tabs line up with the page edge; small tabs inside Trends and Performance */
+html[data-theme="classic"] .tab-btn{font-size:13px!important;padding:0 14px!important;color:#6b7280!important;height:46px!important}
+html[data-theme="classic"] .tab-btn.active{color:#15803d!important}
+@media(min-width:701px){html[data-theme="nothing"] .tab-bar{padding:0 26px!important}html[data-theme="classic"] .tab-bar{padding:0 14px!important}}
+@media(min-width:1500px){html[data-theme] .tab-btn{font-size:13px!important;padding:0 18px!important}html[data-theme="nothing"] .tab-bar{padding:0 22px!important}html[data-theme="classic"] .tab-bar{padding:0 10px!important}}
+#subTabs{max-width:1200px;margin:0 auto;padding:12px 28px 0}
+#subTabs>div{display:flex;gap:22px;border-bottom:1px solid #d9d3c8}
+#subTabs button{font:inherit;font-size:13px;min-height:36px;padding:0;margin-bottom:-1px;background:none;color:#6b7280;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer}
+#subTabs button:hover{color:#111827}#subTabs button.on{color:#111827;border-bottom-color:#15803d}#subTabs button:focus-visible{outline:2px solid #15803d;outline-offset:2px}
+html[data-theme="nothing"] #subTabs>div{border-color:#232323}html[data-theme="nothing"] #subTabs button{color:#a09a8e}html[data-theme="nothing"] #subTabs button:hover,html[data-theme="nothing"] #subTabs button.on{color:#f5f2eb}html[data-theme="nothing"] #subTabs button.on{border-bottom-color:#c8b89a}
+@media(max-width:700px){#subTabs{padding:6px 14px 0}#subTabs button{min-height:44px}}
 </style>
 <style id="phoneLayout">
 /* ==================== 📱 PHONE LAYOUT (2026-10-03) ====================
@@ -1860,15 +1871,13 @@ html[data-theme] .landing .race-cards.hf-one{display:block!important;background:
   <button class="tab-btn" id="tabGolden" onclick="switchTab('golden')">Golden</button>
   <button class="tab-btn" id="tabTracks" onclick="switchTab('tracks')">Track Explorer</button>
   <button class="tab-btn" id="tabTopFinish" onclick="switchTab('topfinish')">Top Finish</button>
-  <button class="tab-btn" id="tabWatchback" onclick="switchTab('watchback')">Watchback</button>
   <button class="tab-btn" id="tabTracked" onclick="switchTab('tracked')" title="Your tracked horses — notes, today's runs, full logged history">Tracked</button>
-  <button class="tab-btn" id="tabEye" onclick="switchTab('eye')" title="🔭 Model — data chance, eye-catchers, model vs engine (display only)">Model</button>
   <button class="tab-btn vo-hide" id="tabSecond" onclick="switchTab('second')" title="StatPlus: a 10-year model checks our picks, best 2 a day, yard records and trends">StatPlus</button>
   <button class="tab-btn vo-hide" id="tabJockeys" onclick="switchTab('jockeys')" title="Jockeys: every UK and Irish ride since 2015, today's rides, trainers, tracks, riding style and Cross Lab">Jockeys</button>
-  <button class="tab-btn vo-hide" id="tabLab" onclick="switchTab('lab')" title="Edge Lab: our picks against the Betfair price, and the Daily 2 paper test">Edge Lab</button>
   <button class="tab-btn vo-hide" id="tabLedger" onclick="switchTab('ledger')">Ledger</button>
   <button class="tab-btn" id="tabM" onclick="switchTab('m')" title="🐎 Race track animation">MT</button>
 </div>
+<div id="subTabs" style="display:none"></div>
 <nav id="phNav" aria-label="Tabs"></nav><div id="phMore"></div>
 <div id="phShade" onclick="window.phCloseAll&&phCloseAll()"></div><div id="phSheet" role="dialog"><div class="phs-h"><b id="phSheetT"></b><button onclick="phCloseAll()" aria-label="Close">✕</button></div><div class="phs-b" id="phSheetB"></div></div>
 
@@ -1939,8 +1948,8 @@ html[data-theme="nothing"] .tna{--a-card:#121211;--a-card2:#1a1a18;--a-text:#f5f
 <div id="trackedView" style="display:none;padding:20px 28px;max-width:1360px;margin:0 auto"><div id="trackedContent">Loading...</div></div>
 <div id="jockeyView" style="display:none;padding:20px 28px;max-width:1500px;margin:0 auto"><div id="jockeyContent"></div></div>
 <div id="secondView" style="display:none;padding:20px 28px;max-width:1320px;margin:0 auto"><div id="secondContent"></div></div>
-<div id="labView" style="display:none;padding:20px 28px;max-width:1320px;margin:0 auto"><div id="labContent"></div></div>
-<div id="eyeView" style="display:none;padding:20px 28px;max-width:1240px;margin:0 auto"><div id="eyeContent">Loading...</div></div>
+<div id="labView" style="display:none;padding:20px 28px;max-width:1200px;margin:0 auto"><div id="labContent"></div></div>
+<div id="eyeView" style="display:none;padding:20px 28px;max-width:1200px;margin:0 auto"><div id="eyeContent">Loading...</div></div>
 <button id="lgFab" class="lg-fab vo-hide" onclick="window.lgOpen&&window.lgOpen()" title="Log a bet (shortcut: B)">＋<span class="lgf-x"> Log bet <small id="lgFabSub"></small><span class="kbd">B</span></span></button>
 
 <div id="modalContainer"></div>
@@ -2680,25 +2689,30 @@ function varTicks(bd){
 }
 
 /* ==================== TAB SWITCHING ==================== */
+// Small tabs inside a main tab. The ids still work with switchTab(), so links from other places land on the right one.
+const SUB_TABS=[[['trends','Overview'],['watchback','Watchback'],['eye','Model']],[['performance','Results'],['lab','Edge Lab']]];
+function renderSubTabs(tab){
+  const g=(SUB_TABS.find(x=>x.some(t=>t[0]===tab))||[]).filter(t=>t[0]!=='lab'||!VIEW_ONLY),el=document.getElementById('subTabs');
+  el.style.display=g.length>1?'':'none';
+  el.innerHTML='<div>'+g.map(([k,l])=>`<button class="${k===tab?'on':''}" aria-pressed="${k===tab}" onclick="switchTab('${k}')">${l}</button>`).join('')+'</div>';
+}
 function switchTab(tab){
   // ☘ Emerald + Vanta live inside Performance (own top-level tabs removed 2026-11-22) — old calls land on the Performance toggle
   if(tab==='emerald'||tab==='vanta'){st.perfEngine=tab;tab='performance';}
   document.getElementById('tabRaces').classList.toggle('active',tab==='races');
-  document.getElementById('tabPerf').classList.toggle('active',tab==='performance');
+  document.getElementById('tabPerf').classList.toggle('active',tab==='performance'||tab==='lab');
   document.getElementById('tabCombos').classList.toggle('active',tab==='combos');
-  document.getElementById('tabTrends').classList.toggle('active',tab==='trends');
+  document.getElementById('tabTrends').classList.toggle('active',tab==='trends'||tab==='watchback'||tab==='eye');
   document.getElementById('tabGolden').classList.toggle('active',tab==='golden');
   document.getElementById('tabTracks').classList.toggle('active',tab==='tracks');
   document.getElementById('tabTopFinish').classList.toggle('active',tab==='topfinish');
-  document.getElementById('tabWatchback').classList.toggle('active',tab==='watchback');
   document.getElementById('tabLedger').classList.toggle('active',tab==='ledger');
   document.getElementById('tabM').classList.toggle('active',tab==='m');
   document.getElementById('tabTracked').classList.toggle('active',tab==='tracked');
   document.getElementById('tabPicks').classList.toggle('active',tab==='picks');
-  document.getElementById('tabEye').classList.toggle('active',tab==='eye');
-  document.getElementById('tabLab').classList.toggle('active',tab==='lab');
   document.getElementById('tabSecond').classList.toggle('active',tab==='second');
   document.getElementById('tabJockeys').classList.toggle('active',tab==='jockeys');
+  renderSubTabs(tab);
   document.getElementById('landingView').style.display=tab==='races'?'block':'none';
   document.getElementById('detailView').style.display='none';
   document.getElementById('perfView').style.display=tab==='performance'?'block':'none';
@@ -7973,14 +7987,14 @@ function showGuide(){
       <h3><span class="gi">🔭</span> Model — eye-catchers &amp; soft blend</h3>
       <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
         <li>A model trained on every logged runner (pre-race data only, no market prices) gives each runner a <b>data chance</b>: form, class change, days since run, trainer form, course/distance/going wins, rating change, draw, track fit, RPR/Topspeed, pace.</li>
-        <li><b>Eye-catcher</b> = not the engine's top pick, data chance 15%+ and at least 2× what its engine rank normally wins. Purple <b>🔭 chip</b> on the race card and <b>🔭</b> next to the horse → click to open the <b>🔭 Model</b> tab: data vs rank chance, fair odds, the lowest price worth taking, and reasons with their measured multiple. Many days have none.</li>
+        <li><b>Eye-catcher</b> = not the engine's top pick, data chance 15%+ and at least 2× what its engine rank normally wins. Purple <b>🔭 chip</b> on the race card and <b>🔭</b> next to the horse → click to open <b>Trends → Model</b>: data vs rank chance, fair odds, the lowest price worth taking, and reasons with their measured multiple. Many days have none.</li>
         <li>Dashed chip = the model's top pick differs from the engine's. Both top picks are logged with results after every Fetch Results (<b>soft blend</b>) — the engine itself is never changed.</li>
         <li><b>Proven: hit rate. Not proven: profit</b> — the tab shows the walk-forward back-test and the live record since launch.</li>
       </ul>
     </div>
 
     <div class="guide-section" style="border-left-color:#c8b89a">
-      <h3><span class="gi">📐</span> Edge Lab — do we beat the market?</h3>
+      <h3><span class="gi">📐</span> Edge Lab — do we beat the market? (Performance → Edge Lab)</h3>
       <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
         <li>Every group of picks (engines, segments, NAP–PLACE, Race Story signals) checked against real <b>Betfair</b> prices, not just SP. Rebuilt at the end of every Fetch Results.</li>
         <li><b>Verdict</b>: ✓ beats the price (100+ picks, clear margin, both halves of the period) · ✕ no edge (300+ picks, nothing there) · … too early. One group passing by luck is normal.</li>
@@ -7994,7 +8008,7 @@ function showGuide(){
       <ul style="font-size:11.5px;margin:6px 0 0 16px;line-height:1.6">
         <li>A separate model gives every UK horse a win chance from racing since 2017: horse, yard, jockey, sire, going, course, run number, days off. It never looks at prices.</li>
         <li><b>Daily shortlist</b>: up to 2 horses, only when a Prixm pick is also the model's number one. None is a normal day. Paper only; live record starts 26 Dec 2026.</li>
-        <li><b>Race view</b>: Prixm score next to model chance, with the reasons and records behind both choices.</li>
+        <li><b>Race view</b>: Prixm score next to model chance, with the reasons and records behind both choices. Use <b>Both agree</b> / <b>They disagree</b> at the top to show only those races; every race button carries ✓ or ✕.</li>
         <li><b>Yard record</b>: any yard, year by year, by season, run number and days off, against its own normal.</li>
         <li><b>Trends</b>: found after every Fetch Results for all yards, jockeys and sires. ▲ Steady (good most years) · ↗ Rising · ↘ Fading · ▼ Poor. Each kind is checked on the following year; kinds that don't come true switch off.</li>
         <li>Display only: never changes scores, picks, segments or Ledger stakes. Private: hidden on the public site.</li>
@@ -14765,7 +14779,7 @@ window.toggleTheme=function(){
   // dark text sitting on a cream/sand surface (e.g. the Log bet button) must stay dark
   function onKeptBg(el){for(let e=el,i=0;e&&i<6;e=e.parentElement,i++){const b=parse(getComputedStyle(e).backgroundColor);if(b&&b.a>.5)return keep(b);}return false;}
   function fix(el){
-    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.elab')||el.closest('.sop')||el.closest('.jkt')||el.closest('.rfl')||el.closest('.hf')||el.closest('.tna')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
+    if(SKIP.has(el.tagName)||el.closest('svg')||el.classList.contains('nt-cursor')||el.classList.contains('nt-ring')||el.classList.contains('seg-btn')||el.closest('.pkt')||el.closest('.elab')||el.closest('.sop')||el.closest('.jkt')||el.closest('.rfl')||el.closest('.hf')||el.closest('.tna')||el.closest('#subTabs')) return; // .pkt = 🎯 Picks tab (own theme vars) · seg-btn: own theme rules (selected state must stay visible)
     const cs=getComputedStyle(el);
     // background
     const bg=parse(cs.backgroundColor);
@@ -15014,8 +15028,8 @@ window.phRunnerActs=function(r,race,vk,ri){
 };
 
 /* ---------- More: tiles + search + glossary + install ---------- */
-const TILE={tabPerf:['📊','Prixm · ☘ Emerald · Vanta results, calendars'],tabTracks:['🗺','Track layouts, draw heat, today\'s fit'],tabEye:['🔭','Eye-catchers the data likes'],
-  tabTopFinish:['🏆','Top pick story + 💎 value play'],tabTrends:['📈','Jockey / trainer form'],tabCombos:['🤝','Horse × jockey × trainer'],tabWatchback:['👁‍🗨','How the losers were beaten'],
+const TILE={tabPerf:['📊','Results, calendars, Edge Lab'],tabTracks:['🗺','Track layouts, draw heat, today\'s fit'],tabEye:['🔭','Eye-catchers the data likes'],
+  tabTopFinish:['🏆','Top pick story + 💎 value play'],tabTrends:['📈','Trends, Watchback, Model'],tabCombos:['🤝','Horse × jockey × trainer'],tabWatchback:['👁‍🗨','How the losers were beaten'],
   tabTracked:['👁','Watchlist horses'],tabPicks:['🎯','Prixm picks of the day — full detail'],tabGolden:['⭐','Golden · Silver · Bronze record'],tabM:['🐎','Race replay with silks'],tabLedger:['💷','Money tracker'],tabSecond:['🤝','10-year model, best 2 a day, trends'],tabJockeys:['🏅','Every ride since 2015, any cross'],tabLab:['📐','Our picks against the Betfair price'],tabRaces:['🏇','Today\'s races']};
 window.phBuildMore=function(rest){
   const lbl=b=>b.textContent.replace(/[^A-Za-z0-9&%' ]/g,'').replace(/\s+/g,' ').trim();
@@ -16024,9 +16038,10 @@ html[data-theme="nothing"] .sop{--o-card:#111;--o-card2:#171717;--o-line:#232323
 .sop .sk{display:flex;align-items:flex-end;gap:2px;height:30px;width:110px;border-bottom:1px solid var(--o-line2);position:relative}.sop .sk i{flex:1;background:var(--o-so)}.sop .sk i.lo{background:var(--o-line2)}.sop .sk u{position:absolute;left:0;right:0;border-top:1px dashed var(--o-sand)}
 .sop button.tr{display:grid;grid-template-columns:96px 1fr 112px;gap:14px;align-items:center;padding:11px 4px;width:100%;text-align:left;border-width:1px 0 0;border-color:var(--o-line)}.sop button.tr:hover{background:var(--o-card2)}.sop button.tr b{font-weight:500}.sop .l>button.tr:first-child{border-top:0}
 .sop input{font:inherit;color:inherit;background:var(--o-card);border:1px solid var(--o-line2);padding:7px 11px;min-width:230px;border-radius:0}.sop .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.sop .steps .card{padding:14px}.sop .steps b{display:block;margin-bottom:4px}
+.sop .fl{margin-bottom:12px}.sop .fl button{padding:7px 13px}.sop .fl b{font-weight:500;margin-left:6px}.sop .ck{color:var(--o-so);margin-right:4px}.sop .cx{color:var(--o-lose);margin-right:4px}.sop .chips button.on .ck,.sop .chips button.on .cx{color:inherit}
 @media(max-width:760px){.sop h1{display:none}.sop .two,.sop .steps{grid-template-columns:minmax(0,1fr)}.sop .f{grid-template-columns:1fr auto 44px}.sop .f span{white-space:nowrap}.sop .f span:first-child{white-space:normal}.sop .f span:nth-child(4){grid-column:1/-1;text-align:left;margin-top:-6px}.sop .st b{font-size:23px}.sop .st>div{padding:8px 7px}.sop .hp{display:none}.sop .yr,.sop .yx{gap:4px;padding-right:0}.sop .yr>.nl span{display:none}.sop .yr>div>span{font-size:11px;padding:0}.sop .yx div{font-size:10.5px}.sop .bar{min-width:24px}.sop td,.sop th{padding:9px 6px}.sop .tabs,.sop .chips{overflow-x:auto;flex-wrap:nowrap}.sop .chips button{white-space:nowrap;flex:none}.sop .chips input{flex:none;width:200px;min-width:0}.sop .tabs button{white-space:nowrap;padding:9px}.sop .kp{grid-template-columns:1fr 1fr}.sop .kp>div:nth-child(2){border-right:0}.sop .kp>div:nth-child(-n+2){border-bottom:1px solid var(--o-line)}.sop button.tr{grid-template-columns:1fr 84px}.sop button.tr .ic{grid-column:1/-1;justify-self:start}.sop .sk{width:84px}.sop input{width:100%}}
 `;
-let S={tab:'day',day:null,race:null,yd:null,win:null,f:'now',open:null,who:'',sf:'',q:''};
+let S={tab:'day',ag:'',day:null,race:null,yd:null,win:null,f:'now',open:null,who:'',sf:'',q:''};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cn=c=>String(c||'').toLowerCase().replace(/(^|[ (-])\w/g,m=>m.toUpperCase()).replace(/\(aw\)/i,'(AW)'),ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
 const dn=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),key=s=>String(s||'').toLowerCase().replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]/g,'');
@@ -16063,8 +16078,11 @@ function vDay(){const L=days();if(!L.length)return'<p class="note">No data for t
  <h2>Record</h2><div class="card t"><table><thead><tr><th>Best 2 a day</th><th class="n">Bets</th><th class="n">Won</th><th class="n">Placed</th><th class="n">Return</th><th class="n">Worst losing run</th></tr></thead><tbody>${live.both?row('<b>Live</b>, both agree',live.both)+row('Live, highest edge',live.edge,1):`<tr><td colspan="6" class="mut">Live record starts ${dn((window._soLog||{}).liveFrom||'2026-12-26')}.</td></tr>`}${row('Past races, both agree',bt.both)}${row('Past races, highest edge',bt.edge,1)}</tbody></table></div>
  <p class="note">Paper only, 1 point a bet at Betfair starting price after 2% commission. Past races = April to December 2026, with a model trained on earlier years. The rule was picked from about 40 tried, so expect the live return to be lower. Placed counts races that had a place market.</p>`;}
 /* ---------- race view ---------- */
-function vRace(){const L=races();if(!L.length)return'<p class="note">No UK races with StatPlus data on the loaded card. It is worked out at the end of Fetch Racecard.</p>';const q=L.find(x=>x.k===S.race)||L[0],r=q.r,A=r.runners.filter(z=>q.x[z.name]).map(z=>({...z,so:q.x[z.name]})),O=A.slice().sort((a,b)=>(b.score||0)-(a.score||0)||(a.name<b.name?-1:1)),top=O[0],m=A.find(z=>z.so.r===1)||top,ok=m===top,mp=Math.max(40,...A.map(z=>z.so.p)),pk=new Set(SC().picks.map(p=>p.n)),X=(window._soLog||{}).exam||{},rs=O.map(z=>result(SC().date,z.name)),any=rs.some(z=>z);
- return`<div class="row chips">${L.map(x=>`<button class="${x===q?'on':''}" data-so="race" data-v="${esc(x.k)}">${esc(x.r.time)} ${esc(cn(x.r.course||x.vk))}</button>`).join('')}</div>
+const duo=q=>{const A=q.r.runners.filter(z=>q.x[z.name]).map(z=>({...z,so:q.x[z.name]})),O=A.slice().sort((a,b)=>(b.score||0)-(a.score||0)||(a.name<b.name?-1:1)),top=O[0],m=A.find(z=>z.so.r===1)||top;return{A,O,top,m,ok:m===top};};
+const inAg=q=>!S.ag||duo(q).ok===(S.ag==='y'),mark=ok=>ok?'<span class="ck">✓</span>':'<span class="cx">✕</span>';
+function agBar(all){const y=all.filter(q=>duo(q).ok).length;return`<div class="row chips fl" role="group" aria-label="Filter races">${[['','All races',all.length,''],['y','Both agree',y,mark(true)],['n','They disagree',all.length-y,mark(false)]].map(([k,l,n,i])=>`<button class="${S.ag===k?'on':''}" aria-pressed="${S.ag===k}" data-so="ag" data-v="${k}">${i}${l}<b>${n}</b></button>`).join('')}</div>`;}
+function vRace(){const all=races();if(!all.length)return'<p class="note">No UK races with StatPlus data on the loaded card. It is worked out at the end of Fetch Racecard.</p>';const L=all.filter(inAg);if(!L.length)return agBar(all)+`<div class="card">${S.ag==='y'?'No race on this card where both have the same horse on top.':'Both have the same horse on top in every race.'}</div>`;const q=L.find(x=>x.k===S.race)||L[0],r=q.r,{A,O,top,m,ok}=duo(q),mp=Math.max(40,...A.map(z=>z.so.p)),pk=new Set(SC().picks.map(p=>p.n)),X=(window._soLog||{}).exam||{},rs=O.map(z=>result(SC().date,z.name)),any=rs.some(z=>z);
+ return agBar(all)+`<div class="row chips">${L.map(x=>`<button class="${x===q?'on':''}" data-so="race" data-v="${esc(x.k)}">${mark(duo(x).ok)}${esc(x.r.time)} ${esc(cn(x.r.course||x.vk))}</button>`).join('')}</div>
  <div class="row"><h2>${esc(r.time)} ${esc(cn(r.course||q.vk))}</h2><span class="gr"></span><button class="back" data-so="card" data-v="${esc(q.vk)}|${q.ri}">Open racecard</button></div><div class="mut">${esc(r.race_name||r.name||'')}${r.distance?' · '+esc(r.distance):''}${r.going?' · '+esc(r.going):''} · ${A.length} runners</div>
  <div class="ban ${ok?'':'no'}">${ok?`<b>✓ StatPlus agrees.</b> Both have ${esc(top.name)} on top.${X.agree?` When that happens our top pick wins ${Math.round(X.agree)}%.`:''}`:`<b>✕ StatPlus disagrees.</b> Prixm has ${esc(top.name)} on top, the model prefers ${esc(m.name)}.${X.disagree?` When that happens our top pick wins ${Math.round(X.disagree)}%.`:''}`}</div>
  <div class="card t"><table><thead><tr><th>Horse</th><th>Prixm score</th><th>Model chance</th>${any?'<th>Result</th>':''}</tr></thead><tbody>${O.map((z,i)=>`<tr><td>${esc(z.name)}${pk.has(z.name)?' <span class="tag">Prixm pick</span>':''}${z===m?' <span class="tag a">model 1st</span>':''}</td><td><div class="v"><span>${z.score??''}</span><span class="bar"><i style="width:${(z.score||0)/118*100}%;background:var(--o-sand)"></i></span></div></td><td><div class="v"><span>${z.so.p<1?'<1':Math.round(z.so.p)}%</span><span class="bar"><i style="width:${z.so.p/mp*100}%;background:var(--o-so)"></i></span></div></td>${any?`<td>${rs[i]?(rs[i].w?'<span class="tag W">WON</span>':rs[i].pos||'<span class="mut">did not finish</span>'):''}</td>`:''}</tr>`).join('')}</tbody></table></div>
@@ -16092,7 +16110,7 @@ function vTrend(){const t=T();if(!t)return'<p class="note">No trends yet. They a
 const V={day:vDay,race:vRace,yard:vYard,trend:vTrend};
 function draw(top){const w=document.getElementById('secondContent');if(!w||typeof VIEW_ONLY!=='undefined'&&VIEW_ONLY)return;if(!document.getElementById('secondTabCss')){const s=document.createElement('style');s.id='secondTabCss';s.textContent=CSS;document.head.appendChild(s);}
  w.innerHTML=`<div class="sop"><h1>StatPlus</h1><p class="note">Prixm scores the race. The 10-year model then gives every UK horse its own win chance from racing since 2017, without looking at prices.</p><div class="row tabs">${[['day','Daily shortlist'],['race','Race view'],['yard','Yard record'],['trend','Trends']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-so="tab" data-v="${k}">${l}</button>`).join('')}</div>${V[S.tab]()}</div>`;w.querySelectorAll('.chips').forEach(c=>{const o=c.querySelector('.on');if(o&&c.scrollWidth>c.clientWidth)c.scrollLeft=o.offsetLeft-c.offsetLeft-20;});if(top)window.scrollTo(0,0);}
-const ACT={tab:v=>({tab:v,open:null}),day:v=>({day:v}),race:v=>({tab:'race',race:v,open:null}),yard:v=>({tab:'yard',yd:v,win:null,open:null}),win:v=>({win:v}),f:v=>({f:v,open:null}),who:v=>({who:v,open:null}),sf:v=>({sf:v,open:null}),open:v=>({open:S.open===+v?null:+v})};
+const ACT={tab:v=>({tab:v,open:null}),day:v=>({day:v}),ag:v=>({ag:v,open:null}),race:v=>{const q=races().find(x=>x.k===v);return{tab:'race',race:v,open:null,ag:q&&!inAg(q)?'':S.ag};},yard:v=>({tab:'yard',yd:v,win:null,open:null}),win:v=>({win:v}),f:v=>({f:v,open:null}),who:v=>({who:v,open:null}),sf:v=>({sf:v,open:null}),open:v=>({open:S.open===+v?null:+v})};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#secondContent [data-so]');if(!b)return;const a=b.dataset.so,v=b.dataset.v;if(a==='card'){const i=v.lastIndexOf('|');switchTab('races');openRace(v.slice(0,i),+v.slice(i+1));return;}Object.assign(S,ACT[a](v));draw(a==='race'||a==='yard'||a==='tab');});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.soin;if(!k)return;const v=e.target.value.trim();if(k==='q')Object.assign(S,{q:v,open:null});else{const N=T()?Object.keys(T().yards):[],l=v.toLowerCase(),n=v&&(N.find(x=>x.toLowerCase()===l)||N.find(x=>x.toLowerCase().includes(l)));if(!n)return;Object.assign(S,{yd:n,win:null,open:null});}draw();});
 window.renderSecondTab=()=>draw();window.soGo=o=>{Object.assign(S,o);draw();};
